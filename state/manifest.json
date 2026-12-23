@@ -6,7 +6,11 @@
    "hook": "The secret to making money",
    "bytes": 42687412,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2026-12-23T16:50",
+   "cta_keyword": "WISH",
+   "cta_variant": 0,
+   "cta_kind": "offer"
   },
   {
    "file": "KT_THE/01_NEVER-SAY-I-CANT-AFFORD-THAT_46s.mp4",
@@ -14,7 +18,11 @@
    "hook": "Never say I can't afford that",
    "bytes": 41064544,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2026-12-24T11:54",
+   "cta_keyword": "WISH",
+   "cta_variant": 1,
+   "cta_kind": "offer"
   }
  ]
 }
