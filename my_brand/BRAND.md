@@ -29,5 +29,5 @@ Calm teacher: short, plain sentences.
 - **Offer:** my affiliate link to the free Your Wish Is Your Command audios (the `OFFER_URL` secret)
 
 ## Posting
-- **Platforms:** TikTok posts by itself (Buffer). Instagram and Facebook: to be connected.
+- **Platforms:** TikTok (Buffer), Instagram and Facebook post by themselves.
 - **Times (my time zone):** America/Guatemala, 11:30 and 17:30
