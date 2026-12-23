@@ -1,0 +1,224 @@
+#!/usr/bin/env python3
+"""The hook rule, enforced in code so it cannot quietly rot.
+
+WHY THIS IS A LINT AND NOT A STYLE NOTE. 5 Sept 2026 all 75 hooks were rewritten
+from riddles to plain benefit statements, because Kamay sent a reel with one view
+and said: "the hook its horrible, its a BS, it should be straight like HOW TO
+INCREASE YOUR CREDIT SCORE."
+
+A one-time rewrite decays. The next batch of clips gets hooks written from
+memory, one of them is clever, then three are, and in a month we are back to
+"Some seeds only open in a forest fire" with nobody able to say when it slipped.
+A rule that lives only in a conversation is not a rule. This one fails the
+render.
+
+WHAT IT ENFORCES, and each line of it was paid for:
+
+  DIRECT OPENING   Must begin with a promise word - How / Why / What / When /
+                   The / N things - or lead with a number. These are the shapes
+                   that tell a stranger what they GET before they decide to
+                   scroll. A hook that opens on a pronoun or a scene ("He paid
+                   it off in full...") is describing, not promising.
+
+  NO RIDDLE VERBS  Banned openers that announce a mystery instead of naming a
+                   benefit: "Some", "There is", "Nobody", "Everyone", "This is
+                   what". They read as clever and convert as nothing.
+
+  FITS THE PHONE   Measured in PIXELS against SAFE_W, not characters. Phones
+                   crop ~10% off each side; a hook that fits the file and not
+                   the screen is cut in half on the only device anyone watches
+                   it on. See kt_render.SAFE_W.
+
+  AT MOST 3 LINES  Four lines of Montserrat Black covers the speaker's face.
+
+  NOT A SENTENCE   No full stop at the end. A hook is a headline.
+
+    python3 kt_hooks.py            # check every hook
+    python3 kt_hooks.py --strict   # exit 1 if any fail (used by the render)
+"""
+import json
+import os
+import re
+import sys
+
+sys.path.insert(0, os.path.expanduser("~/Kamay"))
+# THE RENDERER IS OPTIONAL HERE (17 Oct 2026). It is only needed for the pixel
+# width check, and it pulls in cv2 + fonts. Where it does not load (the cloud
+# planner), check_plan.py fell back to "6 words max" and passed 11 WB hooks the
+# factory then dropped - 0 of 13 clips built. Every text rule runs everywhere;
+# only the width check waits for the renderer.
+try:
+    import kt_render as R                               # noqa: E402
+except Exception:
+    R = None
+
+SERIES = os.path.join(os.path.expanduser("~/Kamay"), "kt_series.json")
+
+# YOUR OWN HOOK RULE (kit 1.7.1, 5 Dec 2026). A member chooses the rule in my_brand/hooks.json, which
+# kit updates never replace:  {"rule": "stab", "max_words": 9, "question_line1": true}
+#   rule "promise" (default) = the proven direct openers below; "stab" = a claim that lands, no announcer
+#   words (Why/How/What...), no riddle - Yaren's rule since 8 Sept. question_line1: line 1 may ask, line 2 may not.
+# Before this, the rule was picked by folder name only (AR_ = stab), so a member could not keep her own
+# rule without editing this file, and every kit update put it back.
+# 6 Dec 2026 (kit 1.7.5): the factory build COPIES this file to ~/Kamay/ (factory/setup.sh), where
+# "three folders up" is the runner's home, not the repo - so on every cloud build hooks.json was never
+# found and a stab member got the promise rule: Yaren's factory dropped 12 of 12 hooks and built 0 clips
+# while the planner's check (which imports this file from factory/pipeline/) passed them. Look in the
+# repo wherever this copy runs: next to the file, the Actions workspace, the ~/Kamay/kt-machine link.
+def _member_rule():
+    here = os.path.dirname(os.path.abspath(__file__))
+    roots = [os.path.dirname(os.path.dirname(here)), os.environ.get("GITHUB_WORKSPACE", ""),
+             os.path.join(here, "kt-machine"), os.getcwd()]
+    for root in roots:
+        p = os.path.join(root, "my_brand", "hooks.json") if root else ""
+        if p and os.path.isfile(p):
+            try:
+                d = json.load(open(p))
+                return d if isinstance(d, dict) else {}
+            except (OSError, ValueError):
+                return {}
+    return {}
+
+
+MEMBER = _member_rule()
+
+# Spelled-out counts are a direct promise too - "Two habits that grow the money
+# part of your brain" tells a stranger exactly what they get. The first version
+# of this lint only looked for DIGITS and failed that hook, which was correct
+# English and correct strategy. Lint the rule, not the wording.
+# THE PROVEN SHAPES (25 Nov 2026, measured on TikTok; in Kamay's machine since then, here since 1.7.1):
+# the two Kevin accounts that win (medians 36,500 and 25,250 views a clip) top out on a plain COMMAND or
+# CALL-OUT to the viewer: "This is why you should write in cursive" 1.6M, "Be careful with who you associate
+# with" 772K, "Do these things if you want to be wealthy" 588K. This lint used to refuse all three.
+DIRECT = re.compile(r"^(how|why|what|when|where|which|the|a |an |"
+                    r"one|two|three|four|five|six|seven|eight|nine|ten|"
+                    r"this is why|be careful|do these|do this|do not|don't|never|stop|"
+                    r"smart people|rich people|successful people|broke people|"
+                    r"if you|you |your |write|read|say|tell)\b", re.I)
+NUMBER = re.compile(r"[\d$%]")
+RIDDLE = re.compile(r"^(some|there('s| is| are)|nobody|everyone|no one|"
+                    r"this is what|it (is|was)|he |she |they |i )", re.I)
+
+
+# THE ANNOUNCER WORDS. 8 Sept 2026 - and this is the exact inversion of the
+# rule above, on purpose, for one brand only.
+#
+# Yaren, on her own account: "i want the hooks to be more stabbing. in terms of
+# when people read it its like BAM. controversial and sharp." Measured, 23 of
+# her 24 hooks opened with Why/How/What - 96%, a template. The words that make
+# a hook a DIRECT PROMISE for Kamay are the same words that make it a TOPIC
+# LABEL for her: "Why bad luck is still your doing" announces that an
+# explanation is coming. "A drunk hit your car. That was you." accuses.
+#
+# Both rules are correct for their own account and they cannot both be one
+# rule, so the lint asks who owns the clip. Kamay's brands keep the promise
+# rule his one-view reel paid for; AR_* gets the stab rule.
+ANNOUNCER = re.compile(r"^(how|why|what|when|where|which)\b", re.I)
+
+
+def problems(hook, brand=""):
+    """Every reason this hook is not shippable. Empty list means good."""
+    out = []
+    if not hook:
+        return ["empty hook"]
+    if len(hook) > 2:
+        out.append(f"{len(hook)} lines (max 2)")
+    first = hook[0].strip()
+    stab = str(brand).upper().startswith("AR") or MEMBER.get("rule") == "stab"
+    if stab:
+        if ANNOUNCER.match(first):
+            out.append(f'announces a topic instead of making a claim: '
+                       f'"{first}" - cut the first word')
+        if RIDDLE.match(first) and not NUMBER.search(first) \
+                and not re.match(r"^(he|she|they|i|we|it)\b", first, re.I):
+            out.append(f'opens on a vague riddle: "{first}"')
+        if "?" in " ".join(hook[1:] if MEMBER.get("question_line1") else hook):
+            out.append("a question is not a stab - make it a statement"
+                       + (" (line 1 may ask, line 2 may not)" if MEMBER.get("question_line1") else ""))
+        # A terminal full stop is ALLOWED here. "That was you." lands because
+        # of the stop, not in spite of it.
+    else:
+        if RIDDLE.match(first) and not NUMBER.search(first):
+            out.append(f'opens on a riddle/scene: "{first}"')
+        elif not DIRECT.match(first) and not NUMBER.search(first):
+            out.append(f'not a direct promise: "{first}"')
+        if hook[-1].strip().endswith("."):
+            out.append("ends in a full stop - a hook is a headline, "
+                       "not a sentence")
+    if R is None:
+        return out
+    lines = [l.upper() for l in hook]
+    size = R.fit_size(lines, 92)
+    widest = max(R.text_w(l, size) for l in lines)
+    if widest > R.SAFE_W:
+        out.append(f"{widest}px wide at {size}px - over the {R.SAFE_W}px "
+                   f"safe zone, will be cut off on a phone")
+    return out
+
+
+def main():
+    strict = "--strict" in sys.argv
+    d = json.load(open(SERIES))
+    bad = ok = 0
+    want = None
+    if "--series" in sys.argv:
+        want = sys.argv[sys.argv.index("--series") + 1]
+    for k, spec in sorted(d.items()):
+        if want and k != want:
+            continue
+        # EVERY BRAND, not just Kamay's. 8 Sept 2026: his 75 hooks were
+        # rewritten from riddles to plain promises on 5 Sept and the lint was
+        # scoped to KT_/MINDSET only - so Yaren's twenty-four went on shipping
+        # as riddles ("LUCK IS A COMBINATION LOCK", "PICTURE NEVER GETTING IT")
+        # for three days with nothing complaining. A rule that only covers the
+        # brand you were looking at is not a rule.
+        if spec.get("brand") is None:
+            continue
+        for c in spec.get("clips", []):
+            # A published clip's hook is history. 11 Sept 2026 the line limit
+            # went from three to two and 62 clips that are already live on four
+            # platforms started failing a rule they cannot be brought into -
+            # which would have blocked every render behind them.
+            if c.get("locked"):
+                continue
+            errs = problems(c.get("hook") or [], spec.get("brand"))
+            if errs:
+                bad += 1
+                print(f"{spec['brand']}/{c['slug']}")
+                print(f"   {' / '.join(c.get('hook') or [])}")
+                for e in errs:
+                    print(f"   FAIL: {e}")
+            else:
+                ok += 1
+    print(f"\n{ok} hook(s) pass, {bad} fail.")
+    if bad and strict:
+        print("Refusing to render. Fix the hooks above - see the rule in this "
+              "file's docstring.")
+        sys.exit(1)
+
+
+
+# 9, not 6 (25 Nov 2026, Kamay's machine; kit 1.7.1): the proven winners above run 7-9 words, and a plain
+# sentence of 9 reads at a glance. A member can set her own in my_brand/hooks.json ("max_words").
+MAX_WORDS = int(MEMBER.get("max_words") or 9)
+_problems_base = problems
+
+
+def problems(hook, brand=""):
+    """Every brand: a hook is at most MAX_WORDS words.
+
+    16 Sept 2026, Kamay: "the hooks are too long... a average viewer cannot keep
+    up and read long and fast, it must be short hook fewer phrases." The best
+    hook this account ever had - 180,796 views - was 6 words: "How rich people /
+    actually buy houses". The flagship's "The secret formula he used / to
+    manifest $100K a week" was 9.
+    """
+    errs = list(_problems_base(hook, brand))
+    n = sum(len(l.split()) for l in (hook or []) if l.strip())
+    if n > MAX_WORDS:
+        errs.append(f"{n} words - max {MAX_WORDS}, it cannot be read before it fades")
+    return errs
+
+
+if __name__ == "__main__":
+    main()

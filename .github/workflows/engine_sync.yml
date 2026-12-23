@@ -1,0 +1,28 @@
+# THE LIVE ACCOUNTS' ENGINE REACHES EVERY MEMBER BY ITSELF (12 Dec 2026). Original repo only:
+# every 6 h, engine_sync.py copies kt-machine's newer shared/ engine here and bumps KIT.json;
+# each member's kit_update.yml then installs that version within a few hours. 0 Claude tokens.
+name: engine-sync
+on:
+  schedule: [{ cron: "17 */6 * * *" }]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: engine-sync, cancel-in-progress: false }
+jobs:
+  sync:
+    if: github.repository == 'kamaycampos/affiliate-factory'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q numpy pillow opencv-python-headless && (pip install -q -r requirements.txt || true)
+      - run: python3 engine_sync.py
+      - name: Publish the new kit version
+        run: |
+          git diff --quiet && { echo "nothing new"; exit 0; }
+          git config user.name "affiliate-factory"
+          git config user.email "affiliate-factory@users.noreply.github.com"
+          git add shared KIT.json
+          git commit -q -m "$(python3 -c "import json;print(json.load(open('KIT.json'))['changes'][0])")"
+          git push -q origin HEAD:main

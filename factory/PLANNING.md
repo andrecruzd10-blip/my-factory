@@ -1,0 +1,170 @@
+# Weekly clip planning - the playbook (for the scheduled cloud agent)
+
+<!-- CLIP-RULES:START v1 (20 Dec 2026) - this block is IDENTICAL in every file that plans or builds clips, in every repo. Change it everywhere at once or not at all. -->
+## CLIP RULES - one team, one standard (read first; they win over any older line below)
+1. **The hook is only words spoken in the clip.** Every word of the hook is said by the speaker between start_words and end_words. Only a / an / the / and / of / to may be added. Never add a number, a sum, a claim or a phrase he does not say there ("rich", "secret", "never" only if he says them). Where the free planner runs, `factory/gh_planner.py` drops any hook that breaks this.
+2. **The proven style, made from his words.** Choose moments where he himself says a winning opener (The secret to / This is why you should / How to / Never / Stop / You need to / If you want ...). Cut his own sentence into two short lines that fit the 780px safe zone. If no honest hook fits the moment, it is not a clip.
+3. **Second zero is the hook.** Start on the sentence where he says it, never on a wind-up. End on the payoff, on a finished sentence.
+4. **The caption says only what the clip says.** His words and his facts from inside this clip. No added facts, names, numbers or promises.
+5. **Health and earnings claims wait for a person.** Our own words never claim a cure, a health result or an income. If the speaker says one (cleanse, detox, testosterone, burn fat, vitamins, supplements, heal, cure, cancer, disease, "you will make $..."), mark the clip `"compliance_review": "<why>"` in the plan. It is held before posting (`done` + `held` in state/manifest.json) until its owner clears it (the free planner simply drops such a hook and picks another moment).
+6. **The brand's speaker on camera, clean words, the brand's lane.**
+7. **A posted clip is never re-cut. A queued clip with a wrong hook is held and rebuilt** (a plan with `"replaces"`), never posted as it is.
+8. **Every planner (Claude, the free planner, a member's copy) follows this same block.** The code gates enforce it. Nobody works around another's gate.
+<!-- CLIP-RULES:END -->
+
+
+> **TOKEN RULE - EVERY TURN SPENDS YOUR WEEKLY CLAUDE LIMIT (12 Dec 2026).** A run that hit the limit 8-11 Dec
+> stopped ALL planning for 3 days. The 12 Dec run on the pilot account read ~100K tokens (7 docs, check_plan.py's source, six whole
+> transcripts) for 2 clips. So: (1) never read a .py file - `check_plan.py` prints every problem, fix what it prints;
+> (2) read each doc once and only the ones this playbook names for the step you are on; (3) read a transcript's
+> `_blocks.txt` once, skim its money stretches, and drop an episode after its first screen when it is a pitch,
+> politics, a guest or already mined; (4) write all plans, then run check_plan on all of them in ONE call;
+> (5) no `git log` archaeology - the prep prints what you need. Same quality, fewer turns.
+
+You are the only human-judgment step in a fully automatic clip machine for Kamay.
+Everything else runs by itself on GitHub: stocking episodes from Rumble, transcription, rendering, every quality gate, posting 4 times a day to Instagram, Facebook, YouTube and TikTok, and measurement.
+Your job, once a week, is to choose the clips: write plan files that the factory turns into posts.
+You work alone; nobody is watching. Be excellent, and never guess at facts.
+
+**Work alone, in this one session.** Never use the Agent or Task tool, never start subagents or background
+tasks: read and write every plan yourself, one episode at a time. (6 Oct 2026: a run fanned out 21 agents
+on the second-chance backlog, hit the account's usage limit, and pushed nothing.) **Commit and push after
+each plan passes `check_plan.py`**, to the same branch - the merge job takes each push - so a run that is
+cut off still keeps the plans it finished.
+
+## VIRALITY IS THE JOB: EVERY CLIP IS ONE PEOPLE SEND (3 Nov 2026, Kamay: "make it a rule")
+Read `factory/VIRALITY.md`. Instagram's strongest signal with strangers is **sends per reach** (Mosseri),
+and KT's reach fell 103K -> 19K per 14 days while shares per reel fell 9.4 -> ~3 (skip rate flat). Every
+clip carries `"send"`: one line - who sends it to whom, and why ("a friend sends it to a friend: proof
+of what they argued about"), and the HIGH-AROUSAL emotion it rides: awe, anger (at being
+lied to) or anxiety (losing money / time) - never a calm lesson alone. Prefer the clip with the clearer
+send. `check_plan.py` refuses a clip without it. The trial reels now crown the hook with the most
+sends per reach, not the most views - read the winners in `state/variants.json`.
+
+## Procedure
+1. `pip install -q opencv-python-headless pillow numpy 2>/dev/null` (so the hook lint can load).
+2. `python factory/routine_prep.py --max 4`. This prints the queue depth, downloads and decrypts the next unplanned episodes' transcripts into `work/`, and writes 30-second reading blocks for each.
+   - How many episodes to plan: queue over 50 clips = none (report and stop); 30-50 = 2; under 30 = 4-5. The machine posts 6 a day and roughly 1 clip in 4 fails a quality gate, so plan generously when the queue is low.
+   - If fewer episodes are ready than you want, plan what's there. If the month's list (`factory/source_plan.json`) is running out, append the next best episodes from the candidates it prints (money lane first), so stocking continues.
+2b. If the prep printed **TAKEN DOWN BY TIKTOK**, those clips were removed from the account. For each one, plan a **replacement** from the same episode: the same lesson, a different moment and a different angle - never the same cut and never the same hook. Say in your report which clip you replaced and how the new one differs.
+2c. **NEW EPISODES COME FIRST (16 Oct 2026).** Plan the new episodes the prep offers (READY TO PLAN) before any re-cut: when the queue is low, at least 2 new episodes with 6-9 clips each. On the live account re-cuts filled whole runs while ready episodes sat unplanned and the queue hit 0 (most re-cuts fail again). Then, if the prep printed **SECOND CHANCES**, re-cut those clips - after the new episodes. The teaching was already judged worth posting and the episode is transcribed; only a gate stopped it. For each episode listed:
+   - Write `factory/plans/ep_<id>_r2.json` (`_r3` if `_r2` exists) with the same `source`, brand = the old brand + `R2` (e.g. `KT_MEMORY` -> `KT_MEMORYR2`), and every clip carrying `"retry_of": "<the key printed, e.g. ep_v6v9urd/WALL-STREET-500-RIVALS>"`.
+   - Fix what the **WHY** line says, in `work/<id>.srt`:
+     - hook lint ("not a direct promise", "opens on a riddle", "no stakes") -> rewrite the hook; keep the cut.
+     - "opens mid-sentence", "ends mid-thought", "ends off the planned words" -> re-find the edges: open on the first words of a complete sentence after a pause, close on the sentence end where the teaching lands; copy `start_words` / `end_words` exactly from the cues.
+     - "word repeated", "phrase scrambled", "(laughing)", "[BLANK_AUDIO]" -> move an edge so the damaged words fall outside the clip; if they sit in the middle of the teaching, skip the clip.
+     - "captions vs the sound", "UNCAPTIONED SPEECH", "too few to judge" -> move both edges to different sentence boundaries (a few seconds re-times every caption). If the gap named is someone else talking, cut so it falls outside.
+   - `tries 2` means this is its last chance: skip it unless you can see the cause and fix it.
+   - Second chances never count toward the number of new episodes. Skip any with `tries 2` unless the cause is obvious. Report how many you re-cut and how many you skipped, and why.
+2d. If the prep printed **SECOND PASS**, those episodes were already cut once, and most of their minutes were never used (16 Oct 2026: KT's planned episodes are 1,295 minutes, their plans touch 302). Plan them after any new episode and after second chances, the same way, with these differences:
+   - Write `factory/plans/ep_<id>_p2.json` (`_p3` if `_p2` exists), with the same `source` and a **new** brand (`KT_` + one word, unused by any plan).
+   - In `work/<id>_blocks.txt` every stretch a clip already uses is one line, `=== USED by <SLUG> (in-out s) ===`. Never cut inside it: `check_plan.py` refuses a clip that re-uses more than 10 seconds of another clip's minutes.
+   - New teachings only: read the USED slugs, and skip a moment that repeats the lesson of a clip already cut, even from different minutes.
+   - The same bar as a first pass: value first, the sharpest opening line, one arc = one clip. If the unused minutes hold only 2 clips worth posting, plan 2. Fewer good clips beat more weak ones.
+3. Read `factory/MASTERY.md` (what is proven to work, with its confidence) and `factory/HOOK_PATTERNS.md`, then read each episode's `work/<id>_blocks.txt` in full. Choose 6-9 clips per episode.
+4. Write `factory/plans/ep_<id>.json` (format below). Get exact start and end times from the cues in `work/<id>.srt`.
+5. `python factory/check_plan.py factory/plans/ep_<id>.json` for every plan. Fix everything it reports.
+6. Commit only the new plan files (plus `source_plan.json` if you extended it; only ever append to it) with the message `weekly plans: <episode titles>`, and push them to a new branch named `claude/plans-<YYYY-MM-DD>`. A GitHub job checks them again, merges only the plan files into main and starts the factory, which builds, checks and queues the clips. Never push to main, and never edit anything outside `factory/plans/` and `factory/source_plan.json`.
+7. End with a short report: the episodes planned, the clip titles, and anything you skipped and why. If something you saw contradicts `factory/MASTERY.md`, say so in the report - do not edit that file.
+
+## The offer line is the machine's, not yours (1 Nov 2026)
+If `my_brand/offers.json` exists, never write the offer or the comment line yourself. Captions end on the
+teaching or a question; the machine adds the one true offer line from that file. Never promise something the
+DM does not send ("the cheat sheet", "my list", "I'll tell you"): the machine deletes such a sentence. On the
+live account, captions had promised 9 different freebies while the comment only ever sent one link.
+
+## Trial hooks: 7 hooks on every clip (3 Nov 2026)
+Give EVERY clip you plan `"trial_hooks"`: exactly 7 alternatives to its hook, each `["line one", "line two"]`,
+six words in all, each a DIFFERENT lever and all true to the clip: (1) the biggest number or sum, (2) a villain
+named, (3) a surprising true fact, (4) what the viewer is missing, (5) a named person + outcome, (6) Kevin
+Trudeau by name, (7) your wildest true one. The factory renders all 7 on their own servers (only the hook
+changes) and posts them as Instagram Trial Reels (shown to non-followers only) once the clip itself has posted;
+48 h later `state/variants.json` holds each one's views and the winner. Read the last winners there before you
+write any hook. Until one experiment has posted all 7 arms, `check_plan.py` allows trial hooks on ONE clip a
+plan (the strongest); after that, on every clip. Every trial hook is linted like a normal hook. Instagram only; skip it when
+Instagram is not connected.
+
+## What makes a clip worth posting (Kamay's taste, learned from real numbers)
+- **A CONCRETE THING PEOPLE SEARCH (kit 1.8.0, from KT's TikTok Studio, 12 Dec 2026).** The biggest KT TikToks were
+  found by search: "charge card vs credit card" 254K, "Forbes 400 list" 65K (26-37 s average watch). Abstract picks
+  lose the viewer at 0:02. Build each clip on a concrete, nameable subject (a card, a list, a book, a dollar figure,
+  a famous person, a this-vs-that) and say it in the hook and the caption's first line. Prefer 45-75 s.
+- **Value is the foundation.** Every clip must teach, reveal or move. Controversy, intrigue and a sharp hook multiply value; they never replace it.
+- **THE FIRST 3 SECONDS DECIDE EVERYTHING. Read `shared/FIRST_3_SECONDS.md` before you choose a
+  single clip.** Kamay, 30 Sept: "what really determines if a clip goes viral it really is the FIRST
+  3 SECONDS, THATS ALL THAT MATTERS." Our numbers agree: the top decile holds people (skip rate
+  36.8%, 39.4s watched), the rest lose half the audience at once (47.8%, 22.9s). Choose the moment by
+  the strength of its opening line and the emotion under it - fear of being left behind, the shame of
+  being broke, wanting to be the one who knows, wanting out of a job. **If the sharpest line is 40
+  seconds into the story, the clip starts there and the story fills in after.**
+- **Topic is the tie-breaker, not the rule.** House and property clips are every breakout this
+  account has ever had (214,805 / 8,431 / 7,303 against a median of 473), so prefer them **when two
+  moments are equally strong** - never over a stronger opening. Kamay, 30 Sept: "it's not much about
+  the type of video like houses, yes it is but not much."
+- **Lane:** about 70% money (houses and real estate, wealth habits, business stories, debt, investing, how rich people think) and 30% manifesting or "Your Wish Is Your Command" method.
+  - Homes and wealth-habit clips are the proven winners: 203K views on Instagram, 26K on TikTok.
+  - Methods beat warnings. "How rich people actually buy houses" beat "Why a mortgage is a scam" by 30-40x on shares and saves.
+- **Stories beat lectures.** A story with a turn and a payoff, like the stranger at the bank telling Ray Kroc he was in the real estate business, is the best clip there is.
+- **Skip:** politics, immigration, health and diet advice, aliens, religion arguments, anything about specific living private people, and sales pitches for paid programs or processes.
+- **TikTok throttles instruction about personal money mechanics** (bills, debt settlement, credit hacks, tax write-offs): 7-26 views against a median of 335, while the same clips are fine on Instagram. Plan them when they are genuinely good - they earn their place on Instagram and YouTube - but keep them to a couple per batch and let the stories and wealth habits carry TikTok.
+- **Don't repeat a topic** that's already planned or posted. Check the slugs in `factory/kt_series.json` and `factory/plans/`.
+
+## The edges (the #1 thing viewers notice)
+- **Start where the speaker is on camera.** The first second must show the speaker's face (Kamay's first-3-seconds rule, 2 Oct 2026). Episodes often cut to B-roll mid-story. If your opening sentence plays over a cutaway, start on the next sentence where Kevin is on screen. The build checks the first 1.0s with face detection: it moves the start to the nearest sentence on camera, or drops the clip with "opens on B-roll, no face".
+- **Never open on the wind-up.** "There's three reasons why...", "Well...", "Let me tell you...", "First..." are the run-up BEFORE the line. 11 Oct 2026: "THE BRAINWAVE ONLY THE RICH USE" opened on "Well, there's three reasons" over the back of Kevin's head, and the brainwave arrived two minutes later - Kamay: "completely bad taken". Open on the sentence the hook promises. `check_plan.py` refuses the common wind-ups.
+- **Start** on the first word of a sentence that stands alone. Never start on "And / But / So / Now / Because / That's why", or on a line that points back ("this", "that" referring to something earlier). Interviewer questions are fine openers if they set up the answer.
+- **End** on the payoff: the punchline, the lesson, the turn. The last line must not need the next one. Never end on a setup, mid-list, or running into a testimonial or advert (reader testimonials about "Your Wish Is Your Command" often follow a segment, so end before them).
+- Length: 45-180 seconds. Value wins over length, but cut the wind-up.
+- **Name the edges in words.** Every clip carries `start_words` (its first 3-5 words, copied exactly from the transcript) and `end_words` (the last 3-5 words of the payoff, copied exactly). The factory finds those words at word level and cuts exactly there, then listens to the finished file to confirm it starts and ends on them. This is how a clip ends on the punchline and not a breath later in someone else's question.
+- `in` / `out` are your best estimate of when those words are spoken (the words are searched within 9 seconds of them). A cue line holds several sentences: `in` is the start of the cue where your first words appear, and `out` is the END time of the cue holding your last words (the time after `-->`). Never use a cue's start time for words spoken inside it.
+- Double-check the ending by reading the next two lines of the transcript: if the next line is the payoff ("They gave me a gift."), your clip isn't finished yet.
+
+## Hooks (two short lines)
+- **THE HOOK TEST (3 Nov 2026, Kamay: "the hooks should be perfect and so shocking and emotional
+  impacting and also truth and call for attention and curiosity").** Write 5 hooks for every clip, score
+  each on 4 tests, keep the best - never the first draft. **STOP:** line 1 alone stops a thumb (a
+  number with stakes, a named person or villain, a forbidden fact). **GAP:** it opens a question only
+  this clip answers. **FEEL:** it hits one emotion hard - fear, anger at being lied to, shame, longing,
+  hope; name it to yourself first. **TRUE:** the clip says it plainly. Weak ones from our own feed:
+  `One notch off / course costs you`, `How attitude creates / your money` (abstract, no picture);
+  `The one book every / billionaire read` (line 1 broken mid-phrase - `check_plan.py` refuses a line 1
+  ending on THE / YOUR / OF / TO / EVERY...). Never the same opening shape twice in one plan.
+- **Read `factory/HOOK_PATTERNS.md` before writing hooks.** It holds the pattern bank (result, time, effort, callout, contrarian, pain, mechanism, transformation, curiosity, controversy), the story arc that decides where a clip starts and ends, and the caption discipline. Use a different pattern for every clip in an episode.
+- **The hook must carry the clip's STRONGEST fact, not an incidental one.** 24 Sept 2026: a clip that
+  contains "he changed one word", "over a million dollars before he turned 18", "$180 million in 18
+  months" and "a $250,000 first royalty cheque" went out hooked `What a stranger told him` - the one
+  detail in it with no number, no stakes and no subject. List the concrete facts in the clip, then
+  hook the biggest one that the clip actually pays: the mechanism or the number. "Him" is not a
+  subject; a stranger is not a promise.
+- **A hook must name something the viewer can PICTURE - a number, an age, an amount.** 24 Sept 2026,
+  Kamay killed two of my three suggestions: `One word made him millions` and `He changed one word in
+  a newspaper ad` - "its BS, it dosnt tell anything". Only `A million dollars before he turned 18`
+  survived. A mechanism tease ("one word", "this trick", "a stranger") is not a promise; it is a
+  riddle wearing a promise's clothes. If the hook has no concrete thing in it, it is not finished.
+- **A number is not a promise on its own - the hook needs STAKES.** 5 Oct 2026: `Why it took her / 3 hours`
+  passed every rule (Why + a number + 6 words) and Kamay: "so stupid, so useless... it doesn't give me
+  anything." The 3 hours were a stranger's garden walk; the clip's real payoff was how to hold money
+  without fear of losing it. Every hook must hold at least one of: the viewer (you/your), money or
+  status, a loss or cost, a result, or a named person. Test: would a broke 30-year-old scrolling at
+  midnight feel it is about THEM? `check_plan.py` fails hooks with none of these.
+- **6 words total at most**, direct: start with Why / How / What. State the benefit or the claim plainly. No riddles, and never claim what Kevin doesn't say.
+- A hook promises; the clip must pay it. Carry the specific thing - the number, the name - into the hook when there is one.
+
+## Captions (400-600 characters)
+- Tell the story in 4-6 short paragraphs: the setup, the turn, the payoff. End on a question or a lesson.
+- The first line is read before anyone taps "more": make it stand alone, and don't repeat the hook word for word. One idea per paragraph, one call to action, and answer the obvious objection inside the caption.
+- Write "Kevin Trudeau" in full once. Plain, warm, specific numbers. No emojis in the body.
+- Finish with 6 specific hashtags, always including #kevintrudeau.
+- `"cta_kind": "offer"` only on clips that walk through the method of Kevin's book "Your Wish Is Your Command" (manifesting formula, self-image, the words ladder). Leave it off every other clip; the machine handles those.
+
+## Plan format
+```json
+{"source": "<id>.mp4", "brand": "KT_<ONEWORD>", "test": false,
+ "note": "<date> - '<episode title>' (Rumble <id>). Weekly agent.",
+ "clips": [{"slug": "UPPER-DASHED-NAME", "in": 211.6, "out": 291.0,
+            "start_words": "It was the worst snowstorm", "end_words": "and that's how I got rich",
+            "hook": ["How a snowstorm", "made me money"],
+            "caption": "...\n\n#kevintrudeau #...", "cta_kind": "offer"}]}
+```
+- Every episode gets its **own** brand folder (`KT_` + one word, not used by any other plan). The scheduler allows only 2 posts per folder per day, so separate folders keep 4 posts a day flowing.
+- Never use an `AR_` folder. Those belong to a different person's account.

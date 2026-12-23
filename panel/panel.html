@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en" data-app="factory-panel">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My Factory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: a control room. A sticky bar of six rooms; each room is one job (see, check, change). */
+:root{
+  --bg:#f3f2ee; --surface:#fff; --ink:#16161a; --muted:#5d5c64; --line:#dddbd4;
+  --accent:#a8740a; --good:#1f7a4a; --warn:#a86a00; --bad:#b3261e; --chip:#ecebe6;
+  --display:"Montserrat","Arial Black",Arial,sans-serif;
+  --body:"Source Serif 4",Georgia,serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#121216; --surface:#1b1b21; --ink:#f1f0ec; --muted:#a3a2ab; --line:#2e2e36;
+  --accent:#ffd400; --good:#4cc38a; --warn:#f0b43c; --bad:#ff6b5e; --chip:#26262e; color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 var(--body);padding-inline:16px;padding-block:0 60px}
+.wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+main{display:grid;gap:28px;min-width:0}
+main>section{min-width:0}
+h1,h2,h3{font-family:var(--display);text-transform:uppercase;margin:0;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(28px,5vw,40px);font-weight:900}
+h2{font-size:22px;font-weight:900}
+h3{font-size:14px;font-weight:700;letter-spacing:.03em}
+.gold{color:var(--accent)}
+.label{font:500 12px/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+a{color:inherit;text-decoration-color:var(--accent);text-underline-offset:3px}
+button,.btn{font:700 13px/1 var(--display);text-transform:uppercase;letter-spacing:.03em;border:1.5px solid var(--ink);
+  background:transparent;color:var(--ink);padding:10px 14px;border-radius:6px;cursor:pointer;text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+.btn.primary{background:var(--ink);color:var(--bg)}
+button:focus-visible,.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:14px 0;display:grid;gap:12px}
+.toprow{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;padding:10px 12px;white-space:nowrap}
+nav button[aria-selected="true"]{border-bottom-color:var(--accent)}
+.live{display:inline-flex;gap:6px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--good)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.tile{background:var(--surface);padding:16px;display:grid;gap:4px}
+.tile b{font:900 28px/1 var(--display);font-variant-numeric:tabular-nums}
+.tile small{color:var(--muted);font-size:13px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:12px}
+.card img,.card .noimg{width:96px;aspect-ratio:9/16;object-fit:cover;background:var(--chip);border-radius:4px;max-width:100%}
+.card .meta{display:grid;gap:6px;align-content:start;min-width:0;overflow-wrap:anywhere}
+.card .hook{font:900 15px/1.15 var(--display);text-transform:uppercase}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{font:500 11px/1 var(--mono);padding:5px 7px;border-radius:999px;background:var(--chip);color:var(--muted)}
+.chip.good{color:var(--good)} .chip.warn{color:var(--warn)} .chip.bad{color:var(--bad)}
+.nums{font:500 12px/1.5 var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.small{font-size:14px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+input[type=text],input[type=search],select{font:15px var(--body);padding:9px 10px;border:1.5px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);min-width:0}
+.list{display:grid;border:1px solid var(--line);background:var(--surface)}
+.item{overflow-wrap:anywhere;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);align-items:center}
+.item:last-child{border-bottom:0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;align-items:start}
+.preview{aspect-ratio:9/16;max-width:270px;width:100%;border-radius:18px;position:relative;overflow:hidden;
+  background:radial-gradient(120% 70% at 50% 35%,#5a4a3a,#2a2420 45%,#0c0b0d)}
+.preview .h{position:absolute;left:8%;right:8%;top:48%;text-align:center;font:900 22px/1.05 var(--display)}
+.preview .c{position:absolute;left:8%;right:8%;top:62%;text-align:center;font:900 24px/1 var(--display)}
+.form{display:grid;gap:12px}
+.form label{display:grid;gap:4px}
+pre{white-space:pre-wrap;font:13px/1.5 var(--mono);background:var(--surface);border:1px solid var(--line);padding:14px;margin:0;overflow-x:auto;max-height:420px}
+.empty{border:1.5px dashed var(--line);padding:24px;display:grid;gap:8px;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);
+  padding:10px 16px;border-radius:6px;font:700 13px var(--display);text-transform:uppercase}
+.needs{display:grid;gap:10px}
+.need{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--warn);padding:14px;display:grid;gap:8px}
+.need.bad{border-left-color:var(--bad)} .need.ok{border-left-color:var(--good)}
+.need p{margin:0}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--surface);border-top:3px solid var(--accent);
+  padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 30px rgba(0,0,0,.25)}
+.sheet .in{max-width:640px;margin:0 auto;display:grid;gap:10px}
+.sheet pre{max-height:140px;user-select:all}
+.sheet ol{margin:0;padding-left:20px}
+#newer{border-color:var(--accent);color:var(--accent);padding:6px 10px}
+@media (max-width:760px){nav{flex-wrap:wrap;overflow:visible}header.top{position:static}}
+@media (prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateY(-2px)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="toprow">
+      <h1>My <span class="gold">Factory</span></h1>
+      <span class="label live"><span class="dot" id="dot"></span><span id="fresh"></span><button id="newer" hidden>New numbers · refresh</button></span>
+    </div>
+    <nav role="tablist" id="tabs"></nav>
+  </header>
+  <main id="room"></main>
+</div>
+<div class="toast" id="toast" hidden></div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-label="Tell Claude"><div class="in">
+  <h3 id="sh_t"></h3>
+  <ol class="small"><li>Open the <b>Claude app</b> on your computer.</li><li>Click your <b>My Factory</b> chat on the left.</li><li>Paste (<b>Cmd+V</b>, on Windows <b>Ctrl+V</b>)<span id="sh_add"></span> and press <b>Enter</b>.</li></ol>
+  <pre id="sh_x"></pre>
+  <div class="row"><button id="sh_again">Copy again</button><button class="btn primary" id="sh_close">Done</button></div>
+</div></div>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const D = JSON.parse(document.getElementById('data').textContent);
+const R = D.repo, GH = 'https://github.com/' + R;
+const builtAt = new Date(D.built.replace('Z', ':00Z'));
+const edit = p => `${GH}/edit/main/${p}`;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => n == null ? '–' : Number(n).toLocaleString();
+// TIMES ARE THE FACTORY'S OWN CLOCK (9 Nov 2026). "scheduled_at" is a wall time in the factory's
+// time zone (D.tz), not in the visitor's: a member in California saw New York times read as local.
+// They are shown exactly as written, and "late" is measured against now on that same clock.
+const TZ = D.tz || 'America/New_York';
+const wall = t => { const m = /^(\d{4})-(\d\d)-(\d\d)[T ](\d\d):(\d\d)/.exec(t || ''); return m ? new Date(Date.UTC(+m[1], m[2]-1, +m[3], +m[4], +m[5])) : null; };
+const when = t => { const d = wall(t); return d ? d.toLocaleString([], {timeZone:'UTC', month:'short', day:'numeric', hour:'numeric', minute:'2-digit'}) : ''; };
+function nowWall() {
+  try { const p = new Intl.DateTimeFormat('en-CA', {timeZone:TZ, year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hourCycle:'h23'})
+      .formatToParts(new Date()).reduce((a, x) => (a[x.type] = x.value, a), {});
+    return new Date(Date.UTC(+p.year, p.month-1, +p.day, +p.hour, +p.minute)); }
+  catch { return new Date(); }
+}
+const hoursLate = c => { const d = wall(c.scheduled); return d ? (nowWall() - d) / 36e5 : 0; };
+const PLATS = {instagram:'Instagram', facebook:'Facebook', youtube:'YouTube', tiktok:'TikTok'};
+// What one platform's status line means. Anything not known here is a failure, on purpose.
+function kind(v) {
+  v = String(v || ''); if (!v) return null;
+  if (/^posted|published|already on/i.test(v)) return ['good', 'live'];
+  if (/inbox|draft/i.test(v)) return ['warn', 'in your inbox'];
+  if (/still processing/i.test(v)) return ['warn', 'processing'];
+  if (/not configured/i.test(v)) return ['', 'not connected'];
+  if (/off for this account/i.test(v)) return ['', 'off'];
+  if (/skipped/i.test(v)) return ['', 'skipped'];
+  return ['bad', 'failed'];
+}
+const badOn = c => Object.keys(PLATS).filter(p => (kind((c.status || {})[p]) || [])[0] === 'bad');
+const overdue = c => !c.posted && !c.retired && c.scheduled && hoursLate(c) > 2 && !badOn(c).length;
+const toast = msg => { const t = document.getElementById('toast'); t.textContent = msg; t.hidden = false; clearTimeout(t._h); t._h = setTimeout(() => t.hidden = true, 1800); };
+async function copy(text, label) {
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; }
+  catch { const a = document.createElement('textarea'); a.value = text; document.body.append(a); a.select(); try { ok = document.execCommand('copy'); } catch {} a.remove(); }
+  if (label !== null) toast(ok ? (label || 'Copied') : 'Could not copy. Press and hold the text to copy it');
+  return ok;
+}
+// "TELL CLAUDE" STAYS ON SCREEN (9 Nov 2026). It used to flash "Copied" for 1.8 seconds and vanish:
+// a beginner who blinked had no idea what was copied, where to paste it, or that the copy had failed.
+async function tell(text) {
+  const ok = await copy(text, null);
+  document.getElementById('sh_t').textContent = ok ? 'Copied. Now paste it to your Claude' : 'Copy this text, then paste it to your Claude';
+  document.getElementById('sh_add').textContent = /:\s*$/.test(text) ? ', add your own words after it,' : '';
+  document.getElementById('sh_x').textContent = text;
+  document.getElementById('sheet').hidden = false;
+}
+const say = (text, label = 'Tell Claude') => `<button data-say="1" data-copy="${esc(text)}" title="Copies: ${esc(text)}">${esc(label)}</button>`;
+
+function statusChips(c) {
+  const s = c.status || {}, out = [];
+  for (const p of Object.keys(PLATS)) {
+    const k = kind(s[p]); if (!k) continue;
+    out.push(`<span class="chip ${k[0]}" title="${esc(s[p])}">${({instagram:'IG',facebook:'FB',youtube:'YT',tiktok:'TT'})[p]} · ${k[1]}</span>`);
+  }
+  if (c.retired) out.unshift('<span class="chip">retired</span>');
+  else if (overdue(c)) out.unshift(`<span class="chip bad">did not post · was due ${when(c.scheduled)}</span>`);
+  else if (!c.posted) out.unshift(`<span class="chip warn">${c.scheduled ? 'scheduled ' + when(c.scheduled) : 'waiting for a slot'}</span>`);
+  return out.join('');
+}
+
+// WHAT NEEDS THE MEMBER, FIRST (9 Nov 2026). The test factory showed three clips "scheduled" for a day
+// five weeks in the past, under "Up next", with nothing wrong anywhere on the page: no account was
+// connected. Everything that needs a human is now said at the top of Home, each with the one thing to do.
+function needs() {
+  const out = [], C = D.clips, hrs = (Date.now() - builtAt) / 36e5;
+  if (hrs > 3) out.push({bad:1, t:`This page last updated ${Math.round(hrs)} hours ago`,
+    p:'It should refresh every 20 minutes. Your factory may have stopped.', say:'My factory page stopped updating. Check that my factory is running and start it again.', b:'Ask Claude to check'});
+  const late = C.filter(overdue);
+  if (D.autopost != null && D.autopost !== 'on') out.push({bad:1, t:'Posting is switched off',
+    p:'Your clips are being made, but nothing is posted until your accounts are connected and posting is switched on.', say:'post: connect my accounts and switch posting on.', b:'Switch posting on'});
+  else if (late.length) out.push({bad:1, t:`${late.length} clip${late.length > 1 ? 's' : ''} should have posted and did not`,
+    p:`The oldest was due ${when(late.map(c => c.scheduled).sort()[0])}. Usually an account is not connected, or posting is switched off.`,
+    say:'My clips are not posting. Find out why, fix it, and tell me what happened.', b:'Ask Claude to fix it'});
+  const recent = C.filter(c => { const d = wall(c.scheduled || (c.posted !== 'yes' && c.posted)); return !d || (nowWall() - d) / 864e5 < 14; });
+  for (const p of Object.keys(PLATS)) {
+    const bad = recent.filter(c => badOn(c).includes(p)); if (!bad.length) continue;
+    const err = String(bad[0].status[p]).slice(0, 160);
+    const key = /token|access|permission|expired|session|oauth|unauthor|log ?in|checkpoint|password/i.test(err);
+    out.push({bad:1, t: key ? `Your ${PLATS[p]} connection stopped working` : `${bad.length} clip${bad.length > 1 ? 's' : ''} failed on ${PLATS[p]}`,
+      p:`${PLATS[p]} said: ${err}`,
+      say: key ? `Reconnect my ${PLATS[p]}. The factory said: ${err}` : `My clip "${bad[0].hook}" failed on ${PLATS[p]}: ${err}. Fix it and post it again.`,
+      b: key ? `Reconnect ${PLATS[p]}` : 'Ask Claude to fix it'});
+  }
+  const inbox = C.filter(c => /inbox|draft/i.test(String((c.status || {}).tiktok || '')) && c.views.tiktok == null && hoursLate(c) < 24 * 7);
+  if (inbox.length) out.push({t:`${inbox.length} clip${inbox.length > 1 ? 's are' : ' is'} waiting in your TikTok inbox`,
+    p:'On your phone: open TikTok, tap Inbox, open the clip, paste its caption from your Captions page, tap Post.', link:['captions.html', 'Open my captions']});
+  const left = C.filter(c => !c.posted && !c.retired && !overdue(c) && !badOn(c).length).length;
+  if (C.length && left < 3 && !out.some(x => /posted and did not|switched off/.test(x.t))) out.push({t: left ? `Only ${left} clip${left > 1 ? 's' : ''} left to post` : 'No clips left to post',
+    p:'Your Claude chooses new clips every Monday. You can also ask for more now.', say:'plan', b:'Plan more clips'});
+  return out;
+}
+function needsBlock() {
+  const n = needs();
+  return `<section class="needs"><h2>Needs <span class="gold">you</span></h2>${n.length ? n.map(x => `<div class="need ${x.bad ? 'bad' : ''}"><h3>${esc(x.t)}</h3><p class="small">${esc(x.p)}</p>
+    <div class="row">${x.say ? say(x.say, x.b) : ''}${x.link ? `<a class="btn" href="${x.link[0]}">${esc(x.link[1])}</a>` : ''}</div></div>`).join('')
+    : '<div class="need ok"><h3>Nothing needs you right now</h3><p class="small">Your factory is running by itself.</p></div>'}
+    <p class="label">Times on this page are ${esc(TZ.split('/').pop().replace(/_/g, ' '))} time</p></section>`;
+}
+
+function clipCard(c) {
+  const v = c.views, total = (v.instagram||0) + (v.youtube||0) + (v.tiktok||0);
+  const links = Object.entries(c.links || {}).filter(([,u]) => String(u).startsWith('http'))
+    .map(([p,u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${p}</a>`).join(' · ');
+  const src = c.source || {};
+  const range = src.in != null ? ` · ${Math.floor(src.in/60)}:${String(Math.round(src.in%60)).padStart(2,'0')}–${Math.floor(src.out/60)}:${String(Math.round(src.out%60)).padStart(2,'0')}` : '';
+  return `<article class="card">
+    ${c.thumb ? `<img src="${c.thumb}" alt="" loading="lazy">` : '<div class="noimg"></div>'}
+    <div class="meta">
+      <div class="hook">${esc(c.hook)}</div>
+      <div class="chips">${statusChips(c)}</div>
+      <div class="nums">${total ? `${fmt(total)} views` : ''}${c.skip != null ? ` · skip ${c.skip}%` : ''}${c.watch ? ` · ${c.watch}s watched` : ''}${c.saves != null ? ` · ${fmt(c.saves)} saves` : ''}</div>
+      <div class="small">From <a href="${esc(src.url || '#')}" target="_blank" rel="noopener">${esc(src.title || 'source')}</a>${range}</div>
+      <div class="row small"><a href="${esc(c.media)}" target="_blank" rel="noopener">Download video</a>${links ? ' · ' + links : ''}</div>
+      <div class="row"><button data-copy="${esc(c.caption)}" data-label="Caption copied">Copy caption</button>
+        ${say(`Look at my clip "${c.hook}" (${c.file}) and tell me how to make the next one stronger.`, 'Improve the next one')}</div>
+    </div></article>`;
+}
+
+const rooms = {
+  Home() {
+    const s = D.summary, next = D.clips.filter(c => !c.posted && !c.retired && !overdue(c) && !badOn(c).length).sort((a,b) => (a.scheduled||'~').localeCompare(b.scheduled||'~')).slice(0, 4);
+    const top = D.clips.filter(c => c.posted).map(c => [c, (c.views.instagram||0)+(c.views.youtube||0)+(c.views.tiktok||0)]).sort((a,b) => b[1]-a[1]).slice(0, 4).map(x => x[0]);
+    const skipNote = s.skip == null ? 'appears once Instagram reports' : (s.skip <= 40 ? 'under the 40% target' : 'target: under 40%');
+    return `${D.clips.length ? needsBlock() : ''}<section class="tiles">
+      <div class="tile"><span class="label">Clips made</span><b>${fmt(s.made)}</b><small>${fmt(s.pending)} waiting to post</small></div>
+      <div class="tile"><span class="label">Posted</span><b>${fmt(s.posted)}</b><small>across your platforms</small></div>
+      <div class="tile"><span class="label">Views</span><b>${fmt(s.views)}</b><small>Instagram + YouTube + TikTok</small></div>
+      <div class="tile"><span class="label">Skip rate</span><b>${s.skip == null ? '–' : s.skip + '%'}</b><small>${skipNote}</small></div>
+      <div class="tile"><span class="label">TikTok followers</span><b>${fmt(s.followers)}</b><small>${s.followers == null ? 'shows once TikTok is connected' : 'updated every 6 hours'}</small></div>
+    </section>
+    ${D.clips.length ? `
+    <section style="display:grid;gap:14px"><h2>Up <span class="gold">next</span></h2>
+      ${next.length ? `<div class="grid">${next.map(clipCard).join('')}</div>` : '<p class="small">No clip is scheduled right now.</p>'}</section>
+    ${top.length ? `<section style="display:grid;gap:14px"><h2>Your <span class="gold">best</span></h2><div class="grid">${top.map(clipCard).join('')}</div></section>` : ''}`
+    : `<section class="empty"><h3>Your first clips are on the way</h3>
+       <p>Your factory is downloading and transcribing your first episodes. That takes 1-3 hours after setup. Then your Claude chooses the first clips, and this page fills itself in as they are made and posted. Nothing to do until then.</p>
+       <div class="row">${say('Is my factory running? Tell me what it is doing right now and when my first clips arrive.', 'Ask Claude how it is going')}</div></section>`}`;
+  },
+  Clips() {
+    return `<section style="display:grid;gap:14px">
+      <div class="row" style="justify-content:space-between"><h2>All <span class="gold">clips</span></h2>
+        <a class="btn" href="captions.html">Captions board</a></div>
+      <div class="filters" id="f">${['All','Waiting','Live','Needs attention'].map((x,i) => `<button aria-pressed="${i===0}" data-f="${x}">${x}</button>`).join('')}
+        <input type="search" id="q" placeholder="Search hooks and captions" aria-label="Search clips"></div>
+      <div class="grid" id="cl"></div></section>`;
+  },
+  Money() {
+    const s = D.summary, m = D.dms || {};
+    if (!D.money_enc) return `<section style="display:grid;gap:14px"><h2>Your <span class="gold">money</span></h2>
+      <div class="empty"><h3>Nothing recorded yet</h3><p>Your Claude reads your affiliate portal in your own browser (clicks, sales and commission for each brand) and records it here, <b>encrypted</b>. Your repository is public, so only you, with your passphrase, can open it.</p>
+      <div class="row">${say('money: read my affiliate portal and record my numbers', 'Record my numbers')}</div></div></section>`;
+    return `<section style="display:grid;gap:14px"><h2>Your <span class="gold">money</span></h2>
+      <p class="small">Encrypted in your public repository. Your passphrase unlocks it here, in this browser only. It is never sent anywhere.</p>
+      <form class="row" id="mf"><input type="password" id="mp" placeholder="Money passphrase" aria-label="Money passphrase" autocomplete="current-password"><button class="btn primary" type="submit">Unlock</button></form>
+      <div id="mo"></div>
+      <div class="row">${say('money: read my affiliate portal and record my numbers', 'Record my latest numbers')}
+        ${say('Which hooks and keywords are bringing the most clicks and sales? Plan more of those.', 'Plan from my money')}</div></section>`;
+  },
+  Messages() {
+    const m = D.dms || {total:0, week:0, keywords:[], errors:[]};
+    const bot = D.dm_auto === 'on' || m.on;
+    return `<section style="display:grid;gap:14px">
+      <h2>Comment <span class="gold">→ DM</span></h2>
+      ${bot ? `<p class="small">When someone comments your keyword on Instagram or Facebook, the factory sends them your link in a private message within 20 minutes, with your disclosure. Nobody is messaged twice.</p>
+      <section class="tiles">
+        <div class="tile"><span class="label">Links sent</span><b>${fmt(m.total)}</b><small>all time</small></div>
+        <div class="tile"><span class="label">This week</span><b>${fmt(m.week)}</b><small>last 7 days</small></div>
+        <div class="tile"><span class="label">Best keyword</span><b>${esc((m.keywords[0]||{}).keyword || '–')}</b><small>${m.keywords[0] && m.keywords[0].per_1k != null ? m.keywords[0].per_1k + ' DMs per 1,000 views' : 'measured as comments arrive'}</small></div>
+      </section>
+      ${m.keywords.length ? `<div class="list">${m.keywords.map(k => `<div class="item"><div><b>${esc(k.keyword)}</b><div class="nums">${fmt(k.instagram)} Instagram · ${fmt(k.facebook)} Facebook${k.per_1k != null ? ` · ${k.per_1k} per 1,000 views` : ''}</div></div><span class="chip good">${fmt(k.dms)} sent</span></div>`).join('')}</div>`
+        : '<div class="empty"><h3>Listening for your keyword</h3><p>The first messages show up here as soon as someone comments your keyword.</p></div>'}`
+      : `<div class="empty"><h3>Your link is sent by Meta's own rule</h3>
+        <p>During setup your Claude built a "comment → message" rule inside your Meta Business inbox. When someone comments your keyword, Meta sends them your link within seconds.</p>
+        <p>Meta does not report those messages to this page, so there is no count here. That is normal. To see or test the rule, ask your Claude.</p></div>`}
+      ${(m.errors||[]).length ? `<h3>Last problems</h3><div class="list">${m.errors.map(e => `<div class="item"><div class="nums">${esc(e.platform)} · ${esc(e.error)}</div></div>`).join('')}</div>` : ''}
+      <div class="row">${say('Check that my comment to DM rule is switched on, and test it with me.', 'Check my rule works')}
+        ${say('Change my DM message to: ', 'Change my DM message')}
+        ${say('Change the word people comment to get my link to: ', 'Change my keyword')}</div></section>`;
+  },
+  Sources() {
+    const s = D.sources;
+    return `<section style="display:grid;gap:14px">
+      <h2>Where your clips <span class="gold">come from</span></h2>
+      <p class="small">These are this month's episodes. The factory downloads them in HD, transcribes them, and your Claude picks the moments. To add or remove one, use the buttons: your Claude changes the list for you.</p>
+      <div class="row">${say('Add this episode to my sources and plan clips from it: ', 'Add an episode')}
+        ${say('Remove this episode from my sources: ', 'Remove an episode')}
+        ${say('Find me the 5 best new Kevin Trudeau episodes for my lane and add them to my sources.', 'Find me 5 episodes')}</div>
+      ${s.length ? `<div class="list">${s.map(e => `<div class="item"><div><a href="${esc(e.url || '#')}" target="_blank" rel="noopener">${esc(e.title)}</a><div class="nums">${esc(e.id)}</div></div>
+        <span class="chip ${e.planned ? 'good' : 'warn'}">${e.planned ? 'clipped' : 'waiting'}</span></div>`).join('')}</div>`
+      : '<div class="empty"><h3>No sources chosen yet</h3><p>Type <b>plan</b> in Claude and it picks the best episodes for your lane, or add your own with the buttons above.</p></div>'}
+      <p class="small muted">Use only footage the affiliate program authorises.</p></section>`;
+  },
+  Style() {
+    const st = Object.assign({accent_color:'#FFE500', text_color:'white', shadow:'heavy', uppercase:true, hook_seconds:4.5, caption_size:72, hook_size:92}, D.style);
+    return `<section class="two">
+      <div style="display:grid;gap:14px">
+        <h2>Your <span class="gold">look</span></h2>
+        <p class="small">Change any of these to see your clip update here. When you like it, press <b>Use this look</b> and paste it to your Claude. Every clip from then on is made this way.</p>
+        <div class="form">
+          <label><span class="label">Accent colour (payoff line, numbers)</span><input type="color" id="s_accent" value="${/^#/.test(st.accent_color) ? st.accent_color : '#FFE500'}"></label>
+          <label><span class="label">Text colour</span><input type="color" id="s_text" value="${/^#/.test(st.text_color) ? st.text_color : '#FFFFFF'}"></label>
+          <label><span class="label">Shadow</span><select id="s_shadow">${['heavy','soft','outline','none'].map(x => `<option ${x===st.shadow?'selected':''}>${x}</option>`).join('')}</select></label>
+          <label><span class="label">Capitals</span><select id="s_upper"><option value="true" ${st.uppercase?'selected':''}>ALL CAPS</option><option value="false" ${!st.uppercase?'selected':''}>Normal case</option></select></label>
+          <label><span class="label">Hook stays on screen (seconds)</span><input type="text" id="s_secs" inputmode="decimal" value="${st.hook_seconds}"></label>
+        </div>
+        <div class="row"><button class="btn primary" id="s_copy">Use this look</button>
+          ${say('style: ', 'Describe a look to Claude')}</div>
+        <p class="small">You can also ask for anything not listed: your own font, a new motion, a sound under the hook, a different layout. Type <b>style</b> in Claude and describe it.</p>
+      </div>
+      <div class="preview" id="pv" aria-label="Preview of your hook and caption"><div class="h" id="pv_h">How rich people<br><span>actually buy houses</span></div><div class="c" id="pv_c">$40</div></div>
+    </section>`;
+  },
+  Brand() {
+    return `<section style="display:grid;gap:14px">
+      <h2>Your <span class="gold">voice</span></h2>
+      <p class="small">Your Claude reads this before every clip it chooses. To change anything, tell your Claude in your own words and the next <b>plan</b> follows it.</p>
+      <div class="row">${say('Change my brand: ', 'Change my brand')}
+        ${say('Here is a reel I love. Learn from it for my next plan: ', 'Teach it a reel')}</div>
+      <pre>${esc(D.brand || 'Not written yet. Your Claude writes it with you during setup.')}</pre>
+      ${D.report ? `<h3>Latest factory report</h3><pre>${esc(D.report)}</pre>` : ''}</section>`;
+  },
+  Updates() {
+    const k = D.kit || {};
+    return `<section style="display:grid;gap:14px">
+      <h2>Updates &amp; <span class="gold">help</span></h2>
+      <p class="small">Your factory updates itself. When a new version comes out it is installed within a few hours, or at your next weekly plan. Your brand, style, clips and keys are never touched.</p>
+      <div class="list">
+        <div class="item"><div><b>Your version</b><div class="nums">${esc(k.version || '1.0.0')}</div></div><span class="chip" id="up">checking…</span></div>
+        <div class="item"><div><b>Problems the factory reported</b><div class="nums" id="iss">checking…</div></div>${say('Read the problems my factory reported and fix them.', 'Ask Claude to fix')}</div>
+      </div>
+      <div id="changes"></div>
+      <div class="row">${say('Something is not working: ', 'Report a problem')}
+        ${say('Is my factory running? Tell me what it is doing right now.', 'Is it running?')}
+        ${say('What new things can my factory do that I am not using yet?', 'What am I not using?')}</div></section>`;
+  },
+};
+
+const order = Object.keys(rooms);
+let current = (location.hash || '').slice(1);
+if (!order.includes(current)) current = 'Home';
+function show(name) {
+  current = name;
+  document.getElementById('tabs').innerHTML = order.map(n => `<button role="tab" aria-selected="${n===name}" data-room="${n}">${n}</button>`).join('');
+  document.getElementById('room').innerHTML = rooms[name]();
+  if (name === 'Clips') clipsWire();
+  if (name === 'Style') styleWire();
+  if (name === 'Updates') updatesWire();
+  if (name === 'Money') moneyWire();
+  history.replaceState(null, '', '#' + name);
+}
+function clipsWire() {
+  let f = 'All';
+  const draw = () => {
+    const q = (document.getElementById('q').value || '').toLowerCase();
+    const list = D.clips.filter(c => {
+      const bad = badOn(c).length || overdue(c);
+      if (f === 'Waiting' && (c.posted || c.retired)) return false;
+      if (f === 'Live' && !c.posted) return false;
+      if (f === 'Needs attention' && !bad) return false;
+      return !q || (c.hook + ' ' + c.caption).toLowerCase().includes(q);
+    });
+    document.getElementById('cl').innerHTML = list.length ? list.map(clipCard).join('') : '<div class="empty">No clips here yet.</div>';
+  };
+  document.getElementById('f').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; f = b.dataset.f;
+    document.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); });
+  document.getElementById('q').addEventListener('input', draw); draw();
+}
+function styleWire() {
+  const g = id => document.getElementById(id);
+  const shadows = {heavy:'0 5px 8px rgba(0,0,0,.85)', soft:'0 4px 8px rgba(0,0,0,.55)', outline:'0 0 6px #000, 0 0 2px #000', none:'none'};
+  const cur = () => ({accent_color:g('s_accent').value.toUpperCase(), text_color:g('s_text').value.toUpperCase(), shadow:g('s_shadow').value,
+    uppercase:g('s_upper').value === 'true', hook_seconds:parseFloat(g('s_secs').value) || 4.5});
+  const paint = () => { const s = cur(), h = g('pv_h'), c = g('pv_c');
+    [h, c].forEach(el => { el.style.color = s.text_color; el.style.textShadow = shadows[s.shadow]; el.style.textTransform = s.uppercase ? 'uppercase' : 'none'; });
+    h.querySelector('span').style.color = s.accent_color; c.style.color = s.accent_color; };
+  ['s_accent','s_text','s_shadow','s_upper','s_secs'].forEach(id => g(id).addEventListener('input', paint));
+  g('s_copy').addEventListener('click', () => tell('style: change my look to exactly this: ' + JSON.stringify(cur())));
+  paint();
+}
+async function openMoney(pass) {
+  const b = Uint8Array.from(atob(D.money_enc), c => c.charCodeAt(0));
+  const salt = b.slice(8, 16), ct = b.slice(16);
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveBits']);
+  const bits = new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2', salt, iterations:100000, hash:'SHA-256'}, base, 384));
+  const key = await crypto.subtle.importKey('raw', bits.slice(0, 32), 'AES-CBC', false, ['decrypt']);
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-CBC', iv:bits.slice(32, 48)}, key, ct)));
+}
+function moneyWire() {
+  const f = document.getElementById('mf'); if (!f) return;
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const out = document.getElementById('mo');
+    try {
+      const d = await openMoney(document.getElementById('mp').value);
+      const rows = d.entries || [], sum = k => rows.reduce((a, r) => a + (Number(r[k]) || 0), 0);
+      const brands = {}; rows.forEach(r => { const b = brands[r.brand] ||= {clicks:0, sales:0, commission:0};
+        b.clicks += Number(r.clicks)||0; b.sales += Number(r.sales)||0; b.commission += Number(r.commission)||0; });
+      const dm = D.dms || {}, v = D.summary.views;
+      out.innerHTML = `<section class="tiles">
+        <div class="tile"><span class="label">Views</span><b>${fmt(v)}</b><small>all platforms</small></div>
+        <div class="tile"><span class="label">Links by DM</span><b>${fmt(dm.total)}</b><small>comment → DM</small></div>
+        <div class="tile"><span class="label">Clicks</span><b>${fmt(sum('clicks'))}</b><small>from your portal</small></div>
+        <div class="tile"><span class="label">Sales</span><b>${fmt(sum('sales'))}</b><small>${sum('clicks') ? (100*sum('sales')/sum('clicks')).toFixed(1) + '% of clicks' : ''}</small></div>
+        <div class="tile"><span class="label">Commission</span><b>$${sum('commission').toLocaleString(undefined,{minimumFractionDigits:2, maximumFractionDigits:2})}</b><small>from your portal</small></div></section>
+        <div class="list">${Object.entries(brands).sort((a,b) => b[1].commission - a[1].commission).map(([b, x]) => `<div class="item"><div><b>${esc(b)}</b><div class="nums">${fmt(x.clicks)} clicks · ${fmt(x.sales)} sales</div></div><span class="chip good">$${x.commission.toFixed(2)}</span></div>`).join('')}</div>
+        <p class="nums">Last recorded ${esc((rows[rows.length-1]||{}).date || '')}</p>`;
+    } catch { out.innerHTML = '<p class="small" style="color:var(--bad)">That passphrase did not open it. Check capital letters and try again. Forgot it? Nobody can recover it, but your Claude can start a new record: tell it "I forgot my money passphrase, start my money record again".</p>'; }
+  });
+}
+async function updatesWire() {
+  const k = D.kit || {}, up = document.getElementById('up');
+  try {
+    if (!k.upstream) throw 0;
+    const r = await fetch(`https://raw.githubusercontent.com/${k.upstream}/main/KIT.json`, {cache:'no-store'});
+    const u = await r.json();
+    const num = v => String(v || '0').split('.').map(Number);
+    const a = num(u.version), b = num(k.version);
+    const newer = a[0] - b[0] || a[1] - b[1] || a[2] - b[2];
+    up.textContent = newer > 0 ? `${u.version} is installing by itself` : 'newest version';
+    const newerOut = newer > 0;
+    up.className = 'chip ' + (newerOut ? 'warn' : 'good');
+    if (newerOut && u.changes) document.getElementById('changes').innerHTML = `<h3>What's new in ${esc(u.version)}</h3><ul>${u.changes.slice(0, 4).map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="small">Nothing to do. Want it this minute? Type <b>update</b> in your Claude.</p>`;
+  } catch { up.textContent = 'could not check right now'; up.className = 'chip'; }
+  try {
+    const r = await fetch(`https://api.github.com/repos/${R}/issues?state=open&per_page=20`);
+    const a = (await r.json()).filter(i => !i.pull_request);
+    const issEl = document.getElementById('iss'); if (issEl) issEl.textContent = a.length ? `${a.length} open: ${a.slice(0,2).map(i => i.title).join(' · ')}` : 'none open';
+  } catch { const e = document.getElementById('iss'); if (e) e.textContent = 'could not check right now'; }
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-room]'); if (t) { show(t.dataset.room); return; }
+  const c = e.target.closest('[data-copy]'); if (c) { c.dataset.say ? tell(c.dataset.copy) : copy(c.dataset.copy, c.dataset.label); return; }
+  if (e.target.id === 'sh_close') document.getElementById('sheet').hidden = true;
+  if (e.target.id === 'sh_again') copy(document.getElementById('sh_x').textContent, 'Copied');
+  if (e.target.id === 'newer') location.reload();
+});
+// LIVE: the factory rewrites this page on every run. A newer one is OFFERED, never forced: the old
+// automatic reload wiped a half-typed passphrase or a look being tried in the Style room.
+function fresh() { const m = Math.max(0, Math.round((Date.now() - builtAt) / 60000));
+  document.getElementById('fresh').textContent = m < 60 ? `updated ${m} min ago` : `updated ${builtAt.toLocaleString([], {month:'short', day:'numeric', hour:'numeric', minute:'2-digit'})}`;
+  document.getElementById('dot').style.background = m < 90 ? 'var(--good)' : (m < 180 ? 'var(--warn)' : 'var(--bad)'); }
+async function poll() {
+  try { const r = await fetch(location.pathname + '?t=' + Date.now(), {cache:'no-store'}); const t = await r.text();
+    const m = t.match(/"built": "([^"]+)"/); if (m && m[1] !== D.built) document.getElementById('newer').hidden = false; } catch {}
+}
+fresh(); setInterval(fresh, 60000); setInterval(poll, 300000);
+show(current);
+</script>
+</body>
+</html>

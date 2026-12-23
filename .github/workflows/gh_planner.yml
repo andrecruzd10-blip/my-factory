@@ -1,0 +1,36 @@
+# THE FREE CLIP PICKER (kit 1.9.0, from the live accounts): GitHub picks your clips every 6 hours, computer off,
+# with your own free Google AI Studio key (secret GHP_KEY; tell your Claude: picker key). No key yet: it does nothing.
+# Optional: secret GROQ_KEY (free Groq) as a second picker, variable GHP_MODELS to name models. See factory/gh_planner.py.
+name: gh_planner
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 0,6,12,18 * * *"
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: gh_planner
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q opencv-python-headless pillow numpy
+      - name: plan
+        env:
+          GROQ_KEY: ${{ secrets.GROQ_KEY }}
+          GHP_URL: ${{ secrets.GHP_URL || 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions' }}
+          GHP_KEY: ${{ secrets.GHP_KEY }}
+          GHP_MODELS: ${{ vars.GHP_MODELS }}
+          GH_TOKEN: ${{ github.token }}
+          TRANSCRIPT_KEY: ${{ secrets.TRANSCRIPT_KEY }}
+          GHP_FORCE: ${{ vars.GHP_FORCE }}
+        run: |
+          git config user.name "gh-planner"; git config user.email "actions@github.com"
+          python factory/gh_planner.py

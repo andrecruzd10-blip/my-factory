@@ -1,0 +1,17 @@
+# The video files live in a GitHub Release, never in the repository. A checkout
+# on every scheduled run must stay small; run_once.py fetches only the one clip
+# it is about to publish.
+media/
+*.pyc
+__pycache__/
+work/
+kit/dustin/
+my_brand/LOOK_PREVIEW.jpg
+
+# set-up scratch files: addresses and logs, never a key
+.key_box_url
+.tt_landed
+.tt_auth_url
+.yt_auth_url
+.gh_login.txt
+.*_key.log

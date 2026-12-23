@@ -1,0 +1,41 @@
+# THE HEARTBEAT. GitHub's own schedule is best-effort: post.yml asks for every 20
+# minutes and on the pilot account it ran every 6-7 hours, so clips sat unposted.
+# A job that is already running is not throttled: this one starts post.yml every
+# 20 minutes for ~5h40m, then starts itself again before GitHub's 6-hour limit.
+# Free on a public repository (it only sleeps). To stop it: Actions -> pulse ->
+# "..." -> Disable workflow.
+name: pulse
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "7 */6 * * *"        # restarts the heartbeat if the chain ever breaks
+permissions:
+  actions: write
+concurrency:
+  group: pulse
+  cancel-in-progress: false
+jobs:
+  beat:
+    if: github.repository != 'kamaycampos/affiliate-factory'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Start post.yml every 20 minutes
+        run: |
+          for i in $(seq 1 17); do
+            gh workflow run post.yml -f dry_run=false || echo "dispatch $i failed - next one in 20 min"
+            # GitHub's own timer skipped every cadence run and a TikTok-stats run (17 Oct
+            # 2026); the heartbeat never sleeps through, so it carries them: cadence every
+            # 2 h (the 4-6/day rule), TikTok stats once per heartbeat (~6 h).
+            if [ $((i % 6)) -eq 1 ]; then gh workflow run cadence.yml || echo "cadence dispatch failed"; fi
+            if [ "$i" -eq 1 ]; then gh workflow run tiktok_stats.yml || echo "stats dispatch failed"; fi
+            # 9 Nov 2026: every copy installs the newest kit version by itself, once per heartbeat.
+            if [ "$i" -eq 1 ]; then gh workflow run kit_update.yml || echo "kit update dispatch failed"; fi
+            sleep 1200
+          done
+      - name: Hand over to the next heartbeat
+        if: ${{ !cancelled() }}
+        run: gh workflow run pulse.yml
