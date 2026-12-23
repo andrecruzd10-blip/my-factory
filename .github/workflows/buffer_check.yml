@@ -1,0 +1,33 @@
+# Andre's own helper: shows which Buffer organization and TikTok channel the key reaches.
+# Prints IDs and names only, never the key. Runs only by hand.
+name: buffer_check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+    steps:
+      - shell: python
+        run: |
+          import json, os, urllib.error, urllib.request
+          def ask(q, v=None):
+              req = urllib.request.Request("https://api.buffer.com",
+                  data=json.dumps({"query": q, "variables": v or {}}).encode(),
+                  headers={"Authorization": "Bearer " + os.environ["BUFFER_API_KEY"].strip(), "Content-Type": "application/json"})
+              try:
+                  return json.load(urllib.request.urlopen(req, timeout=30))
+              except urllib.error.HTTPError as e:
+                  return {"errors": [f"HTTP {e.code}"]}
+          r = ask("{ account { organizations { id name } } }")
+          orgs = ((r.get("data") or {}).get("account") or {}).get("organizations") or []
+          if not orgs:
+              raise SystemExit(f"Buffer refused the key: {str(r.get('errors') or '')[:150]}")
+          for o in orgs:
+              c = ask("query($o:OrganizationId!){ channels(input:{organizationId:$o}) { id name service } }", {"o": o["id"]})
+              for x in ((c.get("data") or {}).get("channels") or []):
+                  print(f"::notice::ORG {o['id']} CHANNEL {x['id']} {x['service']} @{x['name']}")
