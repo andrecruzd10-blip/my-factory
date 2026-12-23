@@ -165,7 +165,7 @@ for r in sorted(results, key=lambda r: str(r["shard"])):
             tmp = os.path.join("/tmp", asset)
             shutil.copy(src, tmp)
             up = subprocess.run(["gh", "release", "upload", "media", tmp, "--clobber",
-                                 "-R", os.environ.get("GITHUB_REPOSITORY", "YOUR-GITHUB-NAME/YOUR-REPO")],
+                                 "-R", os.environ.get("GITHUB_REPOSITORY", "andrecruzd10-blip/my-factory")],
                                 capture_output=True, text=True)
             if up.returncode == 0:
                 arms.append({"rel": "_VARIANTS/" + v["file"], "hook": v["hook"]})

@@ -43,7 +43,7 @@ You are running a member's copy of **The Affiliate Factory**. It is a clip machi
 7. **Make the picking automatic, 24/7 (kit 1.9.0).** (a) **The free clip picker:** GitHub picks their clips every 6 hours with the computer off, the same way the live accounts pick theirs, using their OWN free Google AI Studio key. Start `python3 -u picker_key.py > .picker_key.log 2>&1 &` and open the address in `.key_box_url`; open **aistudio.google.com/apikey** in another tab (signed in with their own Google account) → **Create API key** → any project. They copy the key, paste it in the box, click **Save**. It checks the key, stores secret `GHP_KEY` and starts the first pick. Free, no card; never share one key between two factories (each has its own daily limit). (b) **The weekly look:** create a weekly scheduled task in their Claude app (local, so it can read `~/.REPO-NAME.keys`): every Monday 9:00 their time, working folder = this repository, prompt `plan, then report`. It installs the newest kit, plans by hand if the picker left the queue thin, and reports. They can also type `plan` any day.
 
 ### Their control panel
-Their website at `https://YOUR-GITHUB-NAME.github.io/YOUR-REPO/` is the member's control room. It is rebuilt every 20 minutes by `panel/build_panel.py`. It has six rooms:
+Their website at `https://andrecruzd10-blip.github.io/my-factory/` is the member's control room. It is rebuilt every 20 minutes by `panel/build_panel.py`. It has six rooms:
 - **Home**: totals, what is up next, and their best clips
 - **Clips**: every clip with its status per platform, numbers, source and timestamps, and its caption
 - **Sources**: the episodes they clip from
@@ -77,7 +77,7 @@ Routines run in the cloud without a browser, so `money` happens whenever they ta
 Brand folders are `KT_<ONEWORD>`, one per episode. Never use `AR_`. Push to a `claude/plans-<date>` branch. The repo merges plans and builds the clips by itself.
 
 ### `clips`: what got made
-Read `state/manifest.json` and `factory/reports/latest.md`. List each new clip with its hook, length and status. Point them to their board at `https://YOUR-GITHUB-NAME.github.io/YOUR-REPO/`, where every clip has its caption ready to copy.
+Read `state/manifest.json` and `factory/reports/latest.md`. List each new clip with its hook, length and status. Point them to their board at `https://andrecruzd10-blip.github.io/my-factory/`, where every clip has its caption ready to copy.
 
 ### `post`: switch on autopilot (optional, any time)
 Walk them through `SETUP_POSTING.md` (for Instagram + Facebook follow `SETUP_META.md` step by step, doing every "Claude" step yourself), one platform at a time, in the order Instagram + Facebook first (one Meta setup covers both), then YouTube, then TikTok, then TikTok-posts-itself through their own free Buffer (`buffer_key.py`; offer it to every member, also ones set up before 1.7.0). When Instagram + Facebook are connected, also switch on **comment → DM**:
