@@ -29,5 +29,5 @@ Calm teacher: short, plain sentences.
 - **Offer:** my affiliate link to the free Your Wish Is Your Command audios (the `OFFER_URL` secret)
 
 ## Posting
-- **Platforms:** Studio mode. I post by hand to TikTok, Instagram and Facebook.
-- **Times (my time zone):** America/Guatemala, times to be decided
+- **Platforms:** TikTok posts by itself (Buffer). Instagram and Facebook: to be connected.
+- **Times (my time zone):** America/Guatemala, 11:30 and 17:30
