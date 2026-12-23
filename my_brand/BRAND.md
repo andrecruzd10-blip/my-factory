@@ -3,7 +3,7 @@
 
 ## Who I am
 - **Name my audience knows:** Success Secrets
-- **Handles:** Instagram @the.success.principles.kt · TikTok @the.success.frequency · YouTube: none yet · Facebook page: The Billionaire Secret Archives
+- **Handles:** Instagram @the.success.principles.kt · TikTok @the.success.mindsett · YouTube: none yet · Facebook page: The Billionaire Secret Archives
 - Independent affiliate. Never present the account as Kevin Trudeau's or GIN's official account.
 
 ## Who I'm talking to
