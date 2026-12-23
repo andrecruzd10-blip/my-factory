@@ -1,7 +1,43 @@
 {
- "clips": {},
+ "clips": {
+  "ep_v7fvnxm/HOW-VERY-SUCCESSFUL-PEOPLE-LIVE": {
+   "plan": "ep_v7fvnxm",
+   "source": "v7fvnxm.mp4",
+   "brand": "KT_HABITS",
+   "tries": 1,
+   "why": [
+    "drop KT_HABITS/HOW-VERY-SUCCESSFUL-PEOPLE-LIVE: hook - 903px wide at 44px - over the 780px safe zone, will be cut off on a phone"
+   ],
+   "slug": "HOW-VERY-SUCCESSFUL-PEOPLE-LIVE",
+   "in": 124.0,
+   "out": 188.0,
+   "start_words": "If you would actually compare",
+   "end_words": "into words and actions.",
+   "hook": [
+    "How very successful people live"
+   ]
+  },
+  "ep_v7gisy0/STOP-WORRYING-ABOUT-THE-HOW": {
+   "plan": "ep_v7gisy0",
+   "source": "v7gisy0.mp4",
+   "brand": "KT_FORMULA",
+   "tries": 1,
+   "why": [
+    "FAIL 01_STOP-WORRYING-ABOUT-THE-HOW_65s.mp4: [FAIL] 01_STOP-WORRYING-ABOUT-THE-HOW_65s.mp4                 11 captions vs the sound  median -0.00s  worst-10% 0.78s  | words captioned 98%"
+   ],
+   "slug": "STOP-WORRYING-ABOUT-THE-HOW",
+   "in": 398.4,
+   "out": 471.08,
+   "start_words": "Oh, stop right here, by",
+   "end_words": "that will keep you broke.",
+   "hook": [
+    "Stop right here",
+    "about the how"
+   ]
+  }
+ },
  "attempts": {
-  "ep_v7fvnxm": 1,
-  "ep_v7gisy0": 1
+  "ep_v7fvnxm": 2,
+  "ep_v7gisy0": 2
  }
 }
