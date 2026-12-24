@@ -56,7 +56,11 @@
    "hook": "This is why you pushing the gas",
    "bytes": 42198737,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2026-12-25T10:59",
+   "cta_keyword": "WISH",
+   "cta_variant": 0,
+   "cta_kind": "offer"
   },
   {
    "file": "KT_YOU/01_THE-MILLION-DOLLAR-AD-TWEAK_51s.mp4",
@@ -64,7 +68,11 @@
    "hook": "The money started pouring in instantly",
    "bytes": 44195615,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2026-12-25T17:14",
+   "cta_keyword": "WISH",
+   "cta_variant": 1,
+   "cta_kind": "offer"
   },
   {
    "file": "KT_YOU/02_THE-THOUSAND-POUND-BACKPACK-OF-DEBT_59s.mp4",
@@ -72,7 +80,11 @@
    "hook": "The rich lose the rocks",
    "bytes": 47134726,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2026-12-26T11:27",
+   "cta_keyword": "WISH",
+   "cta_variant": 2,
+   "cta_kind": "question"
   }
  ]
 }
