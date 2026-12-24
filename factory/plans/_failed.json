@@ -173,6 +173,23 @@
     "How to be",
     "a finance manager"
    ]
+  },
+  "ep_v79sijs/THE-CREDIT-CARD-REPORTING-DATE-TRAP": {
+   "plan": "ep_v79sijs",
+   "source": "v79sijs.mp4",
+   "brand": "KT_DEBT",
+   "tries": 1,
+   "why": [
+    "drop KT_DEBT/THE-CREDIT-CARD-REPORTING-DATE-TRAP: hook - 813px wide at 44px - over the 780px safe zone, will be cut off on a phone"
+   ],
+   "slug": "THE-CREDIT-CARD-REPORTING-DATE-TRAP",
+   "in": 1233.92,
+   "out": 1284.08,
+   "start_words": "When the credit card company",
+   "end_words": "the magic secret.",
+   "hook": [
+    "The secret to the credit card"
+   ]
   }
  },
  "attempts": {
@@ -183,6 +200,7 @@
   "ep_v7gisy0_p2": 2,
   "ep_v7bf6rm": 2,
   "ep_v7bqmls": 2,
-  "ep_v79sijs": 1
+  "ep_v79sijs": 2,
+  "ep_v7a3nuu": 1
  }
 }
