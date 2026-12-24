@@ -85,6 +85,24 @@
    "hook": [
     "You place an order on amazon"
    ]
+  },
+  "ep_v7aqp6u/THE-THREE-PILLARS-OF-WEALTH-DNA": {
+   "plan": "ep_v7aqp6u",
+   "source": "v7aqp6u.mp4",
+   "brand": "KT_WEALTH4",
+   "tries": 1,
+   "why": [
+    "FAIL 02_THE-THREE-PILLARS-OF-WEALTH-DNA_53s.mp4: ends off the planned words: plan ends 'money itself is bad?', clip ends 'subconscious vibration that money itself is'"
+   ],
+   "slug": "THE-THREE-PILLARS-OF-WEALTH-DNA",
+   "in": 782.0,
+   "out": 835.0,
+   "start_words": "You have three pillars in",
+   "end_words": "money itself is bad?",
+   "hook": [
+    "You have three",
+    "pillars in your DNA"
+   ]
   }
  },
  "attempts": {
@@ -92,6 +110,8 @@
   "ep_v7gisy0": 2,
   "ep_v7dfhw8": 2,
   "ep_v7ens12": 2,
-  "ep_v7gisy0_p2": 2
+  "ep_v7gisy0_p2": 2,
+  "ep_v7bf6rm": 1,
+  "ep_v7bqmls": 1
  }
 }
