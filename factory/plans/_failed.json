@@ -103,6 +103,58 @@
     "You have three",
     "pillars in your DNA"
    ]
+  },
+  "ep_v7bf6rm/THE-TWO-STEP-FORMULA-FOR-BILLIONS": {
+   "plan": "ep_v7bf6rm",
+   "source": "v7bf6rm.mp4",
+   "brand": "KT_THE3",
+   "tries": 1,
+   "why": [
+    "drop KT_THE3/THE-TWO-STEP-FORMULA-FOR-BILLIONS: hook - 989px wide at 44px - over the 780px safe zone, will be cut off on a phone"
+   ],
+   "slug": "THE-TWO-STEP-FORMULA-FOR-BILLIONS",
+   "in": 6.8,
+   "out": 69.2,
+   "start_words": "There is a two-step formula",
+   "end_words": "be around other people.",
+   "hook": [
+    "The secret to unlocking persuasion"
+   ]
+  },
+  "ep_v7bqmls/THE-WEALTH-ATTRACTOR-IN-EVERY-HOME": {
+   "plan": "ep_v7bqmls",
+   "source": "v7bqmls.mp4",
+   "brand": "KT_THE2",
+   "tries": 1,
+   "why": [
+    "drop KT_THE2/THE-WEALTH-ATTRACTOR-IN-EVERY-HOME: hook - 1021px wide at 44px - over the 780px safe zone, will be cut off on a phone"
+   ],
+   "slug": "THE-WEALTH-ATTRACTOR-IN-EVERY-HOME",
+   "in": 608.5,
+   "out": 686.5,
+   "start_words": "What then is the single",
+   "end_words": "all have old books.",
+   "hook": [
+    "The number one powerful attractor"
+   ]
+  },
+  "ep_v7bqmls/THREE-THINGS-TO-ATTRACT-WEALTH": {
+   "plan": "ep_v7bqmls",
+   "source": "v7bqmls.mp4",
+   "brand": "KT_THE2",
+   "tries": 1,
+   "why": [
+    "render refused:   FIX  KT_THE2/THREE-THINGS-TO-ATTRACT-WEALTH     out    754.0  advert    753.5  +0.5s into it"
+   ],
+   "slug": "THREE-THINGS-TO-ATTRACT-WEALTH",
+   "in": 694.5,
+   "out": 749.5,
+   "start_words": "If a person wants to",
+   "end_words": "abundance, prosperity, and success.",
+   "hook": [
+    "Do those 3 things",
+    "if you want wealth"
+   ]
   }
  },
  "attempts": {
@@ -111,7 +163,7 @@
   "ep_v7dfhw8": 2,
   "ep_v7ens12": 2,
   "ep_v7gisy0_p2": 2,
-  "ep_v7bf6rm": 1,
-  "ep_v7bqmls": 1
+  "ep_v7bf6rm": 2,
+  "ep_v7bqmls": 2
  }
 }
