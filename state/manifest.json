@@ -140,7 +140,11 @@
    "hook": "The first way to manifest something",
    "bytes": 49188014,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2026-12-28T17:50",
+   "cta_keyword": "WISH",
+   "cta_variant": 0,
+   "cta_kind": "offer"
   },
   {
    "file": "KT_WEALTH4/01_THE-100-MILLION-DOLLAR-STANDARD_48s.mp4",
@@ -148,7 +152,11 @@
    "hook": "You would have to have 100 million cash",
    "bytes": 36035020,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2026-12-29T11:38",
+   "cta_keyword": "WISH",
+   "cta_variant": 1,
+   "cta_kind": "offer"
   }
  ]
 }
