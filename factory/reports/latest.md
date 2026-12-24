@@ -1,27 +1,25 @@
-## ep_v7bf6rm: 0 of 1 clip(s) passed every gate
+## ep_v79sijs: 0 of 1 clip(s) passed every gate
 
 
-## 2026-12-24 08:28
-  drop KT_THE3/THE-TWO-STEP-FORMULA-FOR-BILLIONS: hook - 989px wide at 44px - over the 780px safe zone, will be cut off on a phone
-ep_v7bf6rm__s0 (KT_THE3): 0 of 1 passed pre-render gates
+## 2026-12-24 13:16
+  drop KT_DEBT/THE-CREDIT-CARD-REPORTING-DATE-TRAP: hook - 813px wide at 44px - over the 780px safe zone, will be cut off on a phone
+ep_v79sijs__s0 (KT_DEBT): 0 of 1 passed pre-render gates
 nothing to build
 
 
-- **RETIRED** after 2 runs with nothing passing; its clips go back to the planner (factory/plans/_failed.json)
-
-## ep_v7bqmls: 0 of 2 clip(s) passed every gate
+## ep_v7c2880: 1 of 1 clip(s) passed every gate
 
 
-## 2026-12-24 08:28
-  drop KT_THE2/THE-WEALTH-ATTRACTOR-IN-EVERY-HOME: hook - 1021px wide at 44px - over the 780px safe zone, will be cut off on a phone
-ep_v7bqmls__s0 (KT_THE2): 1 of 2 passed pre-render gates
+## 2026-12-24 13:18
+ep_v7c2880__s0 (KT_MINDSET): 1 of 1 passed pre-render gates
 
-RENDER ep_v7bqmls__s0
-  render refused:   FIX  KT_THE2/THREE-THINGS-TO-ATTRACT-WEALTH     out    754.0  advert    753.5  +0.5s into it
-
-1 to fix, 0 already published (cannot be changed)
-render refused: a clip runs past the teaching into the advert
+RENDER ep_v7c2880__s0
+  PASS 01_HOW-TO-BE-A-FINANCE-MANAGER_40s.mp4  01_HOW-TO-BE-A-FINANCE-MANAGER_40s.mp4                 10 captions vs the sound  median +0
+       FIRST 5s : You need to give me a class course this week on how to be a finance manager, which he did. So I went in there. | LAST  8s : in that new opportunity than I did at the other one. So when one door closes, another door will open.
+TEST MODE - passing clips NOT uploaded or queued: KT_MINDSET
 
 
+- **NOT QUEUED** `01_HOW-TO-BE-A-FINANCE-MANAGER_40s.mp4` - opens mid-sentence on "go, you need"
 
-- **RETIRED** after 2 runs with nothing passing; its clips go back to the planner (factory/plans/_failed.json)
+## UPLOAD
+nothing new to add

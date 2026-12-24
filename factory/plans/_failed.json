@@ -155,6 +155,24 @@
     "Do those 3 things",
     "if you want wealth"
    ]
+  },
+  "ep_v7c2880/HOW-TO-BE-A-FINANCE-MANAGER": {
+   "plan": "ep_v7c2880",
+   "source": "v7c2880.mp4",
+   "brand": "KT_MINDSET",
+   "tries": 1,
+   "why": [
+    "NOT QUEUED** `01_HOW-TO-BE-A-FINANCE-MANAGER_40s.mp4` - opens mid-sentence on \"go, you need\""
+   ],
+   "slug": "HOW-TO-BE-A-FINANCE-MANAGER",
+   "in": 178.24,
+   "out": 225.2,
+   "start_words": "\"You need to give me",
+   "end_words": "another door will open.",
+   "hook": [
+    "How to be",
+    "a finance manager"
+   ]
   }
  },
  "attempts": {
@@ -164,6 +182,7 @@
   "ep_v7ens12": 2,
   "ep_v7gisy0_p2": 2,
   "ep_v7bf6rm": 2,
-  "ep_v7bqmls": 2
+  "ep_v7bqmls": 2,
+  "ep_v79sijs": 1
  }
 }
