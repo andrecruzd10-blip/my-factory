@@ -92,7 +92,11 @@
    "hook": "You get addicted to your habits",
    "bytes": 77274610,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2026-12-26T18:05",
+   "cta_keyword": "WISH",
+   "cta_variant": 0,
+   "cta_kind": "offer"
   },
   {
    "file": "KT_MIND/01_HOW-TO-CONTROL-THE-MIND-AND-MONEY_72s.mp4",
@@ -100,7 +104,11 @@
    "hook": "How to control the mind for a million",
    "bytes": 64029103,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2026-12-27T17:06",
+   "cta_keyword": "WISH",
+   "cta_variant": 2,
+   "cta_kind": "question"
   },
   {
    "file": "KT_POSITIVE/01_THE-MOST-POWERFUL-EMOTION-IS-DISGUST_76s.mp4",
@@ -108,7 +116,11 @@
    "hook": "The most powerful emotion is disgust",
    "bytes": 62206171,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2026-12-27T11:02",
+   "cta_keyword": "WISH",
+   "cta_variant": 1,
+   "cta_kind": "offer"
   },
   {
    "file": "KT_WEALTH2/01_THE-LADDER-OF-MANIFESTATION-WORDS_55s.mp4",
@@ -116,7 +128,11 @@
    "hook": "The first one is if you say something",
    "bytes": 40131903,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2026-12-28T11:30",
+   "cta_keyword": "WISH",
+   "cta_variant": 3,
+   "cta_kind": "offer"
   }
  ]
 }
