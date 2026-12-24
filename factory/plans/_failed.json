@@ -51,13 +51,47 @@
    "hook": [
     "Rich people in the country club"
    ]
+  },
+  "ep_v7ens12/THE-100-MILLION-DOLLAR-SUCCESS-MARK": {
+   "plan": "ep_v7ens12",
+   "source": "v7ens12.mp4",
+   "brand": "KT_YOUR2",
+   "tries": 1,
+   "why": [
+    "drop KT_YOUR2/THE-100-MILLION-DOLLAR-SUCCESS-MARK: hook - 1018px wide at 44px - over the 780px safe zone, will be cut off on a phone"
+   ],
+   "slug": "THE-100-MILLION-DOLLAR-SUCCESS-MARK",
+   "in": 177.84,
+   "out": 246.8,
+   "start_words": "People that have 100 million",
+   "end_words": "year, 150,000 a year.",
+   "hook": [
+    "People that have 100 million dollars"
+   ]
+  },
+  "ep_v7gisy0_p2/THE-AMAZON-ORDER-MANIFESTING-SECRET": {
+   "plan": "ep_v7gisy0_p2",
+   "source": "v7gisy0.mp4",
+   "brand": "KT_WEALTH3",
+   "tries": 1,
+   "why": [
+    "drop KT_WEALTH3/THE-AMAZON-ORDER-MANIFESTING-SECRET: hook - 855px wide at 44px - over the 780px safe zone, will be cut off on a phone"
+   ],
+   "slug": "THE-AMAZON-ORDER-MANIFESTING-SECRET",
+   "in": 1401.0,
+   "out": 1461.08,
+   "start_words": "you place an order on",
+   "end_words": "it's at your front door",
+   "hook": [
+    "You place an order on amazon"
+   ]
   }
  },
  "attempts": {
   "ep_v7fvnxm": 2,
   "ep_v7gisy0": 2,
   "ep_v7dfhw8": 2,
-  "ep_v7ens12": 1,
-  "ep_v7gisy0_p2": 1
+  "ep_v7ens12": 2,
+  "ep_v7gisy0_p2": 2
  }
 }
