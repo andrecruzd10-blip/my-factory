@@ -22,7 +22,7 @@ Calm teacher: short, plain sentences.
 ## Captions
 - Language: English
 - Voice: plain and short; say only what the clip says; write "Kevin Trudeau" in full
-- Always end with: Comment WISH to get the free audios and ebook. #ad - I earn a commission if you buy through my link.
+- Always end with: the affiliate notice right under the Comment WISH line: (I may earn a commission. Same price for you.)
 
 ## Call to action
 - **Comment keyword:** WISH

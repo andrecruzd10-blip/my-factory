@@ -163,6 +163,8 @@ def body_lines(caption):
         l = l.strip()
         if not l or l.startswith("#") or l.lower().startswith("comment "):
             continue
+        if l == os.environ.get("DISCLOSURE", "").strip():
+            continue        # the affiliate notice is the same on every post, never a clip's own words
         # A LINE WITH A LINK IS NEVER THE HOOK. 10 Sept 2026: two of Yaren's
         # YouTube videos were TITLED with the affiliate URL -
         # "If this one hit you, they're here: https://freeyourwish..." - because
@@ -574,7 +576,13 @@ def caption_for(platform, caption, brand="", keyword="", ask="", variant=None):
         cta = ((cta or "") + f"\n\nGet access here: {url}").strip()
     if mine_only:
         body = [soften(l) for l in body]
-    if not (cta or "").strip():
+    # Andre, 23 Dec 2026: his approved opening. The WISH line leads the caption, with the short
+    # affiliate notice right under it (with_disclosure), so both are read before "more". Always on
+    # Instagram; on Facebook only on the posts where the kit already asks there (the two take turns).
+    asks_here = platform == "instagram" or (platform == "facebook" and "comment " in (cta or "").lower())
+    if mine_only and kw and asks_here and not offers:
+        out = [f'Comment "{kw}" and I\u2019ll send you Kevin Trudeau\u2019s free manifesting training.', ""] + body
+    elif not (cta or "").strip():
         out = list(body)
     elif (cred_prefix(brand) == "AR" and platform == "instagram"
           and ask != "question" and cta not in ASK_LINES):
@@ -621,6 +629,11 @@ def with_disclosure(cap):
     if not d or not cap or d.lower() in cap.lower():
         return cap
     lines = cap.split("\n")
+    # Andre, 23 Dec 2026: next to the "Comment WISH" ask, so it is read BEFORE commenting. The DM
+    # carries no notice, so never move this one below the fold.
+    for n, l in enumerate(lines):
+        if re.search(r"\bcomment\b", l, re.I) and any(re.search(r"\b" + re.escape(k) + r"\b", l) for k in KEYWORDS):
+            return "\n".join(lines[:n + 1] + [d] + lines[n + 1:]).strip()
     i = len(lines)
     while i > 0 and lines[i - 1].strip().startswith("#"):
         i -= 1

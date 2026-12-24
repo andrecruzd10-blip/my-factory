@@ -38,7 +38,11 @@ WINDOW = timedelta(days=7)           # Meta's private-reply window
 RECENT_POSTS = 25                    # comments arrive on the newest posts
 MAX_PER_RUN = 60                     # stay far under Meta's messaging limits
 DISCLOSURE = "#ad - I earn a commission if you buy through my link."
-DEFAULT_TEXT = "Here it is: {link}\n\n{disclosure}"
+# Andre, 23 Dec 2026: a clean DM. His affiliate notice sits in the post, right next to the
+# "Comment WISH" line, so people read it before they ask (engine/poster.py with_disclosure).
+DEFAULT_TEXT = ("Hey! Glad you asked \U0001F64C\n\n"
+                "Here's your free copy of Your Wish Is Your Command (audios + ebook):\n{link}\n\n"
+                "Listen to the first audio today and tell me what hit you the most.")
 
 
 def keywords():
@@ -167,8 +171,6 @@ def run(dry=False):
         print("comment -> DM needs your link: set the OFFER_URL secret")
         return 0
     text = (os.environ.get("DM_TEXT") or DEFAULT_TEXT).format(link=link, disclosure=DISCLOSURE)
-    if DISCLOSURE not in text:
-        text += "\n\n" + DISCLOSURE              # the disclosure is never optional
     kws, d, now = keywords(), load(), datetime.now(timezone.utc)
     page, ftok = os.environ.get("FB_PAGE_ID", ""), os.environ.get("FB_ACCESS_TOKEN", "")
     ig, itok = os.environ.get("IG_USER_ID", ""), os.environ.get("IG_ACCESS_TOKEN", "")

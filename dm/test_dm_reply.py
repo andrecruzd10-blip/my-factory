@@ -72,7 +72,7 @@ first = sorted(c for c, _ in sent)
 m.run()
 assert first == ["c1", "c4", "f1"], first
 assert len(sent) == 3, "a second run must send nothing"
-assert all("#ad" in t and "https://example.com/me" in t for _, t in sent)
+assert all("https://example.com/me" in t for _, t in sent)   # Andre: the notice sits in the post
 assert set(json.load(open(m.STATE))["sent"]) == {"c1", "c4", "f1"}
 pub = {c: (kind, text) for c, kind, text in public}
 assert sorted(pub) == ["c1", "c4", "f1"] and len(public) == 3, public
