@@ -34,11 +34,30 @@
     "Stop right here",
     "about the how"
    ]
+  },
+  "ep_v7dfhw8/BUSBOY-TO-MILLIONAIRE-HABIT": {
+   "plan": "ep_v7dfhw8",
+   "source": "v7dfhw8.mp4",
+   "brand": "KT_YOUR",
+   "tries": 1,
+   "why": [
+    "drop KT_YOUR/BUSBOY-TO-MILLIONAIRE-HABIT: hook - 873px wide at 44px - over the 780px safe zone, will be cut off on a phone"
+   ],
+   "slug": "BUSBOY-TO-MILLIONAIRE-HABIT",
+   "in": 218.72,
+   "out": 340.64,
+   "start_words": "I was told go and",
+   "end_words": "you'll start smoking cigarettes.",
+   "hook": [
+    "Rich people in the country club"
+   ]
   }
  },
  "attempts": {
   "ep_v7fvnxm": 2,
   "ep_v7gisy0": 2,
-  "ep_v7dfhw8": 1
+  "ep_v7dfhw8": 2,
+  "ep_v7ens12": 1,
+  "ep_v7gisy0_p2": 1
  }
 }
