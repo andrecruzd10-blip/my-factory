@@ -328,6 +328,23 @@
    "hook": [
     "The secret to success in anything"
    ]
+  },
+  "ep_v76l9y0/STOP-TRYING-TO-CHANGE-THAT-PERSON": {
+   "plan": "ep_v76l9y0",
+   "source": "v76l9y0.mp4",
+   "brand": "KT_MOMENTUM",
+   "tries": 1,
+   "why": [
+    "drop KT_MOMENTUM/STOP-TRYING-TO-CHANGE-THAT-PERSON: hook - 960px wide at 44px - over the 780px safe zone, will be cut off on a phone"
+   ],
+   "slug": "STOP-TRYING-TO-CHANGE-THAT-PERSON",
+   "in": 306.4,
+   "out": 358.0,
+   "start_words": "Why don't you work on",
+   "end_words": "wish is your command.",
+   "hook": [
+    "Stop trying to change that person"
+   ]
   }
  },
  "attempts": {
