@@ -281,7 +281,11 @@
    "hook": "This is why you're not getting anywhere",
    "bytes": 42207952,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2026-12-31T11:15",
+   "cta_keyword": "WISH",
+   "cta_variant": 0,
+   "cta_kind": "offer"
   }
  ]
 }
