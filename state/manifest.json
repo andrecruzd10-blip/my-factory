@@ -329,7 +329,11 @@
    "hook": "The secret to negotiation",
    "bytes": 34083904,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2027-01-01T17:17",
+   "cta_keyword": "WISH",
+   "cta_variant": 0,
+   "cta_kind": "offer"
   }
  ]
 }
