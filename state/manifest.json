@@ -293,7 +293,11 @@
    "hook": "The only thing you should focus on is today",
    "bytes": 43274591,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2026-12-26T11:27",
+   "cta_keyword": "WISH",
+   "cta_variant": 0,
+   "cta_kind": "offer"
   }
  ]
 }
