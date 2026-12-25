@@ -229,7 +229,7 @@
    "plan": "ep_v79gchk",
    "source": "v79gchk.mp4",
    "brand": "KT_MINDSET2",
-   "tries": 1,
+   "tries": 2,
    "why": [
     "drop KT_MINDSET2/NEVER-TELL-ANYONE-YOUR-GOALS: hook - 786px wide at 44px - over the 780px safe zone, will be cut off on a phone"
    ],
@@ -246,7 +246,7 @@
    "plan": "ep_v79gchk",
    "source": "v79gchk.mp4",
    "brand": "KT_MINDSET2",
-   "tries": 1,
+   "tries": 2,
    "why": [
     "render refused:   FIX  KT_MINDSET2/HOW-TO-MANIFEST-A-ROLLS-ROYCE      out    660.3  advert    655.8  +4.4s into it"
    ],
@@ -264,7 +264,7 @@
    "plan": "ep_v7ed2gy",
    "source": "v7ed2gy.mp4",
    "brand": "KT_SUCCESS",
-   "tries": 1,
+   "tries": 2,
    "why": [
     "no clip came out of the render"
    ],
@@ -282,7 +282,7 @@
    "plan": "ep_v7fvnxm_p3",
    "source": "v7fvnxm.mp4",
    "brand": "KT_HABITS3",
-   "tries": 1,
+   "tries": 2,
    "why": [
     "drop KT_HABITS3/THE-HABIT-OF-ALWAYS-ATTACKING-BACK: hook - 940px wide at 44px - over the 780px safe zone, will be cut off on a phone"
    ],
@@ -306,9 +306,9 @@
   "ep_v7bqmls": 2,
   "ep_v79sijs": 2,
   "ep_v7a3nuu": 3,
-  "ep_v79gchk": 2,
-  "ep_v7ed2gy": 2,
-  "ep_v7fvnxm_p3": 2,
+  "ep_v79gchk": 3,
+  "ep_v7ed2gy": 3,
+  "ep_v7fvnxm_p3": 3,
   "ep_v7gukou_p2": 1
  }
 }
