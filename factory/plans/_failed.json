@@ -195,7 +195,7 @@
    "plan": "ep_v78i2g6",
    "source": "v78i2g6.mp4",
    "brand": "KT_WEALTH5",
-   "tries": 1,
+   "tries": 2,
    "why": [
     "drop KT_WEALTH5/STOP-USING-THAT-CONCERN-WORD: hook - 834px wide at 44px - over the 780px safe zone, will be cut off on a phone"
    ],
@@ -212,7 +212,7 @@
    "plan": "ep_v7a3nuu",
    "source": "v7a3nuu.mp4",
    "brand": "KT_TURN",
-   "tries": 1,
+   "tries": 2,
    "why": [
     "drop KT_TURN/ROCKEFELLER-KEYS-TO-ENORMOUS-WEALTH: hook - 818px wide at 44px - over the 780px safe zone, will be cut off on a phone"
    ],
@@ -223,6 +223,76 @@
    "end_words": "he attributed his amazing wealth to.\"",
    "hook": [
     "The keys to enormous wealth"
+   ]
+  },
+  "ep_v79gchk/NEVER-TELL-ANYONE-YOUR-GOALS": {
+   "plan": "ep_v79gchk",
+   "source": "v79gchk.mp4",
+   "brand": "KT_MINDSET2",
+   "tries": 1,
+   "why": [
+    "drop KT_MINDSET2/NEVER-TELL-ANYONE-YOUR-GOALS: hook - 786px wide at 44px - over the 780px safe zone, will be cut off on a phone"
+   ],
+   "slug": "NEVER-TELL-ANYONE-YOUR-GOALS",
+   "in": 218.24,
+   "out": 276.88,
+   "start_words": "Don't tell anyone your goal.",
+   "end_words": "you have counter intention.",
+   "hook": [
+    "Don't tell anyone your goal"
+   ]
+  },
+  "ep_v79gchk/HOW-TO-MANIFEST-A-ROLLS-ROYCE": {
+   "plan": "ep_v79gchk",
+   "source": "v79gchk.mp4",
+   "brand": "KT_MINDSET2",
+   "tries": 1,
+   "why": [
+    "render refused:   FIX  KT_MINDSET2/HOW-TO-MANIFEST-A-ROLLS-ROYCE      out    660.3  advert    655.8  +4.4s into it"
+   ],
+   "slug": "HOW-TO-MANIFEST-A-ROLLS-ROYCE",
+   "in": 604.48,
+   "out": 663.84,
+   "start_words": "I didn't tell anybody I",
+   "end_words": "it begins to die.",
+   "hook": [
+    "The moment you open",
+    "your mouth and share"
+   ]
+  },
+  "ep_v7ed2gy/SUCCESS-COMES-FROM-FACING-ADVERSITY": {
+   "plan": "ep_v7ed2gy",
+   "source": "v7ed2gy.mp4",
+   "brand": "KT_SUCCESS",
+   "tries": 1,
+   "why": [
+    "no clip came out of the render"
+   ],
+   "slug": "SUCCESS-COMES-FROM-FACING-ADVERSITY",
+   "in": 599.76,
+   "out": 654.8,
+   "start_words": "There's a big distinction between",
+   "end_words": "problem trying to protect.",
+   "hook": [
+    "The distinction between rich",
+    "and successful people"
+   ]
+  },
+  "ep_v7fvnxm_p3/THE-HABIT-OF-ALWAYS-ATTACKING-BACK": {
+   "plan": "ep_v7fvnxm_p3",
+   "source": "v7fvnxm.mp4",
+   "brand": "KT_HABITS3",
+   "tries": 1,
+   "why": [
+    "drop KT_HABITS3/THE-HABIT-OF-ALWAYS-ATTACKING-BACK: hook - 940px wide at 44px - over the 780px safe zone, will be cut off on a phone"
+   ],
+   "slug": "THE-HABIT-OF-ALWAYS-ATTACKING-BACK",
+   "in": 367.0,
+   "out": 412.0,
+   "start_words": "You don't self-defend. You",
+   "end_words": "you where we're going.",
+   "hook": [
+    "You don't self-defend. You attack"
    ]
   }
  },
@@ -235,9 +305,10 @@
   "ep_v7bf6rm": 2,
   "ep_v7bqmls": 2,
   "ep_v79sijs": 2,
-  "ep_v7a3nuu": 2,
-  "ep_v79gchk": 1,
-  "ep_v7ed2gy": 1,
-  "ep_v7fvnxm_p3": 1
+  "ep_v7a3nuu": 3,
+  "ep_v79gchk": 2,
+  "ep_v7ed2gy": 2,
+  "ep_v7fvnxm_p3": 2,
+  "ep_v7gukou_p2": 1
  }
 }
