@@ -220,7 +220,11 @@
    "hook": "What do you want to make",
    "bytes": 42798184,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2026-12-25T10:59",
+   "cta_keyword": "WISH",
+   "cta_variant": 0,
+   "cta_kind": "offer"
   },
   {
    "file": "KT_WEALTH5/01_NEVER-TELL-YOUR-DREAMS-TO-OTHERS_81s.mp4",
@@ -228,7 +232,11 @@
    "hook": "Never tell your dreams to other people",
    "bytes": 78757041,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2026-12-27T17:06",
+   "cta_keyword": "WISH",
+   "cta_variant": 2,
+   "cta_kind": "question"
   },
   {
    "file": "KT_YOUR3/01_FIVE-YEAR-PLANS-ARE-A-TRAP_45s.mp4",
@@ -236,7 +244,11 @@
    "hook": "The only thing you should be focusing",
    "bytes": 47048380,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2026-12-26T11:27",
+   "cta_keyword": "WISH",
+   "cta_variant": 1,
+   "cta_kind": "offer"
   }
  ]
 }
