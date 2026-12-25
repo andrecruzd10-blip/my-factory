@@ -305,7 +305,11 @@
    "hook": "This is why you lose money in the market",
    "bytes": 53499777,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2026-12-31T17:38",
+   "cta_keyword": "WISH",
+   "cta_variant": 0,
+   "cta_kind": "offer"
   },
   {
    "file": "KT_FORMULA4/01_THE-MISTAKE-OF-NOT-KNOWING-WHAT-YOU-WANT_45s.mp4",
@@ -313,7 +317,11 @@
    "hook": "What do you want when you think big",
    "bytes": 36616432,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2027-01-01T12:01",
+   "cta_keyword": "WISH",
+   "cta_variant": 1,
+   "cta_kind": "offer"
   }
  ]
 }
