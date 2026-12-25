@@ -256,7 +256,11 @@
    "hook": "How to control your mind",
    "bytes": 47429231,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2026-12-28T11:30",
+   "cta_keyword": "WISH",
+   "cta_variant": 0,
+   "cta_kind": "offer"
   },
   {
    "file": "KT_WISHWORD/01_THE-FIRST-WORD-IS-WISH_37s.mp4",
@@ -264,7 +268,11 @@
    "hook": "The first word you start with is wish",
    "bytes": 26400579,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2026-12-30T18:06",
+   "cta_keyword": "WISH",
+   "cta_variant": 1,
+   "cta_kind": "offer"
   }
  ]
 }
