@@ -1,0 +1,22 @@
+{
+ "source": "v7gukou.mp4",
+ "brand": "KT_BRAKE",
+ "test": false,
+ "note": "24 Dec 2026 - rebuild of a held clip with a better hook, asked for by the owner (Claude).",
+ "clips": [
+  {
+   "slug": "WHY-YOU-ARE-NOT-GETTING-ANYWHERE",
+   "retry_of": "ep_v7gukou/THE-INVISIBLE-BRAKE-ON-YOUR-MONEY",
+   "replaces": "KT_YOU/01_THE-INVISIBLE-BRAKE-ON-YOUR-MONEY_48s.mp4",
+   "in": 73.0,
+   "out": 122.0,
+   "start_words": "You're pushing the gas, and",
+   "end_words": "you don't want money.",
+   "hook": [
+    "Why you're not getting anywhere"
+   ],
+   "send": "Someone working hard with nothing to show for it sends this to a friend in the same spot, half relief and half anger that nobody told them",
+   "caption": "Comment \"WISH\" and I'll send you Kevin Trudeau's free manifesting training.\n\nKevin Trudeau says most people push the gas and the brake at the same time, and then wonder why they are not getting anywhere.\n\nEverybody talks about how to make money. He says almost nobody talks about the biggest missing piece of the puzzle: counter intention.\n\nIt is subconscious and invisible. You want money, and this hidden energy says you don't.\n\nWhere do you feel the brake in your own life?\n\n#kevintrudeau #mindset #wealthmindset #subconsciousmind #successhabits #wish"
+  }
+ ]
+}
