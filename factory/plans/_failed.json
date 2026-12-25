@@ -294,6 +294,40 @@
    "hook": [
     "You don't self-defend. You attack"
    ]
+  },
+  "ep_v77l7um/THE-SECRET-TO-MAKING-MONEY-TODAY": {
+   "plan": "ep_v77l7um",
+   "source": "v77l7um.mp4",
+   "brand": "KT_BITCOIN",
+   "tries": 1,
+   "why": [
+    "drop KT_BITCOIN/THE-SECRET-TO-MAKING-MONEY-TODAY: hook - 946px wide at 44px - over the 780px safe zone, will be cut off on a phone"
+   ],
+   "slug": "THE-SECRET-TO-MAKING-MONEY-TODAY",
+   "in": 13.52,
+   "out": 147.12,
+   "start_words": "Everybody who's interested in making",
+   "end_words": "you are brain dead.",
+   "hook": [
+    "The secret to making money today"
+   ]
+  },
+  "ep_v77l7um/THE-SECRET-TO-SUCCESS-IN-LIFE": {
+   "plan": "ep_v77l7um",
+   "source": "v77l7um.mp4",
+   "brand": "KT_BITCOIN",
+   "tries": 1,
+   "why": [
+    "drop KT_BITCOIN/THE-SECRET-TO-SUCCESS-IN-LIFE: hook - 923px wide at 44px - over the 780px safe zone, will be cut off on a phone"
+   ],
+   "slug": "THE-SECRET-TO-SUCCESS-IN-LIFE",
+   "in": 1309.2,
+   "out": 1372.96,
+   "start_words": "at the end of the",
+   "end_words": "difference in the world?",
+   "hook": [
+    "The secret to success in anything"
+   ]
   }
  },
  "attempts": {
