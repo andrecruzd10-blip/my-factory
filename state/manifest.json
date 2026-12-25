@@ -355,7 +355,11 @@
    "hook": "How to set goals and attract success",
    "bytes": 33692197,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2027-01-02T11:18",
+   "cta_keyword": "WISH",
+   "cta_variant": 0,
+   "cta_kind": "offer"
   },
   {
    "file": "KT_LUCK/01_STOP-DOING-WHAT-YOU-ALWAYS-DONE_50s.mp4",
@@ -363,7 +367,11 @@
    "hook": "Stop doing what you have always done",
    "bytes": 43503559,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2027-01-02T17:19",
+   "cta_keyword": "WISH",
+   "cta_variant": 1,
+   "cta_kind": "offer"
   }
  ]
 }
