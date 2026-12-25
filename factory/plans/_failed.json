@@ -190,6 +190,40 @@
    "hook": [
     "The secret to the credit card"
    ]
+  },
+  "ep_v78i2g6/STOP-USING-THAT-CONCERN-WORD": {
+   "plan": "ep_v78i2g6",
+   "source": "v78i2g6.mp4",
+   "brand": "KT_WEALTH5",
+   "tries": 1,
+   "why": [
+    "drop KT_WEALTH5/STOP-USING-THAT-CONCERN-WORD: hook - 834px wide at 44px - over the 780px safe zone, will be cut off on a phone"
+   ],
+   "slug": "STOP-USING-THAT-CONCERN-WORD",
+   "in": 1475.52,
+   "out": 1531.92,
+   "start_words": "Every time he looked at a",
+   "end_words": "you for the consultation?",
+   "hook": [
+    "Stop using that word in deals"
+   ]
+  },
+  "ep_v7a3nuu/ROCKEFELLER-KEYS-TO-ENORMOUS-WEALTH": {
+   "plan": "ep_v7a3nuu",
+   "source": "v7a3nuu.mp4",
+   "brand": "KT_TURN",
+   "tries": 1,
+   "why": [
+    "drop KT_TURN/ROCKEFELLER-KEYS-TO-ENORMOUS-WEALTH: hook - 818px wide at 44px - over the 780px safe zone, will be cut off on a phone"
+   ],
+   "slug": "ROCKEFELLER-KEYS-TO-ENORMOUS-WEALTH",
+   "in": 91.2,
+   "out": 164.32,
+   "start_words": "\"There's two things that I",
+   "end_words": "he attributed his amazing wealth to.\"",
+   "hook": [
+    "The keys to enormous wealth"
+   ]
   }
  },
  "attempts": {
@@ -201,6 +235,9 @@
   "ep_v7bf6rm": 2,
   "ep_v7bqmls": 2,
   "ep_v79sijs": 2,
-  "ep_v7a3nuu": 1
+  "ep_v7a3nuu": 2,
+  "ep_v79gchk": 1,
+  "ep_v7ed2gy": 1,
+  "ep_v7fvnxm_p3": 1
  }
 }
