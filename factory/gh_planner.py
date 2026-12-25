@@ -58,6 +58,9 @@ try:
     import hook_sense
 except Exception:
     hook_sense = None
+# ANDRE'S HOOK FILTER (24 Dec 2026): my_brand/hook_filter.py refuses cut-off or senseless hooks.
+sys.path.insert(0, os.path.join(ROOT, "my_brand"))
+import hook_filter as HF
 
 
 def sh(*a, **k):
@@ -319,7 +322,10 @@ def gate_words(clips, words):
         if hf:   # 21 Dec 2026, Kamay: nothing waits on him - a health-word hook is dropped, never held or posted
             print(f"  drop {c.get('slug')}: hook {c.get('hook')} names '{hf}' (health word) - other moments instead"); continue
         out.append(c)
-    return out
+    bad = HF.problems(out, words, ask, final=True)
+    for k, why in bad.items():
+        print(f"  drop {k}: {why}")
+    return [c for c in out if c.get("slug") not in bad]
 
 
 def fuzzy(words, phrase, lo, hi):
@@ -628,6 +634,8 @@ def plan_episode(v, title):
             ow = own_words(c, words)
             if ow:
                 probs.setdefault(c["slug"], []).append(ow)
+        for k, why in HF.problems(placed, words, ask).items():
+            probs.setdefault(k, []).append(why)
         for c in clips:
             if c.get("_why"):
                 probs.setdefault(c["slug"], []).append(c.pop("_why"))

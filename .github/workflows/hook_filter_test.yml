@@ -1,0 +1,21 @@
+name: hook_filter_test
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["my_brand/hook_filter.py", "my_brand/test_hook_filter.py"]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: python my_brand/test_hook_filter.py --ai
+        env:
+          GHP_URL: ${{ secrets.GHP_URL || 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions' }}
+          GHP_KEY: ${{ secrets.GHP_KEY }}
+          GHP_MODELS: ${{ vars.GHP_MODELS }}

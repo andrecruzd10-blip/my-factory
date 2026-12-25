@@ -2,7 +2,8 @@
   "files": [
     "dm/dm_reply.py",
     "dm/test_dm_reply.py",
-    "engine/poster.py"
+    "engine/poster.py",
+    "factory/gh_planner.py"
   ],
   "auto_update": true
 }
