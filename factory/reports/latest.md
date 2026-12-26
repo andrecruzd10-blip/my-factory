@@ -1,39 +1,34 @@
-## ep_v75wjxi: 2 of 2 clip(s) passed every gate
+## ep_v75l4i8: 1 of 2 clip(s) passed every gate
 
 
-## 2026-12-26 07:34
-  note KT_SUCCESS2/FROM-ZERO-TO-A-MILLION-DOLLARS: ending kept on the planner's words 'how powerful it is.' (cuts mid-sentence)
-  note KT_SUCCESS2/THE-MATHEMATICS-OF-MANIFESTING: ending kept on the planner's words 'important for someone else.' (ends inside a quote)
-ep_v75wjxi__s0 (KT_SUCCESS2): 2 of 2 passed pre-render gates
+## 2026-12-26 13:59
+  drop KT_MINDSET3/STOP-FOLLOWING-AUTHORITY-BLINDLY: hook - 1121px wide at 44px - over the 780px safe zone, will be cut off on a phone
+  note KT_MINDSET3/NEVER-SHOW-THE-TRICK-TWICE: ending kept on the planner's words 'going to frighten you.' (introduces, does not claim)
+ep_v75l4i8__s0 (KT_MINDSET3): 1 of 2 passed pre-render gates
 
-RENDER ep_v75wjxi__s0
-  PASS 01_THE-MATHEMATICS-OF-MANIFESTING_66s.mp4  01_THE-MATHEMATICS-OF-MANIFESTING_66s.mp4              22 captions vs the sound  median +0
-       FIRST 5s : I am going to show you the algebraic equation, | LAST  8s : The reason that have a lot of value that are really important for you may not be that important for someone else.
-  PASS 02_FROM-ZERO-TO-A-MILLION-DOLLARS_63s.mp4  02_FROM-ZERO-TO-A-MILLION-DOLLARS_63s.mp4              15 captions vs the sound  median +0
-       FIRST 5s : I had a lot of counter intention on money, so I had all this mental power and | LAST  8s : In the mail order business. That's how powerful it is.
-TEST MODE - passing clips NOT uploaded or queued: KT_SUCCESS2
-
-
-## ep_v7bqmls_p3: 0 of 1 clip(s) passed every gate
+RENDER ep_v75l4i8__s0
+  WARP 01_NEVER-SHOW-THE-TRICK-TWICE_144s.mp4: HE-TRICK-TWICE_144s.mp4                 36 captions vs the sound  median +0.09s  worst-10% 0.91s  | words captioned 100% - re-timing each caption once
+  PASS 01_NEVER-SHOW-THE-TRICK-TWICE_144s.mp4  01_NEVER-SHOW-THE-TRICK-TWICE_144s.mp4                 36 captions vs the sound  median +0
+       FIRST 5s : The bottom line is when a person is empowered with | LAST  8s : The only thing to fear is fear itself. So the way to eliminate that is to enlighten you, give you the knowledge. This is not going to frighten you.
+TEST MODE - passing clips NOT uploaded or queued: KT_MINDSET3
 
 
-## 2026-12-26 07:05
-ep_v7bqmls_p3__s0 (KT_THE6): 0 of 0 passed pre-render gates
-nothing to build
+## ep_v76xweu: 0 of 1 clip(s) passed every gate
 
 
-- **RETIRED** after 2 runs with nothing passing; its clips go back to the planner (factory/plans/_failed.json)
+## 2026-12-26 13:27
+ep_v76xweu__s0 (KT_THE7): 1 of 1 passed pre-render gates
+
+RENDER ep_v76xweu__s0
+  FAIL 01_THE-SECRET-TO-CANCELING-FEAR_50s.mp4: ends off the planned words: plan ends 'don't have a choice.', clip ends 'stop but most people dont ha'
+
 
 ## UPLOAD
-2 clip(s) to add:
-   KT_SUCCESS2/01_THE-MATHEMATICS-OF-MANIFESTING_66s.mp4  (52 MB)
-   KT_SUCCESS2/02_FROM-ZERO-TO-A-MILLION-DOLLARS_63s.mp4  (55 MB)
-      + 01_THE-MATHEMATICS-OF-MANIFESTING_66s__story.mp4
-      + 01_THE-MATHEMATICS-OF-MANIFESTING_66s__yt59.mp4
-   added KT_SUCCESS2/01_THE-MATHEMATICS-OF-MANIFESTING_66s.mp4
-      + 02_FROM-ZERO-TO-A-MILLION-DOLLARS_63s__story.mp4
-      + 02_FROM-ZERO-TO-A-MILLION-DOLLARS_63s__yt59.mp4
-   added KT_SUCCESS2/02_FROM-ZERO-TO-A-MILLION-DOLLARS_63s.mp4
+1 clip(s) to add:
+   KT_MINDSET3/01_NEVER-SHOW-THE-TRICK-TWICE_144s.mp4  (122 MB)
+      + 01_NEVER-SHOW-THE-TRICK-TWICE_144s__story.mp4
+      + 01_NEVER-SHOW-THE-TRICK-TWICE_144s__yt59.mp4
+   added KT_MINDSET3/01_NEVER-SHOW-THE-TRICK-TWICE_144s.mp4
 
-manifest now holds 28 clips
+manifest now holds 29 clips
 commit and push state/manifest.json to let the machine see them

@@ -362,6 +362,23 @@
    "hook": [
     "How to manifest anything"
    ]
+  },
+  "ep_v75l4i8/STOP-FOLLOWING-AUTHORITY-BLINDLY": {
+   "plan": "ep_v75l4i8",
+   "source": "v75l4i8.mp4",
+   "brand": "KT_MINDSET3",
+   "tries": 1,
+   "why": [
+    "drop KT_MINDSET3/STOP-FOLLOWING-AUTHORITY-BLINDLY: hook - 1121px wide at 44px - over the 780px safe zone, will be cut off on a phone"
+   ],
+   "slug": "STOP-FOLLOWING-AUTHORITY-BLINDLY",
+   "in": 2784.5,
+   "out": 2928.02,
+   "start_words": "\"You were born to win",
+   "end_words": "next month, next year.",
+   "hook": [
+    "Stop blindly following authority today"
+   ]
   }
  },
  "attempts": {
@@ -378,6 +395,7 @@
   "ep_v7ed2gy": 3,
   "ep_v7fvnxm_p3": 3,
   "ep_v7gukou_p2": 1,
-  "ep_v7bqmls_p3": 2
+  "ep_v7bqmls_p3": 2,
+  "ep_v76xweu": 1
  }
 }
