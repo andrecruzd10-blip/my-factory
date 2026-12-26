@@ -151,6 +151,10 @@ def _j(r):
         return {"_raw": r.text[:300]}
 
 
+ASK_NOTICE = "(I may earn a commission)"
+ASK_REST = "and I\u2019ll send you Kevin Trudeau\u2019s free manifesting training."
+
+
 def body_lines(caption):
     """The caption minus the CTA line and the hashtag block.
 
@@ -163,7 +167,7 @@ def body_lines(caption):
         l = l.strip()
         if not l or l.startswith("#") or l.lower().startswith("comment "):
             continue
-        if l == os.environ.get("DISCLOSURE", "").strip():
+        if l == os.environ.get("DISCLOSURE", "").strip() or l == ASK_REST:
             continue        # the affiliate notice is the same on every post, never a clip's own words
         # A LINE WITH A LINK IS NEVER THE HOOK. 10 Sept 2026: two of Yaren's
         # YouTube videos were TITLED with the affiliate URL -
@@ -581,7 +585,9 @@ def caption_for(platform, caption, brand="", keyword="", ask="", variant=None):
     # Instagram; on Facebook only on the posts where the kit already asks there (the two take turns).
     asks_here = platform == "instagram" or (platform == "facebook" and "comment " in (cta or "").lower())
     if mine_only and kw and asks_here and not offers:
-        out = [f'Comment "{kw}" and I\u2019ll send you Kevin Trudeau\u2019s free manifesting training.', ""] + body
+        # 25 Dec 2026: Instagram showed only ~50 characters, so the notice on line 2 was hidden behind
+        # "more". It now sits INSIDE line 1 (40 characters) - keep that line short.
+        out = [f'Comment "{kw}" {ASK_NOTICE}', ASK_REST, ""] + body
     elif not (cta or "").strip():
         out = list(body)
     elif (cred_prefix(brand) == "AR" and platform == "instagram"
@@ -626,7 +632,7 @@ def with_disclosure(cap):
     Set by the DISCLOSURE variable; unset (Kamay's account today) = unchanged.
     It goes above the hashtags so it is read, not buried."""
     d = os.environ.get("DISCLOSURE", "").strip()
-    if not d or not cap or d.lower() in cap.lower():
+    if not d or not cap or d.lower() in cap.lower() or ASK_NOTICE in cap:
         return cap
     lines = cap.split("\n")
     # Andre, 23 Dec 2026: next to the "Comment WISH" ask, so it is read BEFORE commenting. The DM
