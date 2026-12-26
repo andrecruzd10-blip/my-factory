@@ -30,3 +30,10 @@ for v in ("v21.0", "v24.0"):
                       "| keyword top", sum(hit(q.get("text")) for q in cs), "in replies", sum(hit(r.get("text")) for r in rs),
                       "hidden", sum(bool(q.get("hidden")) for q in cs), "no text", sum("text" not in q for q in cs), "next", bool((c.get("paging") or {}).get("next")), "times", [q.get("timestamp", "")[5:16] for q in cs])
 s = get("v21.0", f"{page}/subscribed_apps", toks["page"]); print("page subscription:", err(s) if "error" in s else [a.get("subscribed_fields") for a in s["data"]])
+
+for v in ("v24.0", "v25.0"):
+    m = get(v, f"{ig}/media", toks["page"], fields="id,comments_count,total_comments_count,comments.limit(50){id,text,timestamp}", limit=5)
+    if "error" in m: print(v, "nested", err(m)); m = get(v, f"{ig}/media", toks["page"], fields="id,comments_count,comments.limit(50){id,text,timestamp}", limit=5)
+    for x in m.get("data", []): print(v, "nested says", x.get("comments_count"), "total", x.get("total_comments_count"), "got", len((x.get("comments") or {}).get("data", [])))
+c = get("v24.0", "18087042860364133", toks["page"], fields="id,timestamp,hidden,like_count,replies{id}"); print("v24 known comment by id:", err(c) if "error" in c else {k: c[k] for k in ("timestamp", "hidden", "like_count") if k in c} | {"replies": len((c.get("replies") or {}).get("data", []))})
+m = get("v24.0", f"{ig}/conversations".replace(ig, page), toks["page"], platform="instagram", fields="id", limit=20); print("v24 conversations:", err(m) if "error" in m else len(m["data"]))
