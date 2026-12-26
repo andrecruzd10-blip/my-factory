@@ -417,7 +417,11 @@
    "hook": "Never show the trick to the same person",
    "bytes": 121573193,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2027-01-04T12:06",
+   "cta_keyword": "WISH",
+   "cta_variant": 0,
+   "cta_kind": "offer"
   }
  ]
 }
