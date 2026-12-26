@@ -443,7 +443,11 @@
    "hook": "The rich people inherit the earth",
    "bytes": 50043181,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2027-01-04T16:54",
+   "cta_keyword": "WISH",
+   "cta_variant": 0,
+   "cta_kind": "offer"
   }
  ]
 }
