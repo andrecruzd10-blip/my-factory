@@ -1,0 +1,22 @@
+name: comment_diag
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["my_brand/comment_diag.py"]
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests
+      - run: python3 my_brand/comment_diag.py
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_ACCESS_TOKEN: ${{ secrets.FB_ACCESS_TOKEN }}
+          KT_CTA_KEYWORDS: ${{ secrets.KT_CTA_KEYWORDS }}
