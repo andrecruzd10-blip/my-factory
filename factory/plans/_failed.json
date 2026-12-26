@@ -379,6 +379,59 @@
    "hook": [
     "Stop blindly following authority today"
    ]
+  },
+  "ep_v759ffq/CARE-BUT-NOT-THAT-MUCH": {
+   "plan": "ep_v759ffq",
+   "source": "v759ffq.mp4",
+   "brand": "KT_MINDSET4",
+   "tries": 1,
+   "why": [
+    "NOT QUEUED** `01_CARE-BUT-NOT-THAT-MUCH_66s.mp4` - opens mid-sentence on \"step.\""
+   ],
+   "slug": "CARE-BUT-NOT-THAT-MUCH",
+   "in": 541.76,
+   "out": 614.72,
+   "start_words": "What is that first step?",
+   "end_words": "you care too much.",
+   "hook": [
+    "The secret of life",
+    "is you have to care"
+   ]
+  },
+  "ep_v76xweu/THE-SECRET-TO-CANCELING-FEAR": {
+   "plan": "ep_v76xweu",
+   "source": "v76xweu.mp4",
+   "brand": "KT_THE7",
+   "tries": 1,
+   "why": [
+    "FAIL 01_THE-SECRET-TO-CANCELING-FEAR_50s.mp4: ends off the planned words: plan ends 'don't have a choice.', clip ends 'stop but most people dont ha'"
+   ],
+   "slug": "THE-SECRET-TO-CANCELING-FEAR",
+   "in": 1015.12,
+   "out": 1064.82,
+   "start_words": "People have a habit of",
+   "end_words": "don't have a choice.",
+   "hook": [
+    "How to cancel fear"
+   ]
+  },
+  "ep_v77w5tc/THE-THOUSAND-POUND-BACKPACK": {
+   "plan": "ep_v77w5tc",
+   "source": "v77w5tc.mp4",
+   "brand": "KT_THE9",
+   "tries": 1,
+   "why": [
+    "NOT QUEUED** `02_THE-THOUSAND-POUND-BACKPACK_48s.mp4` - ends mid-thought on \"your memory bank\"; sentence starts with no stop: \"on And\""
+   ],
+   "slug": "THE-THOUSAND-POUND-BACKPACK",
+   "in": 254.0,
+   "out": 303.0,
+   "start_words": "Imagine walking up a hill",
+   "end_words": "in your memory banks.",
+   "hook": [
+    "This is why you",
+    "can achieve what you want"
+   ]
   }
  },
  "attempts": {
@@ -396,6 +449,7 @@
   "ep_v7fvnxm_p3": 3,
   "ep_v7gukou_p2": 1,
   "ep_v7bqmls_p3": 2,
-  "ep_v76xweu": 1
+  "ep_v76xweu": 2,
+  "ep_v74yq88": 1
  }
 }
