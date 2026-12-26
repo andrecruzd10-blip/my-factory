@@ -345,6 +345,23 @@
    "hook": [
     "Stop trying to change that person"
    ]
+  },
+  "ep_v7bqmls_p3/THE-THREE-WEALTH-MAGNETS": {
+   "plan": "ep_v7bqmls_p3",
+   "source": "v7bqmls.mp4",
+   "brand": "KT_THE6",
+   "tries": 1,
+   "why": [
+    "no clip came out of the render"
+   ],
+   "slug": "THE-THREE-WEALTH-MAGNETS",
+   "in": 753.5,
+   "out": 802.5,
+   "start_words": "What is manifesting? Well, it's",
+   "end_words": "system that never fails.",
+   "hook": [
+    "How to manifest anything"
+   ]
   }
  },
  "attempts": {
@@ -361,6 +378,6 @@
   "ep_v7ed2gy": 3,
   "ep_v7fvnxm_p3": 3,
   "ep_v7gukou_p2": 1,
-  "ep_v7bqmls_p3": 1
+  "ep_v7bqmls_p3": 2
  }
 }

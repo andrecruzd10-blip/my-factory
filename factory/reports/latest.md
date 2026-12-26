@@ -1,42 +1,39 @@
-## ep_v768cno: 1 of 1 clip(s) passed every gate
+## ep_v75wjxi: 2 of 2 clip(s) passed every gate
 
 
-## 2026-12-25 19:02
-ep_v768cno__s0 (KT_LUCK): 1 of 1 passed pre-render gates
+## 2026-12-26 07:34
+  note KT_SUCCESS2/FROM-ZERO-TO-A-MILLION-DOLLARS: ending kept on the planner's words 'how powerful it is.' (cuts mid-sentence)
+  note KT_SUCCESS2/THE-MATHEMATICS-OF-MANIFESTING: ending kept on the planner's words 'important for someone else.' (ends inside a quote)
+ep_v75wjxi__s0 (KT_SUCCESS2): 2 of 2 passed pre-render gates
 
-RENDER ep_v768cno__s0
-  PASS 01_STOP-DOING-WHAT-YOU-ALWAYS-DONE_50s.mp4  01_STOP-DOING-WHAT-YOU-ALWAYS-DONE_50s.mp4             20 captions vs the sound  median +0
-       FIRST 5s : Yes or no? Yes. Good. Then you have to stop doing what you've always | LAST  8s : Working on my luck and increasing my potential to be luckier. Say something that is in alignment with you.
-TEST MODE - passing clips NOT uploaded or queued: KT_LUCK
+RENDER ep_v75wjxi__s0
+  PASS 01_THE-MATHEMATICS-OF-MANIFESTING_66s.mp4  01_THE-MATHEMATICS-OF-MANIFESTING_66s.mp4              22 captions vs the sound  median +0
+       FIRST 5s : I am going to show you the algebraic equation, | LAST  8s : The reason that have a lot of value that are really important for you may not be that important for someone else.
+  PASS 02_FROM-ZERO-TO-A-MILLION-DOLLARS_63s.mp4  02_FROM-ZERO-TO-A-MILLION-DOLLARS_63s.mp4              15 captions vs the sound  median +0
+       FIRST 5s : I had a lot of counter intention on money, so I had all this mental power and | LAST  8s : In the mail order business. That's how powerful it is.
+TEST MODE - passing clips NOT uploaded or queued: KT_SUCCESS2
 
 
 ## ep_v7bqmls_p3: 0 of 1 clip(s) passed every gate
 
 
-## 2026-12-25 18:56
+## 2026-12-26 07:05
 ep_v7bqmls_p3__s0 (KT_THE6): 0 of 0 passed pre-render gates
 nothing to build
 
 
-## ep_v7fvnxm_p4: 1 of 1 clip(s) passed every gate
-
-
-## 2026-12-25 19:03
-ep_v7fvnxm_p4__s0 (KT_HABITS4): 1 of 1 passed pre-render gates
-
-RENDER ep_v7fvnxm_p4__s0
-  WARP 01_HOW-TO-SET-GOALS-AND-ATTRACT-SUCCESS_47s.mp4:      30 captions vs the sound (word-referenced: no clear pauses)  median +0.46s  worst-10% 0.96s  | words captioned 100% - re-timing each caption once
-  PASS 01_HOW-TO-SET-GOALS-AND-ATTRACT-SUCCESS_47s.mp4  01_HOW-TO-SET-GOALS-AND-ATTRACT-SUCCESS_47s.mp4        30 captions vs the sound (word-refe
-       FIRST 5s : All the success training that you've paid for, all the time and effort you've put into doing this, | LAST  8s : We live unconsciously. Most of us live unconsciously.
-TEST MODE - passing clips NOT uploaded or queued: KT_HABITS4
-
+- **RETIRED** after 2 runs with nothing passing; its clips go back to the planner (factory/plans/_failed.json)
 
 ## UPLOAD
 2 clip(s) to add:
-   KT_HABITS4/01_HOW-TO-SET-GOALS-AND-ATTRACT-SUCCESS_47s.mp4  (34 MB)
-   KT_LUCK/01_STOP-DOING-WHAT-YOU-ALWAYS-DONE_50s.mp4  (44 MB)
-   added KT_HABITS4/01_HOW-TO-SET-GOALS-AND-ATTRACT-SUCCESS_47s.mp4
-   added KT_LUCK/01_STOP-DOING-WHAT-YOU-ALWAYS-DONE_50s.mp4
+   KT_SUCCESS2/01_THE-MATHEMATICS-OF-MANIFESTING_66s.mp4  (52 MB)
+   KT_SUCCESS2/02_FROM-ZERO-TO-A-MILLION-DOLLARS_63s.mp4  (55 MB)
+      + 01_THE-MATHEMATICS-OF-MANIFESTING_66s__story.mp4
+      + 01_THE-MATHEMATICS-OF-MANIFESTING_66s__yt59.mp4
+   added KT_SUCCESS2/01_THE-MATHEMATICS-OF-MANIFESTING_66s.mp4
+      + 02_FROM-ZERO-TO-A-MILLION-DOLLARS_63s__story.mp4
+      + 02_FROM-ZERO-TO-A-MILLION-DOLLARS_63s__yt59.mp4
+   added KT_SUCCESS2/02_FROM-ZERO-TO-A-MILLION-DOLLARS_63s.mp4
 
-manifest now holds 26 clips
+manifest now holds 28 clips
 commit and push state/manifest.json to let the machine see them
