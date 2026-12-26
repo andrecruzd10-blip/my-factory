@@ -393,7 +393,11 @@
    "hook": "How to create with your mind",
    "bytes": 51941901,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2027-01-03T17:35",
+   "cta_keyword": "WISH",
+   "cta_variant": 1,
+   "cta_kind": "offer"
   },
   {
    "file": "KT_SUCCESS2/02_FROM-ZERO-TO-A-MILLION-DOLLARS_63s.mp4",
@@ -401,7 +405,11 @@
    "hook": "How to make over a million dollars",
    "bytes": 54505929,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2027-01-03T11:26",
+   "cta_keyword": "WISH",
+   "cta_variant": 0,
+   "cta_kind": "offer"
   }
  ]
 }
