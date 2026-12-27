@@ -449,6 +449,59 @@
    "hook": [
     "The 40-point success algorithm"
    ]
+  },
+  "ep_v73yyiw/THE-2-TRILLION-SOVEREIGN-WEALTH-FUND": {
+   "plan": "ep_v73yyiw",
+   "source": "v73yyiw.mp4",
+   "brand": "KT_WEALTH6",
+   "tries": 1,
+   "why": [
+    "FAIL 01_THE-2-TRILLION-SOVEREIGN-WEALTH-FUND_56s.mp4: [FAIL] 01_THE-2-TRILLION-SOVEREIGN-WEALTH-FUND_56s.mp4        16 captions vs the sound  median -0.00s  worst-10% 0.70s  | words captioned 100%"
+   ],
+   "slug": "THE-2-TRILLION-SOVEREIGN-WEALTH-FUND",
+   "in": 636.96,
+   "out": 700.8,
+   "start_words": "Norway has $2 trillion sovereign",
+   "end_words": "nobody knows he exists.",
+   "hook": [
+    "Norway has 2 trillion",
+    "sovereign wealth fund"
+   ]
+  },
+  "ep_v73yyiw/THE-280000-DOLLAR-FIRST-WEEKLY-CHECK": {
+   "plan": "ep_v73yyiw",
+   "source": "v73yyiw.mp4",
+   "brand": "KT_WEALTH6",
+   "tries": 1,
+   "why": [
+    "drop KT_WEALTH6/THE-280000-DOLLAR-FIRST-WEEKLY-CHECK: hook - 931px wide at 44px - over the 780px safe zone, will be cut off on a phone"
+   ],
+   "slug": "THE-280000-DOLLAR-FIRST-WEEKLY-CHECK",
+   "in": 2957.44,
+   "out": 3026.56,
+   "start_words": "My first weekly check was",
+   "end_words": "get a new car.\"",
+   "hook": [
+    "My first weekly check was 280000",
+    "dollars"
+   ]
+  },
+  "ep_v74afc8/THE-POWER-OF-SPOKEN-WORDS": {
+   "plan": "ep_v74afc8",
+   "source": "v74afc8.mp4",
+   "brand": "KT_MINDSET5",
+   "tries": 1,
+   "why": [
+    "drop KT_MINDSET5/THE-POWER-OF-SPOKEN-WORDS: hook - 886px wide at 44px - over the 780px safe zone, will be cut off on a phone"
+   ],
+   "slug": "THE-POWER-OF-SPOKEN-WORDS",
+   "in": 720.0,
+   "out": 765.0,
+   "start_words": "The basic is when",
+   "end_words": "programmed ourselves with success.",
+   "hook": [
+    "Your mouth has creative power"
+   ]
   }
  },
  "attempts": {
@@ -468,7 +521,7 @@
   "ep_v7bqmls_p3": 2,
   "ep_v76xweu": 2,
   "ep_v74yq88": 2,
-  "ep_v73yyiw": 1,
-  "ep_v74afc8": 1
+  "ep_v73yyiw": 2,
+  "ep_v74afc8": 2
  }
 }
