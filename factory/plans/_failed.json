@@ -502,6 +502,42 @@
    "hook": [
     "Your mouth has creative power"
    ]
+  },
+  "ep_v72tj4g/I-LOVE-MY-LIFE-AND-BEING-ME": {
+   "plan": "ep_v72tj4g",
+   "source": "v72tj4g.mp4",
+   "brand": "KT_KEVIN",
+   "tries": 1,
+   "why": [
+    "NOT QUEUED** `01_I-LOVE-MY-LIFE-AND-BEING-ME_71s.mp4` - ends mid-thought on \"you have\""
+   ],
+   "slug": "I-LOVE-MY-LIFE-AND-BEING-ME",
+   "in": 3687.68,
+   "out": 3758.4,
+   "start_words": "I love being me. Think",
+   "end_words": "will give you the money.",
+   "hook": [
+    "The attitude",
+    "will give you the money"
+   ]
+  },
+  "ep_v72tj4g/THE-SUCCESS-SYSTEM-THAT-NEVER-FAILS": {
+   "plan": "ep_v72tj4g",
+   "source": "v72tj4g.mp4",
+   "brand": "KT_KEVIN",
+   "tries": 1,
+   "why": [
+    "no clip came out of the render"
+   ],
+   "slug": "THE-SUCCESS-SYSTEM-THAT-NEVER-FAILS",
+   "in": 4815.52,
+   "out": 4864.56,
+   "start_words": "The only reason people are",
+   "end_words": "million in one and",
+   "hook": [
+    "The success system",
+    "that never fails"
+   ]
   }
  },
  "attempts": {
