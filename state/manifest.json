@@ -481,7 +481,11 @@
    "hook": "The secret to success with Bill Gates",
    "bytes": 49989948,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2027-01-05T17:02",
+   "cta_keyword": "WISH",
+   "cta_variant": 0,
+   "cta_kind": "offer"
   },
   {
    "file": "KT_WEALTH7/01_THE-SECRET-TO-FINDING-WEALTHY-FRIENDS_58s.mp4",
@@ -489,7 +493,11 @@
    "hook": "The richest man would do one thing",
    "bytes": 58668724,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2027-01-06T11:45",
+   "cta_keyword": "WISH",
+   "cta_variant": 1,
+   "cta_kind": "offer"
   },
   {
    "file": "KT_WHY/01_THE-RICH-MAN-LEARNS-FROM-THE-FOOL_49s.mp4",
@@ -497,7 +505,11 @@
    "hook": "The rich man learns from the fool",
    "bytes": 32363568,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2027-01-06T17:05",
+   "cta_keyword": "WISH",
+   "cta_variant": 2,
+   "cta_kind": "question"
   }
  ]
 }
