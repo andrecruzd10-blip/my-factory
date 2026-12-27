@@ -432,6 +432,23 @@
     "This is why you",
     "can achieve what you want"
    ]
+  },
+  "ep_v74yq88/THE-40-POINT-SUCCESS-ALGORITHM": {
+   "plan": "ep_v74yq88",
+   "source": "v74yq88.mp4",
+   "brand": "KT_THE8",
+   "tries": 1,
+   "why": [
+    "drop KT_THE8/THE-40-POINT-SUCCESS-ALGORITHM: hook - 864px wide at 44px - over the 780px safe zone, will be cut off on a phone"
+   ],
+   "slug": "THE-40-POINT-SUCCESS-ALGORITHM",
+   "in": 106.0,
+   "out": 153.68,
+   "start_words": "The biggest difference between Your",
+   "end_words": "success system in existence.",
+   "hook": [
+    "The 40-point success algorithm"
+   ]
   }
  },
  "attempts": {
@@ -450,6 +467,8 @@
   "ep_v7gukou_p2": 1,
   "ep_v7bqmls_p3": 2,
   "ep_v76xweu": 2,
-  "ep_v74yq88": 1
+  "ep_v74yq88": 2,
+  "ep_v73yyiw": 1,
+  "ep_v74afc8": 1
  }
 }
