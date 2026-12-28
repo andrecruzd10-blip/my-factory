@@ -1,0 +1,21 @@
+{
+ "source": "vfixture1.mp4",
+ "brand": "KT_FIXTURE",
+ "test": true,
+ "note": "kit_test.py fixture - never built",
+ "clips": [
+  {
+   "slug": "FIXTURE-BAD-HOOK",
+   "in": 30.0,
+   "out": 95.0,
+   "start_words": "Never miss a single day",
+   "end_words": "and that is the secret.",
+   "hook": [
+    "Never miss",
+    "30 people, one week"
+   ],
+   "send": "A friend who keeps skipping days sends this to a partner, anxious they will fall behind.",
+   "caption": "Comment \"WISH\" and I'll send you Kevin Trudeau's free training.\n\nKevin Trudeau explains why one habit done every single day changes everything you get in life. Kevin Trudeau explains why one habit done every single day changes everything you get in life. Kevin Trudeau explains why one habit done every single day changes everything you get in life. Kevin Trudeau explains why one habit done every single day changes everything you get in life. \n\n#kevintrudeau #success"
+  }
+ ]
+}

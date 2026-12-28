@@ -1,0 +1,46 @@
+{
+ "sources": [
+  {
+   "name": "kt",
+   "repo": "kamaycampos/kt-machine",
+   "sha": "7507879e449315ede49d75a9736ea6c5ef94804d",
+   "since": "2026-12-25"
+  },
+  {
+   "name": "wb",
+   "repo": "kamaycampos/wb-factory",
+   "sha": "ad5480772e8181aff2b95738951af6b3282e04da",
+   "since": "2026-12-25"
+  }
+ ],
+ "allow": [
+  "9b17c56",
+  "6952ad7"
+ ],
+ "never": [
+  "1b1a2cb",
+  "8d78afa",
+  "d4ca745",
+  "24da35a",
+  "ca2e963",
+  "75605d3",
+  "a54a9a4"
+ ],
+ "pending": [],
+ "whole": [
+  "factory/gh_planner.py",
+  "factory/hook_spoken.py",
+  "factory/hot_topics.py",
+  "factory/kt_lane.py",
+  "factory/money_score.py",
+  "factory/hook_sense.py",
+  "factory/queue_gate.py",
+  "factory/routine_prep.py",
+  "factory/rumble_stock.py",
+  "factory/pipeline/kt_payoff.py",
+  "factory/pipeline/kt_batch_build.py",
+  "tiktok_stats.py"
+ ],
+ "last_run": "2026-12-28T06:14Z",
+ "last_applied": []
+}

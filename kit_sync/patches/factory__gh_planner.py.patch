@@ -1,0 +1,242 @@
+diff --git a/factory/gh_planner.py b/factory/gh_planner.py
+index 2a5bb8b..7b9bad5 100644
+--- a/factory/gh_planner.py
++++ b/factory/gh_planner.py
+@@ -536,13 +536,50 @@ def trim(clip, words, msgs):
+     return True
+ 
+ 
++_POSTED = {}
++try:
++    for _m in json.load(open(os.path.join(ROOT, "state", "manifest.json"))).get("clips", []):
++        _sl = re.sub(r"^\d+_|_\d+s\.mp4$", "", os.path.basename(str(_m.get("file", ""))))
++        if _sl:
++            _POSTED[_sl] = _m.get("posted_at") or ""
++except Exception:
++    pass
++RECUT_DAYS, RECUT_SHIFT = 45, 20.0   # same numbers as check_plan.fresh_recut
++try:
++    _FAILED = set(json.load(open(os.path.join(PLANS, "_failed.json"))).get("clips", {}).keys())
++except Exception:
++    _FAILED = set()
++
++
++def _recut_free(slug):
++    """A clip posted RECUT_DAYS or more ago: its minutes may be cut again as a new, different clip (27 Dec 2026)."""
++    at = _POSTED.get(str(slug)) or ""
++    try:
++        return bool(at) and (dt.datetime.now() - dt.datetime.fromisoformat(at[:16])).days >= RECUT_DAYS
++    except ValueError:
++        return False
++
++
+ def used_ranges(v, blocks):
+-    r = [(float(a), float(b)) for a, b in re.findall(r"USED by \S+ \((\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)", "\n".join(blocks))]
++    """Minutes a new clip may not use. A clip posted 45+ days ago no longer locks its minutes - only a 20 s zone
++    around its start, so a fresh cut there has another start and another hook (27 Dec 2026, Kamay: "cut with
++    differences and improvements the same videos"). Prep's USED lines carry no slug, so plan files decide here."""
++    r = []
++    planned = False
+     for f in glob.glob(os.path.join(PLANS, f"ep_{v}*.json")):
+         try:
+-            r += [(float(c["in"]), float(c["out"])) for c in json.load(open(f)).get("clips", []) if "in" in c and "out" in c]
++            for c in json.load(open(f)).get("clips", []):
++                if "in" not in c or "out" not in c:
++                    continue
++                planned = True
++                a, b = float(c["in"]), float(c["out"])
++                if f"{os.path.basename(f)[:-5]}/{c.get('slug')}" in _FAILED and not _POSTED.get(str(c.get("slug"))):
++                    continue                     # retired after failed builds, never posted: its minutes are free
++                r.append((a - RECUT_SHIFT, a + RECUT_SHIFT) if _recut_free(c.get("slug")) else (a, b))
+         except (OSError, ValueError, KeyError, TypeError):
+             pass
++    if not planned:
++        r += [(float(a), float(b)) for a, b in re.findall(r"USED by \S+ \((\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)", "\n".join(blocks))]
+     return sorted(set((round(a), round(b)) for a, b in r))
+ 
+ 
+@@ -948,8 +985,10 @@ def fallback_clips(v, used):
+ JUDGE = ("You rate short-video clips of Kevin Trudeau speaking. Rate EVERY numbered window from 1 to 10: 10 = one "
+          "complete, valuable, self-contained teaching moment that pays off what its first sentence promises; 1 = a story "
+          "that needs earlier context, an advert, a guest speaking, or off the page's topic. Also give the sentence number "
+-         "that ends it best (a finished thought, the clip at least 40 s). Reply JSON only, one entry per window: "
+-         '{"windows": [{"id": <window id>, "score": <1-10>, "end": <sentence number>}]}. ' +
++         "that ends it best (a finished thought, the clip at least 40 s), and how many words from the START of its HOOK LINE "
++         "make the strongest on-screen hook (4-9 words, ending where a phrase ends, naming the subject). Reply JSON only, "
++         'one entry per window: {"windows": [{"id": <window id>, "score": <1-10>, "end": <sentence number>, '
++         '"words": <4-9>}]}. ' +
+          ("This is a MONEY and SUCCESS page: money, business, wealth habits and the success mindset score high; "
+           "health, food, politics and spirituality score 1. Score 9-10 only when the first sentence names a problem "
+           "the viewer has and Kevin then gives a surprising answer to it (what broke out: the little voice in your "
+@@ -962,7 +1001,7 @@ JUDGE = ("You rate short-video clips of Kevin Trudeau speaking. Rate EVERY numbe
+ FILLER = re.compile(r"^(?:(?:so|and|but|now|okay|ok|well|yeah|look|listen|alright)[, ]+)+", re.I)
+ RIDDLE_OPEN = re.compile(r"(?i)(some|there('s| is| are)|nobody|everyone|no one|this is what|it (is|was)|i )\b")
+ STRONG_MID = re.compile(r"(?i)(you (?:can|can't|need|should|have to|want|don't|must|will|are going to|never) |your |how |why |never |stop |don't |do not |if you |be careful|this is why|"
+-                        r"eat |drink |avoid |the reason |the secret |the number one |the best |the worst )")
++                        r"avoid |the reason |the secret |the number one |the best |the worst )")
+ NOT_YOU = re.compile(r"(?i)(he|she|they|them|his|her|their|him|my wife|my son|my daughter|this guy|this lady)\b")
+ NUMBER_START = re.compile(r"(?i)(\d|one|two|three|four|five|six|seven|eight|nine|ten|half|a third|a quarter)[- ]\w*\s+(of|percent)\b")
+ try:
+@@ -1001,27 +1040,33 @@ def _windows(v, used):
+                 first = tail; break
+         if not first:
+             continue
++        # HIS WHOLE OPENING LINE IS OFFERED (27 Dec 2026): the code cut only at the first comma/"and", which threw out
++        # ~10,000 lines where the promise runs longer. The line (from the promise word, up to 14 words) goes to the
++        # free AI, which says how many of its first words make the hook (4-9); code checks every word is his.
++        src = first.split()[:14]
++        lane_at = next((n for n in range(len(src)) if HOOK_LANE and HOOK_LANE.search(src[n])), 0 if not HOOK_LANE else None)
++        if lane_at is None or lane_at > 8 or len(src) < 4:
++            continue
++        if not KT and AVOID_WORDS.search(" ".join(src[:9]).lower()):
++            continue                     # TikTok's hold list reads the hook: a held hook sinks a one-clip plan
++        if KT and (OFF_LANE.search(" ".join(src[:9])) or not LANE.search(txt)):
++            continue
++        hk = None
+         if re.match(r"(?i)(if|when|unless|once|whenever)\b", first):
+             clause = first if len(first.split()) <= 9 else ""
+         else:
+             clause = re.split(r",|\s(?:and|but|because|which|so|that|who|where|when|then|or|while|until)\s", first)[0]
+         w = clause.split()
+-        if not 4 <= len(w) <= 9 or re.sub(r"[^a-z']", "", w[-1].lower()) in STOP_END | DANGLE | WEAK_BREAK:
+-            continue
+-        hk = _lines([x.strip('",') for x in w])
+-        if not hk:
+-            continue
+-        hook_txt = " ".join(hk)          # the lane word must survive the line break
+-        if not KT and AVOID_WORDS.search(hook_txt.lower()):
+-            continue                     # TikTok's hold list reads the hook: a held hook sinks a one-clip plan
+-        if (HOOK_LANE and not HOOK_LANE.search(hook_txt)) or (KT and (OFF_LANE.search(hook_txt) or not LANE.search(txt))):
+-            continue
++        if 4 <= len(w) <= 9 and re.sub(r"[^a-z']", "", w[-1].lower()) not in STOP_END | DANGLE | WEAK_BREAK:
++            hk = _lines([x.strip('",') for x in w])
++            if hk and HOOK_LANE and not HOOK_LANE.search(" ".join(hk)):
++                hk = None
+         j, body = i, [(q, a, b)]
+         while j + 1 < len(ss) and ss[j + 1][2] - a <= 100 and clean_s(ss[j + 1][0]):
+             j += 1; body.append(ss[j])
+         if body[-1][2] - a < 40 or any(a < y and body[-1][2] > x for x, y in used):
+             continue
+-        out.append({"hook": hk, "start": a, "body": body, "strong": bool(STRONG_OPEN.match(q))})
++        out.append({"hook": hk, "src": src, "whole": len(first.split()) <= 14, "start": a, "body": body, "strong": bool(STRONG_OPEN.match(q))})
+         used = used + [(a, a + 45)]   # windows of one episode do not start on top of each other
+     out.sort(key=lambda x: not x["strong"])
+     return out
+@@ -1075,6 +1120,25 @@ def _plan_slugs():
+     return seen
+ 
+ 
++PHRASE_NEXT = {"and", "but", "because", "which", "so", "that", "who", "where", "when", "then", "or", "while", "until",
++               "if", "unless", "since", "after", "before", "like", "than", "every", "all", "right", "okay", "you", "i"}
++
++
++def code_span(src, whole=False):
++    """The longest 4-9-word start of his line that ENDS WHERE HIS PHRASE ENDS (a comma, the sentence end, or before
++    and/but/because/which...), names the subject and fits the screen. None rather than a half phrase."""
++    for n in range(min(9, len(src)), 3, -1):
++        ww = [y.strip('",') for y in src[:n]]
++        natural = src[n - 1].endswith((",", ";", ":")) or (n == len(src) and whole) \
++            or (n < len(src) and re.sub(r"[^a-z']", "", src[n].lower()) in PHRASE_NEXT)
++        if not natural or re.sub(r"[^a-z']", "", ww[-1].lower()) in STOP_END | DANGLE | WEAK_BREAK:
++            continue
++        hk = _lines(ww)
++        if hk and (not HOOK_LANE or HOOK_LANE.search(" ".join(hk))) and (KT or not AVOID_WORDS.search(" ".join(hk).lower())):
++            return hk
++    return None
++
++
+ def judge_library(pool, titles, target):
+     """EVERY WINDOW IS JUDGED ONCE, ACROSS THE WHOLE LIBRARY (27 Dec 2026). The 26-27 Dec runs re-asked the same ~95
+     windows of the same ~20 episodes every 3 hours (v5vyhjt, v5i1vo4, v4xs1cn... in 10 of 10 runs), so 54 free calls
+@@ -1084,7 +1148,7 @@ def judge_library(pool, titles, target):
+         judged = json.load(open(JUDGED))
+     except (OSError, ValueError):
+         judged = {}
+-    seen, allw = _plan_slugs(), []
++    seen, allw, cached = _plan_slugs(), [], []
+     for v in pool:
+         if not os.path.exists(os.path.join(WORK, f"{v}.srt")):
+             continue
+@@ -1092,9 +1156,13 @@ def judge_library(pool, titles, target):
+         blocks = [l for l in open(bl, errors="ignore").read().splitlines() if l.strip()] if os.path.exists(bl) else []
+         for w in _windows(v, used_ranges(v, blocks)):
+             key = f"{v}@{int(w['start'])}"
+-            slug = "-".join(re.sub(r"[^A-Za-z0-9 ]", "", " ".join(w["hook"])).upper().split()[:7])
++            slug = "-".join(re.sub(r"[^A-Za-z0-9 ]", "", " ".join(w["hook"] or w["src"])).upper().split()[:7])
+             if key not in judged and slug not in seen:
+                 w.update(v=v, key=key); allw.append(w)
++            elif isinstance(judged.get(key), int) and judged[key] >= 7 and slug not in seen:
++                w.update(v=v, key=key); w["hook"] = w["hook"] or code_span(w["src"], w.get("whole"))
++                if w["hook"]:
++                    cached.append(w)     # rated 7+ before and never planned: used now, at no new call
+     if HOT["topics"]:   # REPLICATE WHAT BREAKS OUT (26 Dec 2026): his moments on a topic that broke out are judged first
+         for w in allw:
+             body_txt = " ".join(x[0] for x in w["body"])
+@@ -1104,13 +1172,17 @@ def judge_library(pool, titles, target):
+         if HOT_ONLY[0]:
+             allw = [w for w in allw if w["hot"] > 0]
+     print(f"library: {len(allw)} code windows no run has judged yet ({len(judged)} judged before)"
+-          + (f", {sum(1 for w in allw if w.get('hot'))} on hot topics" if HOT["topics"] else ""))
++          + (f", {sum(1 for w in allw if w.get('hot'))} on hot topics" if HOT["topics"] else "")
++          + f", {len(cached)} rated 7+ earlier and still unused")
+     picks, nkept = {}, 0
++    for w in cached:
++        picks.setdefault(w["v"], []).append((w, len(w["body"]) - 1)); nkept += 1
+     for k in range(0, len(allw), 8):
+         if out_of_models() or calls >= MAX_CALLS * 0.75 or nkept >= target * 3:
+             break
+         batch = allw[k:k + 8]
+         text = "\n\n".join(f"WINDOW {k + n} (episode '{titles.get(w['v'], w['v'])[:70]}'):\n"
++                            + f"  HOOK LINE: {' '.join(w['src'])}\n"
+                             + "\n".join(f"  [{m}] {x[0]}" for m, x in enumerate(w["body"])) for n, w in enumerate(batch))
+         r = ask([{"role": "system", "content": JUDGE}, {"role": "user", "content": text}])
+         got = (r or {}).get("windows") or (r or {}).get("keep") or (r or {}).get("clips") or []
+@@ -1128,13 +1200,25 @@ def judge_library(pool, titles, target):
+             if w not in batch:
+                 continue
+             judged[w["key"]] = int(sc)
++            try:
++                nw = int(re.sub(r"\D", "", str(x.get("words", ""))) or 0)
++            except ValueError:
++                nw = 0
++            if 4 <= nw <= 9 and nw <= len(w["src"]):
++                ww = [y.strip('",') for y in w["src"][:nw]]
++                hk2 = _lines(ww) if re.sub(r"[^a-z']", "", ww[-1].lower()) not in STOP_END | DANGLE | WEAK_BREAK else []
++                if hk2 and (not HOOK_LANE or HOOK_LANE.search(" ".join(hk2))) \
++                        and (KT or not AVOID_WORDS.search(" ".join(hk2).lower())):
++                    w["hook"] = hk2          # every word his, from the start of his line; the gates check it again
++            if not w["hook"]:
++                w["hook"] = code_span(w["src"], w.get("whole"))
++            if not w["hook"]:
++                continue
+             if sc >= 7 and 0 < e and w["body"][e][2] - w["start"] >= 40:
+                 w["score"] = sc
+                 picks.setdefault(w["v"], []).append((w, e)); nkept += 1
+         for w in batch:
+             judged.setdefault(w["key"], 0)   # answered without it: counts as a no
+-    os.makedirs(os.path.dirname(JUDGED), exist_ok=True)
+-    json.dump(judged, open(JUDGED, "w"), indent=0, sort_keys=True)
+     print(f"library: {nkept} windows scored 7+ in {len(picks)} episodes")
+     total = 0
+     for v, pk in picks.items():
+@@ -1144,6 +1228,10 @@ def judge_library(pool, titles, target):
+             total += build_plan(v, titles.get(v, v), pk, min(6, target - total), seen)
+         except Exception as x:
+             print(f"  {v} plan skipped ({type(x).__name__}: {x})")
++        for w, _ in pk:      # tried in a plan: planned (now in seen) or refused by a check - not offered again
++            judged[w["key"]] = -1
++    os.makedirs(os.path.dirname(JUDGED), exist_ok=True)
++    json.dump(judged, open(JUDGED, "w"), indent=0, sort_keys=True)
+     return total
+ 
+ 
+@@ -1273,6 +1361,9 @@ def main():
+                   "belly fat, fat loss, lose weight, weight loss, vitamin, supplement, cure, heal, immune, disease, cancer, "
+                   "liver, kidney, blood pressure, cholesterol, diabetes, hormone, inflammation, metabolism, cramp. Choose "
+                   "moments whose hook (his own words) is about food, ingredients, labels, cooking, water, sleep or habits.\n")
++    if not PROVIDERS:   # kit: no free key yet (secret GHP_KEY) -> nothing to ask; the weekly plan still runs
++        print("no picker key yet (secret GHP_KEY): nothing planned. Tell your Claude: picker key")
++        return
+     money_rules()
+     global JUDGE, TARGET
+     if KT and hot_topics:

@@ -43,9 +43,41 @@ def height(p):
     return int(m[2]) if m else 0
 
 
+def plain_links(url, e):
+    """Fresh direct file links for an episode, best first, from Rumble's player.
+
+    20 Oct 2026. Ten episodes - five of them on Yaren's list - were given up after three
+    runs: every try went through yt-dlp posing as Chrome, and the 16 Oct probe found that
+    GitHub's servers get Cloudflare's 403 WITH the Chrome disguise while a plain request
+    to the player and its file links answers 200. The same 1080p links download fine
+    from the Mac. So when the disguised tries fail, ask the player (oEmbed -> embedJS)
+    for its current file list and fetch the tallest one plainly."""
+    import urllib.request
+    from urllib.parse import quote
+    J = lambda u: json.loads(urllib.request.urlopen(urllib.request.Request(
+        u, headers={"User-Agent": "kt-factory/1.0"}), timeout=30).read().decode("utf-8", "replace"))
+    out = []
+    try:
+        v = e.get("embed") or re.search(r"/embed/(v[0-9a-z]+)/", J(
+            "https://rumble.com/api/Media/oembed.json?url=" + quote(url, safe=":/"))["html"])[1]
+        d = J(f"https://rumble.com/embedJS/u3/?request=video&ver=2&v={v}")
+        mp4s = ((d.get("ua") or {}).get("mp4") or {})
+        out = [x["url"] for _h, x in sorted(mp4s.items(), key=lambda kv: -int(kv[0])) if x.get("url")][:1]
+    except Exception as ex:
+        print(f"    player: {type(ex).__name__}")
+    if (e.get("hls") or "").endswith(".mp4") and e["hls"] not in out:
+        out.append(e["hls"])
+    return out
+
+
 def main():
     sh("gh", "release", "download", TAG, "-R", REPO, "-p", "sources_index.json", "-D", "/tmp", "--clobber")
     idx = json.load(open("/tmp/sources_index.json")) if os.path.exists("/tmp/sources_index.json") else {}
+    start = json.loads(json.dumps(idx))     # what was read, to merge only this run's changes at the end
+    # Given up after GIVE_UP runs - unless it never had the plain route (plain_links):
+    # those get their rounds again, once, and are marked "plain" when they fail.
+    retry = lambda e: e.get("status") == "fetch_failed" and (e.get("fails", 0) < GIVE_UP
+                                                             or not e.get("plain"))
     done = set(json.load(open(os.path.join(HERE, "plans", "_done.json"))))
     planned = " ".join(open(os.path.join(HERE, "plans", f)).read()
                        for f in os.listdir(os.path.join(HERE, "plans")) if f.endswith(".json"))
@@ -57,10 +89,15 @@ def main():
     for _f in ("source_plan.json", "ar_source_plan.json"):
         if os.path.exists(os.path.join(HERE, _f)):
             _lists |= {x["id"] for x in json.load(open(os.path.join(HERE, _f)))["episodes"]}
+    # A listed episode refused only for its resolution gets another try (10 Nov 2026: four of
+    # Kevin's 720p shows were downloaded, then thrown away by the old 1080p gate).
+    # 27 Dec 2026: and any show refused only by the old 1080p gate (720p+, now the floor everywhere) is tried again too.
+    for _v in [v for v, e in idx.items() if e.get("status") == "rejected"
+               and (e.get("height") or 0) >= (360 if v in _lists else 720)]:
+        del idx[_v]
     waiting = [v for v, e in idx.items() if e.get("status") == "stocked" and not e.get("test")
                and v not in planned and v in _lists]
-    missing = [v for v in _lists if v not in idx or (idx[v].get("status") == "fetch_failed"
-                                                     and idx[v].get("fails", 0) < GIVE_UP)]
+    missing = [v for v in _lists if v not in idx or retry(idx[v])]
     need = min(MAX, max(STOCK - len(waiting), len(missing)))
     print(f"month lists: {len(_lists)} episodes, {len(missing)} not downloaded yet")
     series = json.load(open(os.path.join(HERE, "kt_series.json")))
@@ -86,8 +123,7 @@ def main():
     # the rumble.com/hls-vod/ links kept working. They are retried on the next runs,
     # and after GIVE_UP failed runs they step aside so the slot goes to an episode
     # that can actually be fetched.
-    have = {e.get("rumble") for e in idx.values()
-            if not (e.get("status") == "fetch_failed" and e.get("fails", 0) < GIVE_UP)}
+    have = {e.get("rumble") for e in idx.values() if not retry(e)}
     # AN EPISODE HE NAMED IS NEVER FILTERED OUT BY LENGTH. 30 Sept 2026: Kamay
     # put that day's upload at the top of the list - "You Keep Missing The
     # Biggest Opportunities", 4K, SIX MINUTES - and the stocker silently ignored
@@ -101,12 +137,29 @@ def main():
         if os.path.exists(fp):
             listed |= {x["id"] for x in json.load(open(fp))["episodes"]}
     vid_of = lambda u: (re.search(r"/(v[a-z0-9]+)-", u) or [None, ""])[1]
-    # HIS SHORT HD SHOWS COUNT TOO (kit 1.7.8, 12 Dec 2026): the 20-min floor refused Kevin's 8-20 min 1080p
-    # uploads once every long show was mined, and the pilot planned 2 clips from leftovers. 1080p+ needs 8 min.
+    # HIS SHORT HD SHOWS COUNT TOO (12 Dec 2026). Every 20+ min show at 720p+ was stocked and mined; the
+    # 20-min floor then refused his newest 8-20 min 1080p uploads ("STOP Asking HOW to Get Rich", 28 Oct)
+    # and KT planned 2 clips from leftovers. 1080p+ needs only 8 min (the inbox already stocks 12-min shows).
     floor = lambda u, e: 180 if vid_of(u) in listed or vid_of(u) in fresh else (480 if e["height"] >= 1080 else 1200)
+    # A LISTED EPISODE IS NEVER FILTERED OUT BY RESOLUTION EITHER (10 Nov 2026). The 1080p
+    # floor keeps the AUTOMATIC pick at the best quality, but it silently refused every
+    # deliberate 720p/360p choice: WB's 360p test episode (v4ka7rn) and KT's 720p money
+    # shows were never downloaded, and both queues ran low. The factory's gates judge the
+    # finished clip; a listed episode only needs to be watchable.
+    # 720p IS ENOUGH FOR THE AUTOMATIC PICK TOO (1 Dec 2026): every 1080p+ show of 20+ minutes is stocked and
+    # mined, KT and AR sat at 0 clips; Kevin's 57-min "Hollywood Insider" show and the 115-min prayer show are 720p.
+    # The picture sits in a 1080x608 window, and the factory's gates still judge every finished clip.
+    # EVERY KEVIN EPISODE ON RUMBLE THAT CAN MAKE A SHARP CLIP (27 Dec 2026, Kamay: "make sure the factory and system
+    # have complete access to absolutely ALL episodes in rumble"). The automatic pick wanted 1080p on WB, so Kevin's
+    # 720p shows were never stocked there. 720p is the build gate (build_shard.py, his rule since the blurry 480p clip
+    # of 18 Sept; 1 Dec: "720p is enough for the automatic pick too"): every show at 720p+ is now taken, sharpest
+    # first. His older shows exist on Rumble only at 480p or lower; a listed one still comes in at 360p+.
+    hfloor = lambda u: 360 if vid_of(u) in listed else 720
     pick = [(u, e) for u, e in sorted(cat.items(), key=lambda x: x[1]["date"], reverse=True)
-            if not e["short"] and e["dur"] >= floor(u, e) and e["height"] >= 1080
-            and u not in have and norm(e["title"])[:40] not in used]
+            if not e["short"] and e["dur"] >= floor(u, e) and e["height"] >= hfloor(u)
+            and u not in have and (norm(e["title"])[:40] not in used
+                                   or f'"{_vid(u)}.mp4"' in planned)]   # a legacy record = its used minutes are known
+    pick.sort(key=lambda ue: -(ue[1].get("height") or 0))   # sharpest first, then the orders below
     # THE MONTH'S LISTS COME FIRST - both of them, alternating, so neither
     # account waits behind the other: Kamay's money lane (source_plan.json) and
     # Yaren's hidden/esoteric lane (ar_source_plan.json). A source is still cut
@@ -142,13 +195,23 @@ def main():
             if os.path.exists(mp4):
                 break
             time.sleep(15 * (attempt + 1))
+        if not os.path.exists(mp4):
+            for link in plain_links(url, e):
+                r = sh("curl", "-sSLf", "--retry", "3", "--retry-delay", "10", "-A", "kt-factory/1.0",
+                       "-o", mp4, link)
+                if r.returncode == 0 and height(mp4) > 0:
+                    print("    fetched by the plain route (player file link)")
+                    break
+                if os.path.exists(mp4):
+                    os.remove(mp4)
         h = height(mp4) if os.path.exists(mp4) else 0
         if h == 0:
             # Cloudflare turned every attempt away. Not the episode's fault: try
             # again on the next run instead of writing it off.
             prev = idx.get(vid, {})
             fails = prev.get("fails", 0) + 1 if prev.get("status") == "fetch_failed" else 1
-            idx[vid] = {"title": e["title"], "rumble": url, "status": "fetch_failed", "fails": fails}
+            idx[vid] = {"title": e["title"], "rumble": url, "status": "fetch_failed", "fails": fails,
+                        "plain": True}
             print(f"    NOT FETCHED ({fails}/{GIVE_UP}) ({r.stderr.strip()[-120:]})")
             continue
         # THE TOP RESOLUTION KEVIN UPLOADED, NOT THE FIRST ONE THAT ARRIVED (14 Oct 2026).
@@ -172,8 +235,8 @@ def main():
                 time.sleep(20 * (attempt + 1))
             if h < want:
                 print(f"    NOTE: kept {h}p, Rumble lists {want}p - the stream refused a better copy")
-        if h < 1080:
-            print(f"    REFUSED: {h}p - under the 1080p gate")
+        if h < (360 if vid in listed else 720):        # a LISTED episode only needs to be watchable; 720p = the build gate
+            print(f"    REFUSED: {h}p - under the {'360' if vid in listed else '720'}p gate")
             idx[vid] = {"title": e["title"], "rumble": url, "status": "rejected", "height": h}
             continue
         # OVER 2 GiB GOES UP IN PARTS (5 Oct 2026). GitHub refuses any release asset of
@@ -210,7 +273,20 @@ def main():
                     "status": "stocked", "uploaded": time.strftime("%Y-%m-%dT%H:%M")}
         stocked += 1
         print(f"    STOCKED {h}p")
-    json.dump(idx, open("/tmp/sources_index.json", "w"), indent=1)
+    # MERGE, NEVER OVERWRITE (12 Dec 2026). This run read the index at its start and may have worked for
+    # hours; the Mac's source sync and the inbox import write it too. Uploading the old copy wiped their
+    # records (14 stocked YouTube episodes lost theirs). Re-read now and put back only what THIS run changed.
+    mine = {v: e for v, e in idx.items() if e != start.get(v)}
+    if not mine:
+        return
+    for attempt in range(3):                # a failed re-read falls back to this run's own copy (the old way)
+        if not sh("gh", "release", "download", TAG, "-R", REPO, "-p", "sources_index.json", "-D", "/tmp",
+                  "--clobber").returncode:
+            break
+        time.sleep(20)
+    fresh = json.load(open("/tmp/sources_index.json")) if os.path.exists("/tmp/sources_index.json") else {}
+    fresh.update(mine)
+    json.dump(fresh, open("/tmp/sources_index.json", "w"), indent=1)
     sh("gh", "release", "upload", TAG, "/tmp/sources_index.json", "--clobber", "-R", REPO)
 
 

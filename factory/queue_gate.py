@@ -10,21 +10,28 @@ KT's daily movie clip is kept: full queue but under 3 movie clips in stock -> "M
 import json, os
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
-FULL = 42   # 11 Dec: 30 -> 42 = ~7-8 days at 5-6 posts a day, the longest a used-up weekly Claude limit can stop the planner
+FULL = int(os.environ.get("QUEUE_FULL", 42))   # 11 Dec: 30 -> 42 = ~7-8 days at 5-6 posts a day, the longest a used-up weekly Claude limit can stop the planner
 AR = lambda f: str(f).startswith(("AR_", "ar_")) or os.path.basename(str(f)).startswith(("AR_", "ar_"))
 man = json.load(open(os.path.join(ROOT, "state", "manifest.json")))["clips"]
 queue = [c for c in man if not c.get("done") and not c.get("posted_at") and not AR(c["file"])]
 plans = os.path.join(HERE, "plans")
 done = set(json.load(open(os.path.join(plans, "_done.json")))) if os.path.exists(os.path.join(plans, "_done.json")) else set()
+# 23 Dec 2026: a plan whose build already failed once (factory/plans/_failed.json attempts) is no clip on the shelf.
+# It sat here as "waiting" until the next factory run, kept the planner from starting, and the queue ran dry.
+try:
+    tried = json.load(open(os.path.join(plans, "_failed.json"))).get("attempts", {})
+except (OSError, ValueError, AttributeError):
+    tried = {}
 waiting = 0
 for f in os.listdir(plans) if os.path.isdir(plans) else []:
-    if f.endswith(".json") and not f.startswith("_") and not AR(f) and f[:-5] not in done:
+    if f.endswith(".json") and not f.startswith("_") and not AR(f) and f[:-5] not in done and not tried.get(f[:-5]):
         try:
             waiting += len(json.load(open(os.path.join(plans, f))).get("clips", []))
         except (OSError, ValueError, AttributeError):
             pass
 movies_low = False
-if not os.path.exists(os.path.join(ROOT, "my_brand", "lane.json")) and os.path.isdir(os.path.join(HERE, "movies")):
+# MOVIE ONLY IS OFF WITH THE MOVIE CLIPS (20 Dec 2026, Kamay "Both": 10 KT_EPISODE movie clips in 30 days brought 0 link DMs and 224 median IG views against 365 for single clips - their slots go to single clips. MOVIES=on brings them back)
+if os.environ.get("MOVIES", "off").lower() == "on" and not os.path.exists(os.path.join(ROOT, "my_brand", "lane.json")) and os.path.isdir(os.path.join(HERE, "movies")):
     try:
         md = json.load(open(os.path.join(HERE, "movies", "_done.json")))
     except (OSError, ValueError):

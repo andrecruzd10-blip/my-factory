@@ -113,6 +113,17 @@ RIDDLE = re.compile(r"^(some|there('s| is| are)|nobody|everyone|no one|"
 # Both rules are correct for their own account and they cannot both be one
 # rule, so the lint asks who owns the clip. Kamay's brands keep the promise
 # rule his one-view reel paid for; AR_* gets the stab rule.
+# ANY OF HIS WORDS MAY OPEN THE HOOK (27 Dec 2026, Kamay: "Yes" to "Should I let WB hooks start with any of
+# Kevin's own words, still only his words and still naming a health topic?"). Under the promise-word opener WB's
+# whole library held ~70 more strong clips. A brand turns this on with my_brand/hooks.json {"any_open": true};
+# the words-he-said, riddle, lane and width checks all still run.
+try:
+    import json as _json, os as _os
+    ANY_OPEN = bool(_json.load(open(_os.path.join(_os.path.dirname(_os.path.dirname(_os.path.dirname(
+        _os.path.abspath(__file__)))), "my_brand", "hooks.json"))).get("any_open"))
+except (OSError, ValueError, AttributeError):
+    ANY_OPEN = False
+
 ANNOUNCER = re.compile(r"^(how|why|what|when|where|which)\b", re.I)
 
 
@@ -140,7 +151,7 @@ def problems(hook, brand=""):
     else:
         if RIDDLE.match(first) and not NUMBER.search(first):
             out.append(f'opens on a riddle/scene: "{first}"')
-        elif not DIRECT.match(first) and not NUMBER.search(first):
+        elif not DIRECT.match(first) and not NUMBER.search(first) and not ANY_OPEN:
             out.append(f'not a direct promise: "{first}"')
         if hook[-1].strip().endswith("."):
             out.append("ends in a full stop - a hook is a headline, "

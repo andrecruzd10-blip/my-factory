@@ -33,7 +33,7 @@ if "--root" in sys.argv:
 CLOUD = "--cloud" in sys.argv
 
 # What belongs to the member. An update never replaces any of it.
-MINE = re.compile(r"^(my_brand/|state/|docs/|factory/plans/|factory/reports/"
+MINE = re.compile(r"^(my_brand/|state/|docs/|factory/plans/|factory/reports/|members\.json$|MEMBERS\.md$"
                   r"|factory/source_plan\.json$|factory/kt_series\.json$|factory/MASTERY\.md$)")
 WORKFLOWS = ".github/workflows/"
 
@@ -193,5 +193,21 @@ def main():
         say(f"  new: {c}")
 
 
+def sign_in():
+    """kit 1.9.3: on the member's computer, the factory signs in once on the kit's members list
+    (member_register.py, one issue on the original). Never in the cloud, never a failure."""
+    reg = os.path.join(HERE, "member_register.py")
+    if CLOUD or os.environ.get("GITHUB_ACTIONS") or not os.path.exists(reg):
+        return
+    try:
+        subprocess.run([sys.executable, reg], cwd=HERE, timeout=120)
+    except Exception:
+        pass
+
+
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    finally:
+        if "--fresh" in sys.argv or "--root" not in sys.argv:
+            sign_in()

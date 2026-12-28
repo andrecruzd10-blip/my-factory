@@ -57,6 +57,7 @@ def wait_for_renders():
 
 
 def main():
+    TEST_KEEP = []
     plan_only = "--plan" in sys.argv
     os.makedirs(FAILED, exist_ok=True)
     done = json.load(open(DONE)) if os.path.exists(DONE) else []
@@ -92,6 +93,24 @@ def main():
             if errs:
                 log(f"  drop {p['brand']}/{c.get('slug')}: hook - {'; '.join(errs)}")
                 continue
+            if c.get("start_words"):
+                try:
+                    new_in = kt_payoff.snap_start(src, float(c["in"]), c["start_words"])
+                except Exception as x:                  # never let the snap stop a build
+                    new_in, _ = None, log(f"  note {c.get('slug')}: start snap skipped ({type(x).__name__})")
+                if new_in is not None and new_in < float(c["in"]) - 0.02:   # only ever earlier: never cut a word off
+                    log(f"  note {p['brand']}/{c.get('slug')}: start snapped {float(c['in']):.2f} -> {new_in:.2f}s "
+                        f"(before '{c['start_words']}')")
+                    c["in"] = new_in
+            if c.get("end_words"):
+                try:
+                    new_out = kt_payoff.snap_end(src, float(c["out"]), c["end_words"])
+                except Exception as x:                  # never let the snap stop a build
+                    new_out, _ = None, log(f"  note {c.get('slug')}: end snap skipped ({type(x).__name__})")
+                if new_out and abs(new_out - float(c["out"])) >= 0.05:
+                    log(f"  note {p['brand']}/{c.get('slug')}: end snapped {float(c['out']):.2f} -> {new_out:.2f}s "
+                        f"(after '{c['end_words']}')")
+                    c["out"] = new_out
             v = kt_payoff.verdict(src, float(c["in"]), float(c["out"]))
             # 22 Sept 2026: a planner that NAMED its last words has already chosen
             # the ending by meaning (factory/PLANNING.md); only an advert or
@@ -123,7 +142,7 @@ def main():
             # "opener" (the cinematic shot), "no_layout" and "fix" travel too (17 Oct 2026):
             # a field left off this list is a field the renderer never sees.
             spec["clips"].append({k: c[k] for k in ("slug", "in", "out", "hook", "caption",
-                                                    "opener", "no_layout", "fix")
+                                                    "opener", "no_layout", "fix", "label")
                                   if k in c} | ({"cta_kind": c["cta_kind"]} if c.get("cta_kind") else {}))
         spec["clips"].sort(key=lambda x: float(x["in"]))
     json.dump(series, open(SERIES, "w"), indent=1)
@@ -199,6 +218,12 @@ def main():
                 for side in glob.glob(os.path.splitext(mp4)[0] + "*"):
                     shutil.move(side, os.path.join(FAILED, os.path.basename(side)))
                 continue
+            kv = None if p["brand"].startswith("AR_") else kevin_share(mp4)
+            if kv and kv[1] >= 3 and kv[0] < KEVIN_SHARE:
+                log(f"  FAIL {f}: not Kevin - his face in only {round(kv[0] * kv[1])} of {kv[1]} frames with a face")
+                for side in glob.glob(os.path.splitext(mp4)[0] + "*"):
+                    shutil.move(side, os.path.join(FAILED, os.path.basename(side)))
+                continue
             v = subprocess.run([sys.executable, os.path.join(HOME, "kt_verify_render.py"), mp4],
                                capture_output=True, text=True, cwd=HOME).stdout
             why = opens_wrong(os.path.join(SRC_DIR, p["source"]), float(slugs[m.group(1)]["in"]), v,
@@ -212,6 +237,7 @@ def main():
             log(f"  PASS {f}  {s.stdout.strip().split('] ',1)[-1][:90]}")
             log("       " + " | ".join(l.strip() for l in v.splitlines() if "FIRST" in l or "LAST" in l)[:420])
             passed_brands.add(p["brand"])
+            TEST_KEEP.append(mp4)
             kinds[f"{p['brand']}/{f}"] = slugs[m.group(1)].get("cta_kind")
         done.append(key)
         json.dump(done, open(DONE, "w"), indent=1)
@@ -219,6 +245,18 @@ def main():
     # CLOUD TEST MODE: render and check, never upload or queue (factory --test).
     if passed_brands and os.environ.get("KT_FACTORY_NOQUEUE"):
         log("TEST MODE - passing clips NOT uploaded or queued: " + ", ".join(sorted(passed_brands)))
+        # ...but kept where they can be LOOKED at (14 Nov 2026: a test nobody can watch proves
+        # nothing; Kamay: "show me the samples"). The 'previews' release never feeds a queue.
+        repo = os.environ.get("GITHUB_REPOSITORY")
+        if repo:
+            subprocess.run(["gh", "release", "create", "previews", "-R", repo, "-n", "test renders, never posted"],
+                           capture_output=True)
+            for f_ in TEST_KEEP:
+                nm = "/tmp/TEST_" + os.path.basename(os.path.dirname(f_)) + "--" + os.path.basename(f_)
+                shutil.copy(f_, nm)
+                r_ = subprocess.run(["gh", "release", "upload", "previews", nm, "--clobber", "-R", repo],
+                                    capture_output=True, text=True)
+                log("  test clip kept in previews: " + os.path.basename(nm) + ("" if r_.returncode == 0 else " FAILED " + r_.stderr[-120:]))
         passed_brands = set()
     if passed_brands:
         subprocess.run(["git", "pull", "-q", "--rebase"], cwd=MACHINE)
@@ -292,6 +330,59 @@ def _length(path):
     return int(m[1]) * 3600 + int(m[2]) * 60 + float(m[3]) if m else 0.0
 
 
+# IT MUST BE KEVIN (10 Nov 2026). Kamay: "lots of last clips its just a man looking at the camera,
+# not even KT". Five of the last 60 KT posts were a guest telling his own story (TKTS Clips
+# shorts: TWO-STRANGERS, CONTRACT-RACE, ROCKEFELLERS-DOLLAR-FIFTY...). The face gate only
+# asked whether SOMEONE was on screen. Now OpenCV's SFace compares the posted frame with
+# Kevin's own face (bin/kevin_face_refs.npy): on those 60 posts Kevin scored 0.33-0.88, the
+# guests -0.02 to 0.05. A KT clip ships only when the face on screen is Kevin's in most of it.
+# Active only where the references exist (kt-machine), and never for AR_ (Yaren's brand).
+KEVIN_MIN, KEVIN_SHARE = 0.25, 0.6
+_REC = []
+
+
+def kevin_share(mp4, n=8):
+    """(share of sampled frames whose main face is Kevin, frames with a face) or None."""
+    try:
+        import cv2
+        import numpy as np
+    except Exception:
+        return None
+    refs_p, model = os.path.join(HOME, "bin", "kevin_face_refs.npy"), os.path.join(HOME, "bin", "sface.onnx")
+    if not (os.path.exists(refs_p) and os.path.exists(model) and hasattr(cv2, "FaceRecognizerSF_create")):
+        return None
+    if not _REC:
+        refs = np.load(refs_p)
+        refs = refs / np.linalg.norm(refs, axis=1, keepdims=True)
+        cen = refs.mean(0)
+        _REC.append((cv2.FaceRecognizerSF_create(model, ""), cen / np.linalg.norm(cen),
+                     cv2.FaceDetectorYN_create(os.path.join(HOME, "bin", "yunet.onnx"), "", (320, 320), 0.6, 0.3, 5000)))
+    rec, cen, det = _REC[0]
+    L = _length(mp4)
+    if L < 2:
+        return None
+    hits = faces = 0
+    for k in range(n):
+        t = 1.0 + (L - 2.0) * k / max(1, n - 1)
+        q = f"/tmp/_kv_{os.getpid()}.jpg"
+        subprocess.run([os.path.join(HOME, "bin", "ffmpeg") if os.path.exists(os.path.join(HOME, "bin", "ffmpeg")) else "ffmpeg",
+                        "-y", "-loglevel", "error", "-ss", f"{t:.2f}", "-i", mp4, "-frames:v", "1",
+                        "-vf", "scale=540:-2", "-q:v", "3", q], capture_output=True)
+        img = cv2.imread(q)
+        if img is None:
+            continue
+        h, w = img.shape[:2]
+        det.setInputSize((w, h))
+        _, found = det.detect(img)
+        if found is None or not len(found):
+            continue
+        f = max(found, key=lambda r: r[2] * r[3])
+        v = rec.feature(rec.alignCrop(img, f)).flatten()
+        faces += 1
+        hits += float(v @ cen / (np.linalg.norm(v) + 1e-9)) >= KEVIN_MIN
+    return (hits / faces, faces) if faces else None
+
+
 def speaker_in_frame(mp4, opener=False):
     """None = cannot tell (no detector). Else (ok, why)."""
     d = _length(mp4)
@@ -347,17 +438,36 @@ def closes_wrong(verify_out, named):
     m = re.search(r"LAST\s+\d+s\s*:\s*(.+?)(?:\||$)", verify_out)
     if not m:
         return ""
-    clean = lambda t: [w.replace("'", "") for w in re.sub(r"[^a-z0-9' ]", " ", t.lower()).split()]
+    import kt_payoff
+    # numbers spelled either way: "fifties" == "50s" (10 Nov 2026)
+    # "the body's designed" IS "the body is designed" (14 Nov 2026: a clean WB cut was refused
+    # for exactly that). Contractions are opened and the small verbs they hide are dropped on
+    # both sides, so only the words that carry the ending are compared.
+    _aux = {"is", "are", "am", "not", "have", "has", "had", "will", "would", "s", "re", "ve", "ll", "d", "m", "t"}
+
+    def clean(t):
+        t = re.sub(r"n't\b", " not", t.lower().replace("\u2019", "'"))
+        t = re.sub(r"'(s|re|ve|ll|d|m)\b", r" \1", t)
+        return [kt_payoff.word_key(w) for w in re.sub(r"[^a-z0-9' ]", " ", t).split() if w not in _aux]
     got, want = clean(m.group(1))[-6:], clean(named)[-2:]
     # The LAST word is heard at the very edge of the file, so whisper often
     # returns it clipped ("career perspe" for "career perspective"). 23 Sept
     # 2026: that threw away a perfectly cut clip. Match the final word by
     # prefix, in either direction.
+    # 8 Nov 2026: whisper heard 'aim too low and hip' for '...and hit' and a
+    # clean cut was thrown away. The word before must already match exactly,
+    # so a one-letter slip past the first two letters is the same word.
     def same(a, b):
-        return a == b or a.startswith(b) or b.startswith(a)
+        if a == b or a.startswith(b) or b.startswith(a):
+            return True
+        return (len(a) == len(b) >= 3 and a[:2] == b[:2]
+                and sum(x != y for x, y in zip(a, b)) == 1)
     for i in range(len(got) - len(want) + 1):
         pair = got[i:i + len(want)]
-        if len(pair) == len(want) and pair[0] == want[0] and same(pair[-1], want[-1]):
+        # 23 Nov 2026: ONE-WEEK-LATE-30-MILLION-GONE was refused for ending "you get what you ask for"
+        # against a plan ending "what you asked for". The word before is now matched the same way as the
+        # last (ask = asked), so tense and a clipped ending are the same words.
+        if len(pair) == len(want) and same(pair[0], want[0]) and same(pair[-1], want[-1]):
             return ""
     return f"ends off the planned words: plan ends '{named}', clip ends '{' '.join(got)}'"
 
@@ -378,7 +488,9 @@ def opens_wrong(src, t_in, verify_out, named=None):
     m = re.search(r"FIRST 5s\s*:\s*(.+?)(?:\||$)", verify_out)
     if not m:
         return ""
-    clean = lambda t: [w.replace("'", "") for w in re.sub(r"[^a-z0-9' ]", " ", t.lower()).split()]
+    import kt_payoff
+    # numbers spelled either way: "fifties" == "50s" (10 Nov 2026)
+    clean = lambda t: [kt_payoff.word_key(w) for w in re.sub(r"[^a-z0-9' ]", " ", t.lower()).split()]
     got = clean(m.group(1))
     if named:                                  # the planner named its first words
         exp = clean(named)
