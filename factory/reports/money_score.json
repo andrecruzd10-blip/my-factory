@@ -1,9 +1,9 @@
 {
- "made_at": "2026-12-28T12:45Z",
+ "made_at": "2026-12-28T18:38Z",
  "days": "all",
- "clips": 9,
+ "clips": 10,
  "dms": 2,
- "dms_per_clip": 0.22,
+ "dms_per_clip": 0.2,
  "clips_with_dms": 2,
  "keywords": {
   "WISH": 2
@@ -35,12 +35,12 @@
    },
    {
     "group": "words and thoughts",
-    "clips": 1,
+    "clips": 2,
     "dms": 0,
     "dms_per_clip": 0.0,
     "clips_with_dms": 0,
     "dms_per_1k_views": 0.0,
-    "median_ig_views": 138
+    "median_ig_views": 69
    },
    {
     "group": "goals, asking, wishes",
@@ -81,15 +81,6 @@
     "median_ig_views": 120
    },
    {
-    "group": "how to",
-    "clips": 1,
-    "dms": 0,
-    "dms_per_clip": 0.0,
-    "clips_with_dms": 0,
-    "dms_per_1k_views": 0.0,
-    "median_ig_views": 144
-   },
-   {
     "group": "the only",
     "clips": 1,
     "dms": 0,
@@ -97,6 +88,15 @@
     "clips_with_dms": 0,
     "dms_per_1k_views": 0.0,
     "median_ig_views": 134
+   },
+   {
+    "group": "how to",
+    "clips": 2,
+    "dms": 0,
+    "dms_per_clip": 0.0,
+    "clips_with_dms": 0,
+    "dms_per_1k_views": 0.0,
+    "median_ig_views": 72
    },
    {
     "group": "never",
@@ -120,12 +120,12 @@
   "len_b": [
    {
     "group": "45-59 s",
-    "clips": 5,
+    "clips": 6,
     "dms": 2,
-    "dms_per_clip": 0.4,
+    "dms_per_clip": 0.33,
     "clips_with_dms": 2,
     "dms_per_1k_views": 0.99,
-    "median_ig_views": 144
+    "median_ig_views": 141
    },
    {
     "group": "under 45 s",
@@ -182,17 +182,26 @@
     "clips_with_dms": 0,
     "dms_per_1k_views": 0.0,
     "median_ig_views": 6
+   },
+   {
+    "group": "unknown",
+    "clips": 1,
+    "dms": 0,
+    "dms_per_clip": 0.0,
+    "clips_with_dms": 0,
+    "dms_per_1k_views": 0.0,
+    "median_ig_views": 0
    }
   ]
  },
  "platform_views": {
   "instagram": 2282,
   "youtube": 0,
-  "facebook": 0,
+  "facebook": 308,
   "tiktok": 0
  },
  "last_7_days": {
-  "clips": 9,
+  "clips": 10,
   "dms": 2
  },
  "winners": [],
