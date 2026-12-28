@@ -591,6 +591,92 @@
    "hook": [
     "The billionaires don't trade coins"
    ]
+  },
+  "ep_v6vm6pp/THE-BEAUTY-OF-ZOOM": {
+   "plan": "ep_v6vm6pp",
+   "source": "v6vm6pp.mp4",
+   "brand": "KT_HOW",
+   "tries": 1,
+   "why": [
+    "FAIL 01_THE-BEAUTY-OF-ZOOM_96s.mp4: ends off the planned words: plan ends 'You need that safety net.', clip ends 'no do do that you nee'"
+   ],
+   "slug": "THE-BEAUTY-OF-ZOOM",
+   "in": 214.08,
+   "out": 313.84,
+   "start_words": "the beauty of Zoom and",
+   "end_words": "You need that safety net.",
+   "hook": [
+    "the beauty of Zoom"
+   ]
+  },
+  "ep_v6vm6pp/STOP-SPENDING-IT": {
+   "plan": "ep_v6vm6pp",
+   "source": "v6vm6pp.mp4",
+   "brand": "KT_HOW",
+   "tries": 1,
+   "why": [
+    "NOT QUEUED** `02_STOP-SPENDING-IT_75s.mp4` - opens mid-sentence on \"money,\""
+   ],
+   "slug": "STOP-SPENDING-IT",
+   "in": 460.0,
+   "out": 538.72,
+   "start_words": "Stop spending it and putting",
+   "end_words": "what lets your business grow.",
+   "hook": [
+    "Stop spending it"
+   ]
+  },
+  "ep_v6wv03u/HOW-TO-MAKE-MONEY": {
+   "plan": "ep_v6wv03u",
+   "source": "v6wv03u.mp4",
+   "brand": "KT_MANIFEST",
+   "tries": 1,
+   "why": [
+    "NOT QUEUED** `02_HOW-TO-MAKE-MONEY_78s.mp4` - word repeated after one: \"day every day,\""
+   ],
+   "slug": "HOW-TO-MAKE-MONEY",
+   "in": 1616.64,
+   "out": 1698.48,
+   "start_words": "In other words, he didn't",
+   "end_words": "else had any clue of.",
+   "hook": [
+    "how to make money"
+   ]
+  },
+  "ep_v7fvnxm_p6/REPLACE-FAILURE-WITH-SUCCESS-HABITS": {
+   "plan": "ep_v7fvnxm_p6",
+   "source": "v7fvnxm.mp4",
+   "brand": "KT_YOU2",
+   "tries": 1,
+   "why": [
+    "drop KT_YOU2/REPLACE-FAILURE-WITH-SUCCESS-HABITS: hook - 842px wide at 44px - over the 780px safe zone, will be cut off on a phone"
+   ],
+   "slug": "REPLACE-FAILURE-WITH-SUCCESS-HABITS",
+   "in": 698.0,
+   "out": 775.0,
+   "start_words": "You can't stop a habit.",
+   "end_words": "habits with success habits.",
+   "hook": [
+    "How to replace failure habits"
+   ]
+  },
+  "ep_v7fvnxm_p7/SUCCESSFUL-PEOPLE-LIVE-BY-SUCCESS-HABITS": {
+   "plan": "ep_v7fvnxm_p7",
+   "source": "v7fvnxm.mp4",
+   "brand": "KT_YOU3",
+   "tries": 1,
+   "why": [
+    "NOT QUEUED** `01_SUCCESSFUL-PEOPLE-LIVE-BY-SUCCESS-HABITS_100s.mp4` - two subjects together: \"you they\""
+   ],
+   "slug": "SUCCESSFUL-PEOPLE-LIVE-BY-SUCCESS-HABITS",
+   "in": 55.0,
+   "out": 163.0,
+   "start_words": "Successful people live by success",
+   "end_words": "they stand a certain way.",
+   "hook": [
+    "Successful people live",
+    "by success habits"
+   ]
   }
  },
  "attempts": {
@@ -612,6 +698,6 @@
   "ep_v74yq88": 2,
   "ep_v73yyiw": 2,
   "ep_v74afc8": 2,
-  "ep_v7fvnxm_p6": 1
+  "ep_v7fvnxm_p6": 2
  }
 }
