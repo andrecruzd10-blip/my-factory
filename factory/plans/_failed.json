@@ -538,6 +538,42 @@
     "The success system",
     "that never fails"
    ]
+  },
+  "ep_v700gbc/HOW-TO-MAKE-MONEY-ON-THE-INTERNET": {
+   "plan": "ep_v700gbc",
+   "source": "v700gbc.mp4",
+   "brand": "KT_WHY2",
+   "tries": 1,
+   "why": [
+    "NOT QUEUED** `01_HOW-TO-MAKE-MONEY-ON-THE-INTERNET_48s.mp4` - opens mid-sentence on \"teach how to\""
+   ],
+   "slug": "HOW-TO-MAKE-MONEY-ON-THE-INTERNET",
+   "in": 133.0,
+   "out": 183.0,
+   "start_words": "how to make money on",
+   "end_words": "why I put this together.",
+   "hook": [
+    "How to make money",
+    "on the Internet"
+   ]
+  },
+  "ep_v700gbc/HOW-TO-BUY-REAL-ESTATE-WITH-NO": {
+   "plan": "ep_v700gbc",
+   "source": "v700gbc.mp4",
+   "brand": "KT_WHY2",
+   "tries": 1,
+   "why": [
+    "FAIL 02_HOW-TO-BUY-REAL-ESTATE-WITH-NO_49s.mp4: [FAIL] 02_HOW-TO-BUY-REAL-ESTATE-WITH-NO_49s.mp4              8 captions vs the sound  median +0.00s  worst-10% 0.85s  | words captioned 101%"
+   ],
+   "slug": "HOW-TO-BUY-REAL-ESTATE-WITH-NO",
+   "in": 263.0,
+   "out": 313.0,
+   "start_words": "How to buy real estate",
+   "end_words": "let you escape the nine-to-five.",
+   "hook": [
+    "How to buy real",
+    "estate with no money"
+   ]
   }
  },
  "attempts": {
