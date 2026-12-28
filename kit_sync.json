@@ -3,13 +3,13 @@
   {
    "name": "kt",
    "repo": "kamaycampos/kt-machine",
-   "sha": "7507879e449315ede49d75a9736ea6c5ef94804d",
+   "sha": "e8a2d6ce2033d14502911fdcff60da4c1907c694",
    "since": "2026-12-25"
   },
   {
    "name": "wb",
    "repo": "kamaycampos/wb-factory",
-   "sha": "ad5480772e8181aff2b95738951af6b3282e04da",
+   "sha": "17d580f3ad86c42f4bb67451dca0528c754be96f",
    "since": "2026-12-25"
   }
  ],
@@ -41,6 +41,8 @@
   "factory/pipeline/kt_batch_build.py",
   "tiktok_stats.py"
  ],
- "last_run": "2026-12-28T06:14Z",
- "last_applied": []
+ "last_run": "2026-12-28T14:09Z",
+ "last_applied": [
+  "kt 1b493b6c16 post: an Instagram leg that timed out or could not fetch gets one automatic retry, Instagram only"
+ ]
 }

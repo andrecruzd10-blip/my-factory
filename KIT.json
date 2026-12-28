@@ -1,7 +1,8 @@
 {
- "version": "1.9.3",
+ "version": "1.9.4",
  "upstream": "kamaycampos/affiliate-factory",
  "changes": [
+  "1.9.4: from the live accounts, installed by itself: post: an Instagram leg that timed out or could not fetch gets one automatic retry, Instagram only",
   "1.9.3: one list of every factory running the kit - each factory signs in once on the kit (member_register.py: at setup, and by itself at an existing member's next plan or update on the computer); the kit's daily members check shows each one's kit version, last post and posts this week (members.json, MEMBERS.md)",
   "1.9.2: the picker offers his whole opening line and the free AI says how many of its first words make the hook (about 3x the openings in the same library); a moment rated 7+ is never lost for want of a hook, and moments rated 7+ earlier are planned with no new call (from the live accounts)",
   "1.9.1: every fix from the live accounts since 22 Dec, installed by itself: the picker finds the moments in code and the free AI only scores them (weak free models now turn calls into clips), remembers every moment it rated and never pays twice, reads the whole library, keeps ~7 days of clips banked and plans before it runs low, nothing planned is ever lost; fresh cuts of footage posted 45+ days ago (new start, new hook); every Kevin Rumble episode at 720p+ is stocked, sharpest first; the end never cuts Kevin's last word and the start never opens mid-word; never send TikTok a clip it already has or took down; TikTok tracker reads the whole account; Facebook views measured. From now on shared fixes reach the kit by themselves, tested first (kit_sync)",
@@ -34,5 +35,5 @@
   "Faster, safer builds: trial hooks render on their own servers; the board's 'copied' ticks survive rebuilds",
   "Newest caption engine and edge checks (shared with the live accounts, 2 Nov)"
  ],
- "old_workflows_ok": "1.9.3"
+ "old_workflows_ok": "1.9.4"
 }
