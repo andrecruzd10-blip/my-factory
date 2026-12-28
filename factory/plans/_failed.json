@@ -574,6 +574,23 @@
     "How to buy real",
     "estate with no money"
    ]
+  },
+  "ep_v6zos3k/STOP-TRADING-COINS-INVEST-TECH": {
+   "plan": "ep_v6zos3k",
+   "source": "v6zos3k.mp4",
+   "brand": "KT_KEVIN2",
+   "tries": 1,
+   "why": [
+    "drop KT_KEVIN2/STOP-TRADING-COINS-INVEST-TECH: hook - 942px wide at 44px - over the 780px safe zone, will be cut off on a phone"
+   ],
+   "slug": "STOP-TRADING-COINS-INVEST-TECH",
+   "in": 807.52,
+   "out": 878.56,
+   "start_words": "You will lose money trading",
+   "end_words": "know, luxurious lifestyle settings.",
+   "hook": [
+    "The billionaires don't trade coins"
+   ]
   }
  },
  "attempts": {
@@ -594,6 +611,7 @@
   "ep_v76xweu": 2,
   "ep_v74yq88": 2,
   "ep_v73yyiw": 2,
-  "ep_v74afc8": 2
+  "ep_v74afc8": 2,
+  "ep_v7fvnxm_p6": 1
  }
 }
