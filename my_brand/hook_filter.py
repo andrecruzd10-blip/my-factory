@@ -19,6 +19,25 @@ _BOUND = {"on", "of", "about", "than", "upon", "into"}       # he goes on with o
 _SEEN = {}
 
 
+# TOPICS THAT GOT ANDRE'S POSTS IN TROUBLE BEFORE (28 Dec 2026): Nazis, health, pharmaceutical drugs.
+# Checked on EVERY word said in the clip and on the caption, not only on the hook.
+_TOPIC = re.compile(r"\b(nazi\w*|hitler\w*|holocaust|gestapo|third reich|swastika\w*|auschwitz|concentration camps?|"
+                    r"big pharma|pharma\w*|drugs?|drugged|medications?|medicines?|medicated|prescriptions?|antidepressants?|opioids?|"
+                    r"painkillers?|vaccin\w*|covid\w*|fda|cancers?|tumou?rs?|chemo\w*|diseases?|diabet\w*|cures?|cured|curing|"
+                    r"heal(?:s|ed|ing)?|detox\w*|cleanses?|vitamins?|supplements?|testosterone|weight loss|lose weight)\b", re.I)
+_HEALTH = re.compile(r"\b(health|healthy|healthier|doctors?|illness\w*|sick|sickness|symptoms?|hospitals?|patients?)\b", re.I)
+
+
+def sensitive(*parts):
+    """The sensitive topic a clip touches, or None. One strong word is enough; everyday health words need three."""
+    t = " ".join(str(p or "") for p in parts)
+    m = _TOPIC.search(t)
+    if m:
+        return m.group(0).lower()
+    h = _HEALTH.findall(t)
+    return h[0].lower() if len(h) >= 3 else None
+
+
 def text(hook):
     return " ".join(str(x).strip() for x in (hook if isinstance(hook, list) else [hook or ""])).strip()
 
@@ -94,8 +113,12 @@ def problems(clips, words, ask, final=False):
         said = ""
         if c.get("in") is not None and c.get("out") is not None:
             said = " ".join(w[3] for w in words if float(c["in"]) - 0.5 <= w[1] and w[2] <= float(c["out"]) + 0.5)
+        topic = sensitive(text(c.get("hook")), said, c.get("caption"))
         why = broken(c.get("hook"), said)
-        if why:
+        if topic:
+            out[c.get("slug")] = (f"sensitive topic ('{topic}') - this page never posts Nazis, health or medicines; "
+                                  "pick a DIFFERENT moment about money or success")
+        elif why:
             out[c.get("slug")] = "hook - " + why
         else:
             left.append(c)

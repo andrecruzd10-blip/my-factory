@@ -18,6 +18,12 @@ no = {"slug": "A", "in": 0, "out": 99, "hook": ["The secret to", "making money"]
 F._waiting = lambda: 9; assert "A" in F.problems([no], W, lambda m: None, final=True)      # no reader, full queue: wait
 F._waiting = lambda: 1; assert not F.problems([no], W, lambda m: None, final=True)         # no reader, low queue: rules decide
 assert "A" in F.problems([no], W, lambda m: {"verdicts": [{"n": 1, "complete": True, "clear": False, "why": "x"}]})
+for x in ("the Nazis did it", "Big Pharma owns them", "she took a drug for it", "it cures cancer", "sick, see a doctor in the hospital"):
+    assert F.sensitive(x), x
+for x in ("health, wealth and happiness", "the secret to making money", "the war for talent in my company", "a sick deal"):
+    assert not F.sensitive(x), x
+N = [(w, i, i + .5, w) for i, w in enumerate((said + " and the drug companies").split())]
+assert "sensitive" in F.problems([no], N, None)["A"]          # said inside the clip, clean hook: still refused
 F._SEEN.clear(); print("rules: all checks pass")
 if "--ai" in sys.argv:
     sys.path.insert(0, os.path.join(F.ROOT, "factory"))
