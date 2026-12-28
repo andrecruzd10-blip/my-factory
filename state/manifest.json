@@ -545,7 +545,11 @@
    "hook": "How to manifest your desires today",
    "bytes": 49685320,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2027-01-07T11:46",
+   "cta_keyword": "WISH",
+   "cta_variant": 0,
+   "cta_kind": "offer"
   }
  ]
 }
