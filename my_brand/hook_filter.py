@@ -39,6 +39,8 @@ def broken(hook, spoken=""):
         return f"'{m.group(2)} {m.group(3)}' is missing a verb (you ARE {m.group(3)})"
     if re.match(r"(the )?(first|second|third|next|last|other) (one|thing)\b", h.lower()) or re.match(r"(number )?one is\b", h.lower()):
         return "the hook points at a list the viewer never saw ('the first one is') - name the thing itself"
+    if re.search(r"\b(our|my|this) (\w+ )?(training|program|course|seminar|coaching|mastery|membership|club|event)\b", h.lower()):
+        return "the hook advertises a paid program - pick a moment that teaches something"      # 28 Dec 2026
     s, n = _toks(spoken), min(len(t), 4)
     if n >= 3:
         after = [s[i + n] for i in range(len(s) - n) if s[i:i + n] == t[-n:]]

@@ -5,7 +5,7 @@ import hook_filter as F
 said = ("The only thing you should be focusing on is today, and what is the next logical step? "
         "You're pushing the gas. How to control the mind. Never tell your dreams to other people.")
 for h in ("The only thing you should be focusing", "This is why you pushing the gas", "The first one is if you say something",
-          "The reason you should", "Stop worrying about the"):
+          "The reason you should", "What occurs when you go through our training", "Stop worrying about the"):
     assert F.broken(h, said), h
 GOOD = ["The only thing you should focus on is today", "This is why you're not getting anywhere", "How to control your mind",
         "The first word you start with is wish", "The secret to making money", "Never tell your dreams to other people",

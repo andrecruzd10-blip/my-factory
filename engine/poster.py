@@ -1684,6 +1684,25 @@ def backfill_covers(clips, media, limit=5):
     return done
 
 
+# NEVER SEND TIKTOK A CLIP IT ALREADY HAS (28 Dec 2026, from the live accounts). TikTok treats a second
+# upload of the same video as duplicate content and pulls it, and every take-down cuts the reach of the
+# account's next posts. The account's own record (state/tiktok_history.json, written by tiktok_stats.py from
+# TikTok's list of the account's videos) is the truth, whatever the status says.
+def tiktok_already(clip):
+    """'' when TikTok has never had this clip, else why it must not be sent again."""
+    try:
+        h = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                        "state", "tiktok_history.json")))
+    except (OSError, ValueError):
+        return ""
+    f = str(clip.get("file", ""))
+    if any(g.get("file") == f for g in (h.get("gone") or [])):
+        return "not for TikTok - TikTok took this clip down before; never upload it twice"
+    if f in (h.get("seen") or {}):
+        return "posted"
+    return ""
+
+
 def publish(clip, path, public_url, only=None):
     """Run every enabled adapter. Returns (status_by_platform, link_by_platform).
 
@@ -1736,6 +1755,11 @@ def publish(clip, path, public_url, only=None):
         if clip.get("status", {}).get(name) == "posted":
             out[name] = "posted"          # never double-post
             continue
+        if name == "tiktok":
+            _had = tiktok_already(clip)                 # never twice on TikTok (28 Dec 2026, from the live accounts)
+            if _had:
+                out[name] = _had
+                continue
         if name == "instagram":
             live = already_on_instagram(clip.get("caption", ""), brand_of(clip))
             if live:
