@@ -1,0 +1,46 @@
+name: edited_clip
+# Hand-edited clips (my_brand/edited/RECIPE.md). Three short-lived branches, each deletes itself:
+#   claude/edit-cut    edit/request.json {"cuts":[{"id","start","len"}]} + edit/pub.pem -> sealed clean footage
+#   claude/edit-up     edit/up/*.mp4 -> release "media"
+#   claude/edit-clean  removes the sealed footage
+on:
+  push:
+    branches: ["claude/edit-cut", "claude/edit-up", "claude/edit-clean"]
+permissions:
+  contents: write
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: cut
+        if: github.ref_name == 'claude/edit-cut'
+        env:
+          FACTORY_KEY: ${{ secrets.FACTORY_KEY }}
+        run: |
+          set -e
+          command -v ffmpeg >/dev/null || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg)
+          mkdir out
+          python3 -c "import json;[print(c['id'],float(c['start']),float(c['len'])) for c in json.load(open('edit/request.json'))['cuts']]" | while read -r id s l; do
+            [[ "$id" =~ ^[a-z0-9]+$ ]] || exit 1
+            [ -f /tmp/$id.mp4 ] || { gh release download sources -R "$GITHUB_REPOSITORY" -p "$id.mp4.enc" -D /tmp; openssl enc -d -aes-256-cbc -pbkdf2 -pass env:FACTORY_KEY -in /tmp/$id.mp4.enc -out /tmp/$id.mp4; }
+            ffmpeg -v error -nostdin -ss "$s" -i /tmp/$id.mp4 -t "$l" -c:v libx264 -crf 15 -preset fast -c:a aac -b:a 256k /tmp/cut.mp4
+            openssl rand -hex 32 > /tmp/s
+            SK=$(cat /tmp/s) openssl enc -aes-256-cbc -pbkdf2 -salt -pass env:SK -in /tmp/cut.mp4 -out out/edit_$id.enc
+            openssl pkeyutl -encrypt -pubin -inkey edit/pub.pem -in /tmp/s -out out/edit_$id.key
+            rm /tmp/cut.mp4
+          done
+          gh release upload previews out/* -R "$GITHUB_REPOSITORY" --clobber
+      - name: up
+        if: github.ref_name == 'claude/edit-up'
+        run: gh release upload media edit/up/*.mp4 -R "$GITHUB_REPOSITORY" --clobber
+      - name: clean
+        if: github.ref_name == 'claude/edit-clean'
+        run: |
+          gh release view previews -R "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' | grep '^edit_' | while read -r a; do gh release delete-asset previews "$a" -y -R "$GITHUB_REPOSITORY"; done
+      - name: remove the branch
+        if: always()
+        run: gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$GITHUB_REF_NAME" || true
