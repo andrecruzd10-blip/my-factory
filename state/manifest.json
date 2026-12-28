@@ -598,7 +598,11 @@
    "hook": "the mindset of belief",
    "bytes": 60243525,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2027-01-08T16:59",
+   "cta_keyword": "WISH",
+   "cta_variant": 2,
+   "cta_kind": "question"
   },
   {
    "file": "KT_HOW/01_YOU-KNOW-HOW-MUCH-MONEY-I-SAVED_100s.mp4",
@@ -606,7 +610,11 @@
    "hook": "You know how much money I saved you today",
    "bytes": 38692402,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2027-01-09T18:10",
+   "cta_keyword": "WISH",
+   "cta_variant": 4,
+   "cta_kind": "offer"
   },
   {
    "file": "KT_HOW/02_THE-ROTH-IRA-IS-LIKE-A-401K_87s.mp4",
@@ -614,7 +622,11 @@
    "hook": "The Roth IRA is like a 401k at work",
    "bytes": 63665256,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2027-01-03T11:26",
+   "cta_keyword": "WISH",
+   "cta_variant": 0,
+   "cta_kind": "offer"
   },
   {
    "file": "KT_INSIDE/01_ONE-OF-THE-GREATEST-KEPT-SECRETS-IN_80s.mp4",
@@ -622,7 +634,11 @@
    "hook": "One of the greatest kept secrets in wealth",
    "bytes": 80807293,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2027-01-10T16:50",
+   "cta_keyword": "WISH",
+   "cta_variant": 6,
+   "cta_kind": "offer"
   },
   {
    "file": "KT_KEVIN3/01_HOW-IS-IT-POSSIBLE-THAT-A-SENATOR_52s.mp4",
@@ -630,7 +646,11 @@
    "hook": "how is it possible that a senator",
    "bytes": 40237510,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2027-01-08T11:48",
+   "cta_keyword": "WISH",
+   "cta_variant": 1,
+   "cta_kind": "offer"
   },
   {
    "file": "KT_KEVIN3/01_HOW-TO-BECOME-SUCCESSFUL_80s.mp4",
@@ -638,7 +658,11 @@
    "hook": "how to become successful",
    "bytes": 64379079,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2027-01-09T10:58",
+   "cta_keyword": "WISH",
+   "cta_variant": 3,
+   "cta_kind": "offer"
   },
   {
    "file": "KT_KEVIN3/02_IF-YOU-WANT-TO-BECOME-A-BILLIONAIRE_100s.mp4",
@@ -646,7 +670,11 @@
    "hook": "If you want to become a billionaire",
    "bytes": 73434526,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2027-01-11T11:48",
+   "cta_keyword": "WISH",
+   "cta_variant": 7,
+   "cta_kind": "offer"
   },
   {
    "file": "KT_MANIFEST/01_YOU-CAN-HAVE-A-ROLLSROYCE-AND-A_96s.mp4",
@@ -654,7 +682,11 @@
    "hook": "you can have a Rolls-Royce and a Ferrari",
    "bytes": 118840754,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2027-01-10T10:57",
+   "cta_keyword": "WISH",
+   "cta_variant": 5,
+   "cta_kind": "question"
   }
  ]
 }
