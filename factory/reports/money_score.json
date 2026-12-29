@@ -1,9 +1,9 @@
 {
- "made_at": "2026-12-29T12:44Z",
+ "made_at": "2026-12-29T18:39Z",
  "days": "all",
- "clips": 11,
+ "clips": 12,
  "dms": 2,
- "dms_per_clip": 0.18,
+ "dms_per_clip": 0.17,
  "clips_with_dms": 2,
  "keywords": {
   "WISH": 2
@@ -55,12 +55,12 @@
    },
    {
     "group": "money system (banks, credit, taxes)",
-    "clips": 1,
+    "clips": 2,
     "dms": 0,
     "dms_per_clip": 0.0,
     "clips_with_dms": 0,
     "dms_per_1k_views": 0.0,
-    "median_ig_views": 7
+    "median_ig_views": 3
    }
   ],
   "opener": [
@@ -75,12 +75,12 @@
    },
    {
     "group": "other",
-    "clips": 4,
+    "clips": 5,
     "dms": 1,
-    "dms_per_clip": 0.25,
+    "dms_per_clip": 0.2,
     "clips_with_dms": 1,
     "dms_per_1k_views": 0.54,
-    "median_ig_views": 127
+    "median_ig_views": 121
    },
    {
     "group": "how to",
@@ -122,9 +122,9 @@
   "len_b": [
    {
     "group": "45-59 s",
-    "clips": 7,
+    "clips": 8,
     "dms": 2,
-    "dms_per_clip": 0.29,
+    "dms_per_clip": 0.25,
     "clips_with_dms": 2,
     "dms_per_1k_views": 0.87,
     "median_ig_views": 138
@@ -184,17 +184,26 @@
     "clips_with_dms": 0,
     "dms_per_1k_views": 0.0,
     "median_ig_views": 65
+   },
+   {
+    "group": "unknown",
+    "clips": 1,
+    "dms": 0,
+    "dms_per_clip": 0.0,
+    "clips_with_dms": 0,
+    "dms_per_1k_views": 0.0,
+    "median_ig_views": 0
    }
   ]
  },
  "platform_views": {
-  "instagram": 2564,
+  "instagram": 2569,
   "youtube": 0,
-  "facebook": 368,
+  "facebook": 369,
   "tiktok": 0
  },
  "last_7_days": {
-  "clips": 11,
+  "clips": 12,
   "dms": 2
  },
  "winners": [],
@@ -242,8 +251,8 @@
   {
    "file": "KT_FORMULA2/01_THE-BLUE-INK-MANIFESTING-FORMULA_58s.mp4",
    "hook": "The first way to manifest something",
-   "ig_views": 134,
-   "skip": 54.3,
+   "ig_views": 136,
+   "skip": 53.8,
    "len": 58,
    "topic": "goals, asking, wishes"
   }
