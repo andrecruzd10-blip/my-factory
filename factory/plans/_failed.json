@@ -699,7 +699,7 @@
    "plan": "ep_v6t23wt",
    "source": "v6t23wt.mp4",
    "brand": "KT_THE10",
-   "tries": 1,
+   "tries": 2,
    "why": [
     "no clip came out of the render"
    ],
@@ -716,7 +716,7 @@
    "plan": "ep_v6t23wt",
    "source": "v6t23wt.mp4",
    "brand": "KT_THE10",
-   "tries": 1,
+   "tries": 2,
    "why": [
     "render refused:   FIX  KT_THE10/YOU-CANT-DO-SOMETHING-YOU-LOVE     out   1735.7  advert   1730.6  +5.1s into it"
    ],
@@ -734,7 +734,7 @@
    "plan": "ep_v6z25lm_p2",
    "source": "v6z25lm.mp4",
    "brand": "KT_MANIFEST2",
-   "tries": 1,
+   "tries": 2,
    "why": [
     "NOT QUEUED** `02_THE-UPS-DRIVER-WHO-BECAME-LARGEST-EMPLOYER_52s.mp4` - opens mid-sentence on \"in Portland, Maine,\""
    ],
@@ -752,7 +752,7 @@
    "plan": "ep_v728q1q",
    "source": "v728q1q.mp4",
    "brand": "KT_THE11",
-   "tries": 1,
+   "tries": 2,
    "why": [
     "FAIL 01_HOW-DO-YOU-TAKE-100-PERCENT-RESPONSIBILITY_44s.mp4: ends off the planned words: plan ends 'It's over. At', clip ends 'you shut it down it over'"
    ],
@@ -770,7 +770,7 @@
    "plan": "ep_v7fk1y0_p2",
    "source": "v7fk1y0.mp4",
    "brand": "KT_THE12",
-   "tries": 1,
+   "tries": 2,
    "why": [
     "FAIL 01_THE-MONEY-DOESNT-GIVE-YOU-THE-ATTITUDE_58s.mp4: ends off the planned words: plan ends 'You have an attitude problem.', clip ends 'do a money problem you a'"
    ],
@@ -788,7 +788,7 @@
    "plan": "ep_v7gukou_p3",
    "source": "v7gukou.mp4",
    "brand": "KT_YOU4",
-   "tries": 1,
+   "tries": 2,
    "why": [
     "FAIL 01_RICH-PEOPLE-ARE-SCREWED_55s.mp4: ends off the planned words: plan ends 'field, you'll always be broke.', clip ends 'it important it it important it'"
    ],
@@ -805,7 +805,7 @@
    "plan": "ep_v7gukou_p3",
    "source": "v7gukou.mp4",
    "brand": "KT_YOU4",
-   "tries": 1,
+   "tries": 2,
    "why": [
     "FAIL 02_YOU-DONT-WANT-TO-BE-RICH_41s.mp4: ends off the planned words: plan ends 'Money is bad.', clip ends 'it you can never trust anybody'"
    ],
@@ -817,6 +817,60 @@
    "hook": [
     "You don't want",
     "to be rich"
+   ]
+  },
+  "ep_v6qunfi/HOW-YOU-PROGRAM-YOURSELF-FOR-SUCCESS": {
+   "plan": "ep_v6qunfi",
+   "source": "v6qunfi.mp4",
+   "brand": "KT_FROM2",
+   "tries": 1,
+   "why": [
+    "FAIL 01_HOW-YOU-PROGRAM-YOURSELF-FOR-SUCCESS_98s.mp4: [FAIL] 01_HOW-YOU-PROGRAM-YOURSELF-FOR-SUCCESS_98s.mp4        13 captions vs the sound  median +0.09s  worst-10% 0.15s  | words captioned 99%  UNCAPTIONED SPEECH [(41.3, 43.6), (63.8, 65.3), (68.7, 73.6)]"
+   ],
+   "slug": "HOW-YOU-PROGRAM-YOURSELF-FOR-SUCCESS",
+   "in": 1131.0,
+   "out": 1229.0,
+   "start_words": "It's how you program yourself",
+   "end_words": "determination alone are all powerful.",
+   "hook": [
+    "how you program",
+    "yourself for success"
+   ]
+  },
+  "ep_v6zdmb0_p2/YOU-STARTED-SUBTLY-SELLING-THE-COURSE": {
+   "plan": "ep_v6zdmb0_p2",
+   "source": "v6zdmb0.mp4",
+   "brand": "KT_HOW3",
+   "tries": 1,
+   "why": [
+    "FAIL 01_YOU-STARTED-SUBTLY-SELLING-THE-COURSE_96s.mp4: ends off the planned words: plan ends 'so it is a secret.', clip ends 'all i can say about it'"
+   ],
+   "slug": "YOU-STARTED-SUBTLY-SELLING-THE-COURSE",
+   "in": 1380.32,
+   "out": 1479.28,
+   "start_words": "You started subtly selling the",
+   "end_words": "so it is a secret.",
+   "hook": [
+    "You started subtly",
+    "selling the course"
+   ]
+  },
+  "ep_v779sqa/STOP-ASKING-QUESTIONS-LOOK-WITHIN": {
+   "plan": "ep_v779sqa",
+   "source": "v779sqa.mp4",
+   "brand": "KT_MINDSET7",
+   "tries": 1,
+   "why": [
+    "FAIL 01_STOP-ASKING-QUESTIONS-LOOK-WITHIN_55s.mp4: [FAIL] 01_STOP-ASKING-QUESTIONS-LOOK-WITHIN_55s.mp4           20 captions vs the sound  median -0.00s  worst-10% 0.84s  | words captioned 100%"
+   ],
+   "slug": "STOP-ASKING-QUESTIONS-LOOK-WITHIN",
+   "in": 340.64,
+   "out": 398.56,
+   "start_words": "You have to look within",
+   "end_words": "wilderness or in something.",
+   "hook": [
+    "You have to look within",
+    "and figure it out"
    ]
   }
  },
@@ -840,11 +894,11 @@
   "ep_v73yyiw": 2,
   "ep_v74afc8": 2,
   "ep_v7fvnxm_p6": 2,
-  "ep_v6t23wt": 2,
-  "ep_v728q1q": 2,
-  "ep_v7gukou_p3": 2,
-  "ep_v6qunfi": 1,
-  "ep_v6zdmb0_p2": 1,
-  "ep_v779sqa": 1
+  "ep_v6t23wt": 3,
+  "ep_v728q1q": 3,
+  "ep_v7gukou_p3": 3,
+  "ep_v6qunfi": 2,
+  "ep_v6zdmb0_p2": 2,
+  "ep_v779sqa": 2
  }
 }

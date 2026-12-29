@@ -1,7 +1,7 @@
 ## ep_v6qunfi: 0 of 1 clip(s) passed every gate
 
 
-## 2026-12-29 07:46
+## 2026-12-29 08:37
   note KT_FROM2/HOW-YOU-PROGRAM-YOURSELF-FOR-SUCCESS: start snapped 1131.34 -> 1131.03s (before 'It's how you program yourself')
 ep_v6qunfi__s0 (KT_FROM2): 1 of 1 passed pre-render gates
 
@@ -9,10 +9,12 @@ RENDER ep_v6qunfi__s0
   FAIL 01_HOW-YOU-PROGRAM-YOURSELF-FOR-SUCCESS_98s.mp4: [FAIL] 01_HOW-YOU-PROGRAM-YOURSELF-FOR-SUCCESS_98s.mp4        13 captions vs the sound  median +0.09s  worst-10% 0.15s  | words captioned 99%  UNCAPTIONED SPEECH [(41.3, 43.6), (63.8, 65.3), (68.7, 73.6)]
 
 
+- **RETIRED** after 2 runs with nothing passing; its clips go back to the planner (factory/plans/_failed.json)
+
 ## ep_v6qunfi_p2: 2 of 2 clip(s) passed every gate
 
 
-## 2026-12-29 07:56
+## 2026-12-29 08:55
   note KT_PERSISTENCE/RAY-KROC-WAS-BROKE-AT-52: end snapped 2061.03 -> 2059.16s (after 'the possibility thinkers greed.')
   note KT_PERSISTENCE/RAY-KROC-WAS-BROKE-AT-52: ending kept on the planner's words 'the possibility thinkers greed.' (cuts mid-sentence)
 ep_v6qunfi_p2__s0 (KT_PERSISTENCE): 2 of 2 passed pre-render gates
@@ -31,7 +33,7 @@ TEST MODE - passing clips NOT uploaded or queued: KT_PERSISTENCE
 ## ep_v6t23wt: 0 of 2 clip(s) passed every gate
 
 
-## 2026-12-29 07:42
+## 2026-12-29 08:34
   note KT_THE10/RICH-PEOPLE-BUY: end snapped 1005.69 -> 1005.75s (after 'That's a depreciating asset.')
   note KT_THE10/RICH-PEOPLE-BUY: ending kept on the planner's words 'That's a depreciating asset.' (cuts mid-sentence)
   note KT_THE10/YOU-CANT-DO-SOMETHING-YOU-LOVE: end snapped 1734.71 -> 1735.70s (after 'that audio program and book.')
@@ -45,12 +47,12 @@ render refused: a clip runs past the teaching into the advert
 
 
 
-- **RETIRED** after 2 runs with nothing passing; its clips go back to the planner (factory/plans/_failed.json)
+- **RETIRED** after 3 runs with nothing passing; its clips go back to the planner (factory/plans/_failed.json)
 
 ## ep_v6z25lm: 3 of 3 clip(s) passed every gate
 
 
-## 2026-12-29 08:09
+## 2026-12-29 09:00
   note KT_YOUR4/HOW-YOU-MANIFEST-GOALS-DREAMS-AND-DESIRES: end snapped 641.63 -> 641.46s (after 'that out into the universe.')
   note KT_YOUR4/IF-YOU-WERE-IN-POSSESSION-OF-WHAT: ending kept on the planner's words 'you're broadcasting that on beta.' (cuts mid-sentence)
 ep_v6z25lm__s0 (KT_YOUR4): 2 of 2 passed pre-render gates
@@ -66,7 +68,7 @@ TEST MODE - passing clips NOT uploaded or queued: KT_YOUR4
 
 
 
-## 2026-12-29 07:49
+## 2026-12-29 08:35
   note KT_YOUR4/WHAT-A-SUCCESS-STORY: end snapped 1644.15 -> 1644.96s (after 'thoughts will determine your success.')
 ep_v6z25lm__s1 (KT_YOUR4): 1 of 1 passed pre-render gates
 
@@ -80,7 +82,7 @@ TEST MODE - passing clips NOT uploaded or queued: KT_YOUR4
 ## ep_v6z25lm_p2: 2 of 2 clip(s) passed every gate
 
 
-## 2026-12-29 08:02
+## 2026-12-29 08:54
   note KT_MANIFEST2/THE-100000-A-WEEK-MANIFESTING-STORY: start snapped 641.38 -> 640.80s (before 'Virtually within a week, I')
   note KT_MANIFEST2/THE-100000-A-WEEK-MANIFESTING-STORY: end snapped 780.87 -> 780.78s (after 'over $100,000 in royalties.')
   note KT_MANIFEST2/THE-UPS-DRIVER-WHO-BECAME-LARGEST-EMPLOYER: start snapped 2199.36 -> 2198.94s (before 'in Portland, Maine, the')
@@ -102,7 +104,7 @@ TEST MODE - passing clips NOT uploaded or queued: KT_MANIFEST2
 ## ep_v6zdmb0_p2: 0 of 1 clip(s) passed every gate
 
 
-## 2026-12-29 07:50
+## 2026-12-29 08:57
   note KT_HOW3/YOU-STARTED-SUBTLY-SELLING-THE-COURSE: end snapped 1479.11 -> 1477.99s (after 'so it is a secret.')
   note KT_HOW3/YOU-STARTED-SUBTLY-SELLING-THE-COURSE: ending kept on the planner's words 'so it is a secret.' (cuts mid-sentence)
 ep_v6zdmb0_p2__s0 (KT_HOW3): 1 of 1 passed pre-render gates
@@ -112,10 +114,12 @@ RENDER ep_v6zdmb0_p2__s0
   FAIL 01_YOU-STARTED-SUBTLY-SELLING-THE-COURSE_96s.mp4: ends off the planned words: plan ends 'so it is a secret.', clip ends 'all i can say about it'
 
 
+- **RETIRED** after 2 runs with nothing passing; its clips go back to the planner (factory/plans/_failed.json)
+
 ## ep_v728q1q: 0 of 1 clip(s) passed every gate
 
 
-## 2026-12-29 07:41
+## 2026-12-29 08:32
   note KT_THE11/HOW-DO-YOU-TAKE-100-PERCENT-RESPONSIBILITY: end snapped 1168.25 -> 1166.82s (after 'It's over. At')
   note KT_THE11/HOW-DO-YOU-TAKE-100-PERCENT-RESPONSIBILITY: ending kept on the planner's words 'It's over. At' (cuts mid-sentence)
 ep_v728q1q__s0 (KT_THE11): 1 of 1 passed pre-render gates
@@ -124,12 +128,12 @@ RENDER ep_v728q1q__s0
   FAIL 01_HOW-DO-YOU-TAKE-100-PERCENT-RESPONSIBILITY_44s.mp4: ends off the planned words: plan ends 'It's over. At', clip ends 'you shut it down it over'
 
 
-- **RETIRED** after 2 runs with nothing passing; its clips go back to the planner (factory/plans/_failed.json)
+- **RETIRED** after 3 runs with nothing passing; its clips go back to the planner (factory/plans/_failed.json)
 
 ## ep_v779sqa: 0 of 1 clip(s) passed every gate
 
 
-## 2026-12-29 07:47
+## 2026-12-29 08:39
   note KT_MINDSET7/STOP-ASKING-QUESTIONS-LOOK-WITHIN: start snapped 343.14 -> 342.40s (before 'You have to look within')
   note KT_MINDSET7/STOP-ASKING-QUESTIONS-LOOK-WITHIN: end snapped 397.43 -> 397.34s (after 'wilderness or in something.')
   note KT_MINDSET7/STOP-ASKING-QUESTIONS-LOOK-WITHIN: ending kept on the planner's words 'wilderness or in something.' (ends inside a quote)
@@ -140,10 +144,12 @@ RENDER ep_v779sqa__s0
   FAIL 01_STOP-ASKING-QUESTIONS-LOOK-WITHIN_55s.mp4: [FAIL] 01_STOP-ASKING-QUESTIONS-LOOK-WITHIN_55s.mp4           20 captions vs the sound  median -0.00s  worst-10% 0.84s  | words captioned 100%
 
 
+- **RETIRED** after 2 runs with nothing passing; its clips go back to the planner (factory/plans/_failed.json)
+
 ## ep_v7fk1y0_p2: 1 of 2 clip(s) passed every gate
 
 
-## 2026-12-29 07:47
+## 2026-12-29 08:42
   note KT_THE12/THE-MONEY-DOESNT-GIVE-YOU-THE-ATTITUDE: start snapped 5.22 -> 5.04s (before 'The money doesn't give you')
   note KT_THE12/THE-MONEY-DOESNT-GIVE-YOU-THE-ATTITUDE: end snapped 63.72 -> 63.19s (after 'You have an attitude problem.')
   note KT_THE12/YOU-DONT-HAVE-A-MONEY-PROBLEM: end snapped 708.27 -> 709.97s (after 'that your command happens sooner.')
@@ -160,7 +166,7 @@ TEST MODE - passing clips NOT uploaded or queued: KT_THE12
 ## ep_v7gukou_p3: 0 of 2 clip(s) passed every gate
 
 
-## 2026-12-29 08:06
+## 2026-12-29 08:55
   note KT_YOU4/RICH-PEOPLE-ARE-SCREWED: start snapped 157.96 -> 157.86s (before 'Rich people are screwed.')
   note KT_YOU4/RICH-PEOPLE-ARE-SCREWED: end snapped 212.67 -> 212.56s (after 'field, you'll always be broke.')
   note KT_YOU4/YOU-DONT-WANT-TO-BE-RICH: start snapped 317.98 -> 317.84s (before 'You don't want to be')
@@ -172,12 +178,12 @@ RENDER ep_v7gukou_p3__s0
   FAIL 02_YOU-DONT-WANT-TO-BE-RICH_41s.mp4: ends off the planned words: plan ends 'Money is bad.', clip ends 'it you can never trust anybody'
 
 
-- **RETIRED** after 2 runs with nothing passing; its clips go back to the planner (factory/plans/_failed.json)
+- **RETIRED** after 3 runs with nothing passing; its clips go back to the planner (factory/plans/_failed.json)
 
 ## ep_v7gukou_p4: 1 of 1 clip(s) passed every gate
 
 
-## 2026-12-29 08:01
+## 2026-12-29 08:47
   note KT_MINDSET6/HOW-TO-GET-RICH-ON-THE-INTERNET: end snapped 631.43 -> 631.24s (after 'he never completes the cycle.')
 ep_v7gukou_p4__s0 (KT_MINDSET6): 1 of 1 passed pre-render gates
 
@@ -189,33 +195,4 @@ TEST MODE - passing clips NOT uploaded or queued: KT_MINDSET6
 
 
 ## UPLOAD
-8 clip(s) to add:
-   KT_MANIFEST2/01_THE-100000-A-WEEK-MANIFESTING-STORY_140s.mp4  (104 MB)
-   KT_MINDSET6/01_HOW-TO-GET-RICH-ON-THE-INTERNET_98s.mp4  (91 MB)
-   KT_PERSISTENCE/01_SPACED-REPETITION-SUCCESS-HABIT_49s.mp4  (43 MB)
-   KT_PERSISTENCE/02_RAY-KROC-WAS-BROKE-AT-52_59s.mp4  (37 MB)
-   KT_THE12/02_YOU-DONT-HAVE-A-MONEY-PROBLEM_54s.mp4  (33 MB)
-   KT_YOUR4/01_IF-YOU-WERE-IN-POSSESSION-OF-WHAT_100s.mp4  (86 MB)
-   KT_YOUR4/01_WHAT-A-SUCCESS-STORY_102s.mp4  (88 MB)
-   KT_YOUR4/02_HOW-YOU-MANIFEST-GOALS-DREAMS-AND-DESIRES_100s.mp4  (86 MB)
-      + 01_THE-100000-A-WEEK-MANIFESTING-STORY_140s__story.mp4
-      + 01_THE-100000-A-WEEK-MANIFESTING-STORY_140s__yt59.mp4
-   added KT_MANIFEST2/01_THE-100000-A-WEEK-MANIFESTING-STORY_140s.mp4
-      + 01_HOW-TO-GET-RICH-ON-THE-INTERNET_98s__story.mp4
-      + 01_HOW-TO-GET-RICH-ON-THE-INTERNET_98s__yt59.mp4
-   added KT_MINDSET6/01_HOW-TO-GET-RICH-ON-THE-INTERNET_98s.mp4
-   added KT_PERSISTENCE/01_SPACED-REPETITION-SUCCESS-HABIT_49s.mp4
-   added KT_PERSISTENCE/02_RAY-KROC-WAS-BROKE-AT-52_59s.mp4
-   added KT_THE12/02_YOU-DONT-HAVE-A-MONEY-PROBLEM_54s.mp4
-      + 01_IF-YOU-WERE-IN-POSSESSION-OF-WHAT_100s__story.mp4
-      + 01_IF-YOU-WERE-IN-POSSESSION-OF-WHAT_100s__yt59.mp4
-   added KT_YOUR4/01_IF-YOU-WERE-IN-POSSESSION-OF-WHAT_100s.mp4
-      + 01_WHAT-A-SUCCESS-STORY_102s__story.mp4
-      + 01_WHAT-A-SUCCESS-STORY_102s__yt59.mp4
-   added KT_YOUR4/01_WHAT-A-SUCCESS-STORY_102s.mp4
-      + 02_HOW-YOU-MANIFEST-GOALS-DREAMS-AND-DESIRES_100s__story.mp4
-      + 02_HOW-YOU-MANIFEST-GOALS-DREAMS-AND-DESIRES_100s__yt59.mp4
-   added KT_YOUR4/02_HOW-YOU-MANIFEST-GOALS-DREAMS-AND-DESIRES_100s.mp4
-
-manifest now holds 57 clips
-commit and push state/manifest.json to let the machine see them
+nothing new to add
