@@ -866,7 +866,11 @@
    "hook": "a small amount of people can be traders",
    "bytes": 103464039,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2027-01-19T16:53",
+   "cta_keyword": "WISH",
+   "cta_variant": 4,
+   "cta_kind": "offer"
   },
   {
    "file": "KT_I/02_YOU-HAVE-TO-DREAM_55s.mp4",
@@ -874,7 +878,11 @@
    "hook": "you have to dream",
    "bytes": 56014229,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2027-01-17T18:00",
+   "cta_keyword": "WISH",
+   "cta_variant": 0,
+   "cta_kind": "offer"
   },
   {
    "file": "KT_THE13/01_YOU-NEED-TO-PROGRAM-YOURSELF-FOR-SUCCESS_99s.mp4",
@@ -882,7 +890,11 @@
    "hook": "You need to program yourself for success",
    "bytes": 75089134,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2027-01-18T11:55",
+   "cta_keyword": "WISH",
+   "cta_variant": 1,
+   "cta_kind": "offer"
   },
   {
    "file": "KT_THE14/01_HOW-I-MAKE-ALL-MY-MONEY_89s.mp4",
@@ -890,7 +902,11 @@
    "hook": "how I make all my money",
    "bytes": 80001759,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2027-01-19T11:29",
+   "cta_keyword": "WISH",
+   "cta_variant": 3,
+   "cta_kind": "offer"
   },
   {
    "file": "KT_WHY3/01_STOP-THE-TAPE-PLAY-THAT-BACK-WRITE_56s.mp4",
@@ -898,7 +914,11 @@
    "hook": "Stop the tape play that back write it down",
    "bytes": 45381137,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2027-01-18T17:54",
+   "cta_keyword": "WISH",
+   "cta_variant": 2,
+   "cta_kind": "question"
   }
  ]
 }
