@@ -694,6 +694,130 @@
    "hook": [
     "What was the mindset"
    ]
+  },
+  "ep_v6t23wt/RICH-PEOPLE-BUY": {
+   "plan": "ep_v6t23wt",
+   "source": "v6t23wt.mp4",
+   "brand": "KT_THE10",
+   "tries": 1,
+   "why": [
+    "no clip came out of the render"
+   ],
+   "slug": "RICH-PEOPLE-BUY",
+   "in": 903.96,
+   "out": 1008.6,
+   "start_words": "Rich people buy appreciating assets.",
+   "end_words": "That's a depreciating asset.",
+   "hook": [
+    "Rich people buy"
+   ]
+  },
+  "ep_v6t23wt/YOU-CANT-DO-SOMETHING-YOU-LOVE": {
+   "plan": "ep_v6t23wt",
+   "source": "v6t23wt.mp4",
+   "brand": "KT_THE10",
+   "tries": 1,
+   "why": [
+    "render refused:   FIX  KT_THE10/YOU-CANT-DO-SOMETHING-YOU-LOVE     out   1735.7  advert   1730.6  +5.1s into it"
+   ],
+   "slug": "YOU-CANT-DO-SOMETHING-YOU-LOVE",
+   "in": 1642.08,
+   "out": 1736.1,
+   "start_words": "You can't do something you",
+   "end_words": "that audio program and book.",
+   "hook": [
+    "You can't do",
+    "something you love"
+   ]
+  },
+  "ep_v6z25lm_p2/THE-UPS-DRIVER-WHO-BECAME-LARGEST-EMPLOYER": {
+   "plan": "ep_v6z25lm_p2",
+   "source": "v6z25lm.mp4",
+   "brand": "KT_MANIFEST2",
+   "tries": 1,
+   "why": [
+    "NOT QUEUED** `02_THE-UPS-DRIVER-WHO-BECAME-LARGEST-EMPLOYER_52s.mp4` - opens mid-sentence on \"in Portland, Maine,\""
+   ],
+   "slug": "THE-UPS-DRIVER-WHO-BECAME-LARGEST-EMPLOYER",
+   "in": 2197.52,
+   "out": 2252.0,
+   "start_words": "in Portland, Maine, the",
+   "end_words": "a year back then.",
+   "hook": [
+    "How to manifest",
+    "what you want"
+   ]
+  },
+  "ep_v728q1q/HOW-DO-YOU-TAKE-100-PERCENT-RESPONSIBILITY": {
+   "plan": "ep_v728q1q",
+   "source": "v728q1q.mp4",
+   "brand": "KT_THE11",
+   "tries": 1,
+   "why": [
+    "FAIL 01_HOW-DO-YOU-TAKE-100-PERCENT-RESPONSIBILITY_44s.mp4: ends off the planned words: plan ends 'It's over. At', clip ends 'you shut it down it over'"
+   ],
+   "slug": "HOW-DO-YOU-TAKE-100-PERCENT-RESPONSIBILITY",
+   "in": 1121.92,
+   "out": 1166.4,
+   "start_words": "How do you take 100",
+   "end_words": "It's over. At",
+   "hook": [
+    "How do you take 100",
+    "percent responsibility"
+   ]
+  },
+  "ep_v7fk1y0_p2/THE-MONEY-DOESNT-GIVE-YOU-THE-ATTITUDE": {
+   "plan": "ep_v7fk1y0_p2",
+   "source": "v7fk1y0.mp4",
+   "brand": "KT_THE12",
+   "tries": 1,
+   "why": [
+    "FAIL 01_THE-MONEY-DOESNT-GIVE-YOU-THE-ATTITUDE_58s.mp4: ends off the planned words: plan ends 'You have an attitude problem.', clip ends 'do a money problem you a'"
+   ],
+   "slug": "THE-MONEY-DOESNT-GIVE-YOU-THE-ATTITUDE",
+   "in": 5.04,
+   "out": 66.0,
+   "start_words": "The money doesn't give you",
+   "end_words": "You have an attitude problem.",
+   "hook": [
+    "The money doesn't",
+    "give you the attitude"
+   ]
+  },
+  "ep_v7gukou_p3/RICH-PEOPLE-ARE-SCREWED": {
+   "plan": "ep_v7gukou_p3",
+   "source": "v7gukou.mp4",
+   "brand": "KT_YOU4",
+   "tries": 1,
+   "why": [
+    "FAIL 01_RICH-PEOPLE-ARE-SCREWED_55s.mp4: ends off the planned words: plan ends 'field, you'll always be broke.', clip ends 'it important it it important it'"
+   ],
+   "slug": "RICH-PEOPLE-ARE-SCREWED",
+   "in": 153.0,
+   "out": 212.0,
+   "start_words": "Rich people are screwed.",
+   "end_words": "field, you'll always be broke.",
+   "hook": [
+    "Rich people are screwed"
+   ]
+  },
+  "ep_v7gukou_p3/YOU-DONT-WANT-TO-BE-RICH": {
+   "plan": "ep_v7gukou_p3",
+   "source": "v7gukou.mp4",
+   "brand": "KT_YOU4",
+   "tries": 1,
+   "why": [
+    "FAIL 02_YOU-DONT-WANT-TO-BE-RICH_41s.mp4: ends off the planned words: plan ends 'Money is bad.', clip ends 'it you can never trust anybody'"
+   ],
+   "slug": "YOU-DONT-WANT-TO-BE-RICH",
+   "in": 314.0,
+   "out": 362.0,
+   "start_words": "You don't want to be",
+   "end_words": "Money is bad.",
+   "hook": [
+    "You don't want",
+    "to be rich"
+   ]
   }
  },
  "attempts": {
@@ -716,8 +840,11 @@
   "ep_v73yyiw": 2,
   "ep_v74afc8": 2,
   "ep_v7fvnxm_p6": 2,
-  "ep_v6t23wt": 1,
-  "ep_v728q1q": 1,
-  "ep_v7gukou_p3": 1
+  "ep_v6t23wt": 2,
+  "ep_v728q1q": 2,
+  "ep_v7gukou_p3": 2,
+  "ep_v6qunfi": 1,
+  "ep_v6zdmb0_p2": 1,
+  "ep_v779sqa": 1
  }
 }
