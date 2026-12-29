@@ -2102,6 +2102,11 @@ def room_filter(src, t_in, t_out):
     return out
 
 
+# The brand of the clip being rendered (run_series sets it). Only the wealth moments read it, because a
+# render into KT_OUT (the YouTube full-screen copy) has no brand folder to read it from.
+_BRAND = ""
+
+
 def render(src, dest, t_in, t_out, hook, cues, cx, apply, zoom=1.0,
            hook_y=None, yt_win=None, slug=None, fix=None, shots=None,
            track=None, cuts=None, opener=None, geo=None, label=None):
@@ -2308,6 +2313,19 @@ def render(src, dest, t_in, t_out, hook, cues, cx, apply, zoom=1.0,
     fs = min(FADE_OUT, max(0.35, dur * 0.12))
     room = room_filter(src, t_in, t_out) if apply else ""
     pre = ",".join([geo] + ([CINEMA_GRADE] if CINEMA else [WORD_GRADE] if WORD else []) + caps)
+    # WEALTH MOMENTS (kt_broll.py, 29 Dec 2026): ~1.6 s of Kevin's real life (jet, Bentley, Dolder Grand,
+    # Patek, ovations) over his running voice, under the hook card and captions. KT_ brands, half the
+    # clips (test), KT_BROLL=off stops it. No moment, an opener or a label = this graph byte for byte.
+    br, br_y = None, 0
+    if apply and not opener and not lab and _BRAND.startswith("KT_"):
+        try:
+            import kt_broll
+            _win = (ARCH_PIC_Y, ARCH_PIC_H) if (arch and os.environ.get("KT_BROLL_FIT") == "window") else None
+            br = kt_broll.build(_BRAND, dest, dur, words, 2, W, H, window=_win)
+            br_y = _win[0] if (br and _win) else 0
+        except Exception as e:                       # a cutaway never costs a clip
+            sys.stderr.write(f"      wealth moments skipped: {type(e).__name__}: {e}\n")
+            br = None
     # THE CINEMATIC OPENER (kt_opener.py, 17 Oct 2026): a 4K shot of the hook's
     # subject for the first seconds, Kevin's voice under it, a low hit, then a
     # crossfade into Kevin. Captions and the hook card ride on top. Off unless the
@@ -2321,6 +2339,10 @@ def render(src, dest, t_in, t_out, hook, cues, cx, apply, zoom=1.0,
                  "-i", OP.sting()]
     else:
         vin, ain, asrc, extra = f"[0:v]{pre}[bg];", "", "[0:a]", []
+        if br:
+            _otxt, _olab = kt_broll.overlay("g0", br[1], br_y)
+            _post = ",".join(([CINEMA_GRADE] if CINEMA else [WORD_GRADE] if WORD else []) + caps) or "null"
+            vin = f"[0:v]{geo}[g0];" + _otxt + f"[{_olab}]{_post}[bg];"
     fc = (vin +
           # NO FADE IN. 13 Sept 2026, Kamay: "THE HOOK HAS TO START NOT SLOWLY
           # BUT AT ONCE FROM THE VERY BEGINNING SO IF THE THUMBNAIL CHOOSES THE
@@ -2338,7 +2360,9 @@ def render(src, dest, t_in, t_out, hook, cues, cx, apply, zoom=1.0,
     if arch:
         # The still layer stays for the whole clip and goes UNDER the captions (its shade is
         # what they are read against), so the order is: picture, layer, captions, fade.
-        fc = (f"[0:v]{geo}[bg];[1:v]format=rgba[hk];[bg][hk]overlay=0:0,"
+        _otxt, _olab = kt_broll.overlay("g0", br[1], br_y) if br else ("", "")
+        _bg = f"[0:v]{geo}[g0];{_otxt}[{_olab}]null[bg];" if br else f"[0:v]{geo}[bg];"
+        fc = (_bg + "[1:v]format=rgba[hk];[bg][hk]overlay=0:0,"
               + ",".join(caps + [f"fade=t=out:st={dur - fs:.2f}:d={fs:.2f}"]) + "[v];"
               f"[0:a]{room}afade=t=out:st={dur - fs:.2f}:d={fs:.2f}[a]")
     vf = ["-filter_complex", fc, "-map", "[v]", "-map", "[a]"]
@@ -2347,6 +2371,7 @@ def render(src, dest, t_in, t_out, hook, cues, cx, apply, zoom=1.0,
            "-loop", "1", "-framerate", "30", "-t", f"{(dur if arch else HOOK_SECS):.2f}",
            "-i", card, *extra,
            *(["-framerate", "30", "-i", lab["pattern"]] if lab else []),
+           *(br[0] if br else []),
            *vf, "-c:v", "libx264", "-preset", "medium", "-crf", "17",
            "-maxrate", "12000k", "-bufsize", "24000k",
            "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
@@ -2386,8 +2411,18 @@ def render(src, dest, t_in, t_out, hook, cues, cx, apply, zoom=1.0,
     if os.environ.get("KT_COVER", "on") != "off" and _brand.startswith(("KT_", "MINDSET_")):
         try:
             import kt_cover
-            _c = kt_cover.make(src, t_in, t_out, [l for l in hook if l.strip()], os.path.splitext(dest)[0])
-            print(f"      cover: {os.path.basename(_c[0]) if _c and _c[0] else 'none (no frame)'}")
+            _stem = os.path.splitext(dest)[0]
+            _lines = [l for l in hook if l.strip()]
+            # 28 Dec 2026 cover test: half the KT clips on a professional Kevin photo (kt_cover.look_for)
+            _look = kt_cover.look_for(os.path.basename(dest)) if _brand.startswith("KT_") else "frame"
+            _c = kt_cover.pro(_lines, _stem, os.path.basename(dest)) if _look == "pro" else (None, None)
+            if not (_c and _c[0]):
+                _look, _c = "frame", kt_cover.make(src, t_in, t_out, _lines, _stem)
+            try:
+                open(_stem + "__cover_look.txt", "w").write(_look)
+            except OSError:
+                pass
+            print(f"      cover ({_look}): {os.path.basename(_c[0]) if _c and _c[0] else 'none (no frame)'}")
         except Exception as _e:
             print(f"      cover skipped: {type(_e).__name__}: {_e}")
 
@@ -2613,6 +2648,8 @@ def run_series(key, spec, apply, only):
     cx = float(spec.get("cx", 0.5))
     zoom = float(spec.get("zoom", 1.0))
     brand = spec["brand"]
+    global _BRAND
+    _BRAND = brand
     n = 0
     for i, c in enumerate(spec["clips"], 1):
         if only and only not in c["slug"]:
