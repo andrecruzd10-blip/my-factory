@@ -1,5 +1,5 @@
 {
- "made_at": "2026-12-29T01:04Z",
+ "made_at": "2026-12-29T07:03Z",
  "days": "all",
  "clips": 11,
  "dms": 2,
@@ -23,8 +23,8 @@
     "dms": 1,
     "dms_per_clip": 1.0,
     "clips_with_dms": 1,
-    "dms_per_1k_views": 6.94,
-    "median_ig_views": 144
+    "dms_per_1k_views": 6.9,
+    "median_ig_views": 145
    },
    {
     "group": "other",
@@ -42,7 +42,7 @@
     "dms_per_clip": 0.0,
     "clips_with_dms": 0,
     "dms_per_1k_views": 0.0,
-    "median_ig_views": 97
+    "median_ig_views": 138
    },
    {
     "group": "goals, asking, wishes",
@@ -51,7 +51,7 @@
     "dms_per_clip": 0.0,
     "clips_with_dms": 0,
     "dms_per_1k_views": 0.0,
-    "median_ig_views": 9
+    "median_ig_views": 53
    },
    {
     "group": "money system (banks, credit, taxes)",
@@ -60,7 +60,7 @@
     "dms_per_clip": 0.0,
     "clips_with_dms": 0,
     "dms_per_1k_views": 0.0,
-    "median_ig_views": 6
+    "median_ig_views": 7
    }
   ],
   "opener": [
@@ -70,8 +70,8 @@
     "dms": 1,
     "dms_per_clip": 1.0,
     "clips_with_dms": 1,
-    "dms_per_1k_views": 6.94,
-    "median_ig_views": 144
+    "dms_per_1k_views": 6.9,
+    "median_ig_views": 145
    },
    {
     "group": "other",
@@ -79,8 +79,17 @@
     "dms": 1,
     "dms_per_clip": 0.25,
     "clips_with_dms": 1,
-    "dms_per_1k_views": 0.59,
-    "median_ig_views": 63
+    "dms_per_1k_views": 0.55,
+    "median_ig_views": 108
+   },
+   {
+    "group": "how to",
+    "clips": 2,
+    "dms": 0,
+    "dms_per_clip": 0.0,
+    "clips_with_dms": 0,
+    "dms_per_1k_views": 0.0,
+    "median_ig_views": 141
    },
    {
     "group": "the only",
@@ -90,15 +99,6 @@
     "clips_with_dms": 0,
     "dms_per_1k_views": 0.0,
     "median_ig_views": 134
-   },
-   {
-    "group": "how to",
-    "clips": 2,
-    "dms": 0,
-    "dms_per_clip": 0.0,
-    "clips_with_dms": 0,
-    "dms_per_1k_views": 0.0,
-    "median_ig_views": 100
    },
    {
     "group": "never",
@@ -126,7 +126,7 @@
     "dms": 2,
     "dms_per_clip": 0.29,
     "clips_with_dms": 2,
-    "dms_per_1k_views": 0.96,
+    "dms_per_1k_views": 0.89,
     "median_ig_views": 138
    },
    {
@@ -145,7 +145,7 @@
     "dms_per_clip": 0.0,
     "clips_with_dms": 0,
     "dms_per_1k_views": 0.0,
-    "median_ig_views": 120
+    "median_ig_views": 121
    },
    {
     "group": "60-89 s",
@@ -154,18 +154,18 @@
     "dms_per_clip": 0.0,
     "clips_with_dms": 0,
     "dms_per_1k_views": 0.0,
-    "median_ig_views": 7
+    "median_ig_views": 8
    }
   ],
   "skip_b": [
    {
     "group": "skip 40-60%",
-    "clips": 7,
+    "clips": 6,
     "dms": 2,
-    "dms_per_clip": 0.29,
+    "dms_per_clip": 0.33,
     "clips_with_dms": 2,
-    "dms_per_1k_views": 0.97,
-    "median_ig_views": 120
+    "dms_per_1k_views": 0.94,
+    "median_ig_views": 141
    },
    {
     "group": "skip under 40%",
@@ -178,28 +178,19 @@
    },
    {
     "group": "skip over 60%",
-    "clips": 2,
+    "clips": 4,
     "dms": 0,
     "dms_per_clip": 0.0,
     "clips_with_dms": 0,
     "dms_per_1k_views": 0.0,
-    "median_ig_views": 70
-   },
-   {
-    "group": "unknown",
-    "clips": 1,
-    "dms": 0,
-    "dms_per_clip": 0.0,
-    "clips_with_dms": 0,
-    "dms_per_1k_views": 0.0,
-    "median_ig_views": 0
+    "median_ig_views": 65
    }
   ]
  },
  "platform_views": {
-  "instagram": 2342,
+  "instagram": 2526,
   "youtube": 0,
-  "facebook": 310,
+  "facebook": 349,
   "tiktok": 0
  },
  "last_7_days": {
@@ -211,16 +202,16 @@
   {
    "file": "KT_POSITIVE/01_THE-MOST-POWERFUL-EMOTION-IS-DISGUST_76s.mp4",
    "hook": "The most powerful emotion is disgust",
-   "ig_views": 6,
-   "skip": 66.7,
+   "ig_views": 7,
+   "skip": 75,
    "len": 76,
    "topic": "money system (banks, credit, taxes)"
   },
   {
    "file": "KT_WEALTH5/01_NEVER-TELL-YOUR-DREAMS-TO-OTHERS_81s.mp4",
    "hook": "Never tell your dreams to other people",
-   "ig_views": 8,
-   "skip": 60,
+   "ig_views": 9,
+   "skip": 66.7,
    "len": 81,
    "topic": "goals, asking, wishes"
   },
@@ -233,18 +224,18 @@
    "topic": "goals, asking, wishes"
   },
   {
-   "file": "KT_BUTTONS/01_HOW-TO-CONTROL-YOUR-MIND_53s.mp4",
-   "hook": "How to control your mind",
-   "ig_views": 57,
-   "skip": 45.7,
-   "len": 53,
-   "topic": "words and thoughts"
+   "file": "KT_FORMULA2/01_THE-BLUE-INK-MANIFESTING-FORMULA_58s.mp4",
+   "hook": "The first way to manifest something",
+   "ig_views": 96,
+   "skip": 41.5,
+   "len": 58,
+   "topic": "goals, asking, wishes"
   },
   {
    "file": "KT_HABITS2/01_THE-BRAIN-ADDICTED-TO-FAILURE-HABITS_95s.mp4",
    "hook": "You get addicted to your habits",
-   "ig_views": 120,
-   "skip": 59.8,
+   "ig_views": 121,
+   "skip": 60.2,
    "len": 95,
    "topic": "other"
   },
