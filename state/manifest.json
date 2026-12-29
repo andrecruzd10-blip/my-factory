@@ -708,7 +708,11 @@
    "hook": "don't try to sell",
    "bytes": 34267678,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2027-01-11T18:02",
+   "cta_keyword": "WISH",
+   "cta_variant": 0,
+   "cta_kind": "offer"
   },
   {
    "file": "KT_MONEY/01_THE-MORTGAGE-IS-A-COMPLETE-FRAUD_48s.mp4",
@@ -716,7 +720,11 @@
    "hook": "A mortgage is a complete fraud",
    "bytes": 50710896,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2027-01-12T17:38",
+   "cta_keyword": "WISH",
+   "cta_variant": 2,
+   "cta_kind": "question"
   },
   {
    "file": "KT_ONEMAN/01_IF-YOURE-A-PRIVATE-COMPANY-AND-YOURE_99s.mp4",
@@ -724,7 +732,11 @@
    "hook": "if you're a private company and you're raising $8",
    "bytes": 86481666,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2027-01-12T11:36",
+   "cta_keyword": "WISH",
+   "cta_variant": 1,
+   "cta_kind": "offer"
   },
   {
    "file": "KT_YOU5/01_THE-ACTUAL-WAY-THAT-YOU-BREAK-FAILURE_90s.mp4",
@@ -732,7 +744,11 @@
    "hook": "the actual way that you break failure",
    "bytes": 73773191,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2027-01-13T11:15",
+   "cta_keyword": "WISH",
+   "cta_variant": 3,
+   "cta_kind": "offer"
   }
  ]
 }
