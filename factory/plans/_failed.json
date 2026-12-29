@@ -677,6 +677,23 @@
     "Successful people live",
     "by success habits"
    ]
+  },
+  "ep_v6tccff/WHAT-WAS-THE-MINDSET": {
+   "plan": "ep_v6tccff",
+   "source": "v6tccff.mp4",
+   "brand": "KT_ONEMAN",
+   "tries": 1,
+   "why": [
+    "FAIL 02_WHAT-WAS-THE-MINDSET_91s.mp4: ends off the planned words: plan ends 'like the way you talk.', clip ends 'stuff too i like the way'"
+   ],
+   "slug": "WHAT-WAS-THE-MINDSET",
+   "in": 1021.0,
+   "out": 1111.0,
+   "start_words": "What was the mindset?",
+   "end_words": "like the way you talk.",
+   "hook": [
+    "What was the mindset"
+   ]
   }
  },
  "attempts": {
@@ -698,6 +715,9 @@
   "ep_v74yq88": 2,
   "ep_v73yyiw": 2,
   "ep_v74afc8": 2,
-  "ep_v7fvnxm_p6": 2
+  "ep_v7fvnxm_p6": 2,
+  "ep_v6t23wt": 1,
+  "ep_v728q1q": 1,
+  "ep_v7gukou_p3": 1
  }
 }
