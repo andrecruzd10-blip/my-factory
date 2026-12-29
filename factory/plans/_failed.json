@@ -872,6 +872,41 @@
     "You have to look within",
     "and figure it out"
    ]
+  },
+  "ep_v73yyiw_p2/YOU-DONT-GET-LOANS": {
+   "plan": "ep_v73yyiw_p2",
+   "source": "v73yyiw.mp4",
+   "brand": "KT_THE15",
+   "tries": 1,
+   "why": [
+    "NOT QUEUED** `01_YOU-DONT-GET-LOANS_48s.mp4` - ends mid-thought on \"some missing ingredients\"; sentence starts with no stop: \"it They\""
+   ],
+   "slug": "YOU-DONT-GET-LOANS",
+   "in": 261.04,
+   "out": 312.96,
+   "start_words": "You don't get loans, you",
+   "end_words": "There's some missing ingredients.",
+   "hook": [
+    "You don't get loans"
+   ]
+  },
+  "ep_v76l9y0_p2/YOU-READ-AND-THINK-AND-GROW-RICH": {
+   "plan": "ep_v76l9y0_p2",
+   "source": "v76l9y0.mp4",
+   "brand": "KT_THE13",
+   "tries": 1,
+   "why": [
+    "NOT QUEUED** `02_YOU-READ-AND-THINK-AND-GROW-RICH_94s.mp4` - opens mid-sentence on \"or anything you\""
+   ],
+   "slug": "YOU-READ-AND-THINK-AND-GROW-RICH",
+   "in": 2671.6,
+   "out": 2765.6,
+   "start_words": "You read and think and",
+   "end_words": "this in their life anymore.",
+   "hook": [
+    "You read and think",
+    "and grow rich"
+   ]
   }
  },
  "attempts": {
@@ -899,6 +934,7 @@
   "ep_v7gukou_p3": 3,
   "ep_v6qunfi": 2,
   "ep_v6zdmb0_p2": 2,
-  "ep_v779sqa": 2
+  "ep_v779sqa": 2,
+  "ep_v75wjxi_p2": 1
  }
 }
