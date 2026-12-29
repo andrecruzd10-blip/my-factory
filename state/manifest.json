@@ -239,12 +239,26 @@
    "caption": "Comment \"WISH\" and I'll send you Kevin Trudeau's free manifesting training.\n\nKevin Trudeau says that in the early 1900s, being a millionaire made you rich. In today's dollars, that means having 100 million dollars cash in the bank.\n\nHe questions how many people teaching success actually have that kind of money. He points out they haven't generated billions or lived on millions in passive interest without working.\n\nWhat is your definition of true financial freedom?\n\n#kevintrudeau #wealth #financialfreedom #success #money #wish",
    "hook": "You would have to have 100 million cash",
    "bytes": 36035020,
-   "done": false,
-   "status": {},
+   "done": true,
+   "status": {
+    "facebook": "posted",
+    "tiktok": "posted",
+    "instagram": "posted"
+   },
    "scheduled_at": "2026-12-29T11:38",
    "cta_keyword": "WISH",
    "cta_variant": 1,
-   "cta_kind": "offer"
+   "cta_kind": "offer",
+   "posting": false,
+   "links": {
+    "facebook": "https://facebook.com/reel/1213566484513119/",
+    "tiktok": "https://tiktok.com/@the.success.mindsett/video/7724786672797371654",
+    "instagram": "https://www.instagram.com/reel/Dhiq6UHpWc3/"
+   },
+   "caption_at_post": "Comment \"WISH\" and I'll send you Kevin Trudeau's free manifesting training.\n\nKevin Trudeau says that in the early 1900s, being a millionaire made you rich. In today's dollars, that means having 100 million dollars cash in the bank.\n\nHe questions how many people teaching success actually have that kind of money. He points out they haven't generated billions or lived on millions in passive interest without working.\n\nWhat is your definition of true financial freedom?\n\n#kevintrudeau #wealth #financialfreedom #success #money #wish",
+   "posted_at": "2026-12-29T12:00",
+   "tiktok_buffer_at": "2026-12-29T18:00",
+   "tiktok_done": true
   },
   {
    "file": "KT_THE4/01_THE-RICH-NEVER-BUY-NEW_56s.mp4",
