@@ -1,15 +1,17 @@
 {
- "made_at": "2026-12-28T18:38Z",
+ "made_at": "2026-12-29T01:04Z",
  "days": "all",
- "clips": 10,
+ "clips": 11,
  "dms": 2,
- "dms_per_clip": 0.2,
+ "dms_per_clip": 0.18,
  "clips_with_dms": 2,
  "keywords": {
   "WISH": 2
  },
  "winning_topics": [],
- "losing_topics": [],
+ "losing_topics": [
+  "goals, asking, wishes"
+ ],
  "winning_openers": [],
  "losing_openers": [],
  "best_length": null,
@@ -40,16 +42,16 @@
     "dms_per_clip": 0.0,
     "clips_with_dms": 0,
     "dms_per_1k_views": 0.0,
-    "median_ig_views": 69
+    "median_ig_views": 97
    },
    {
     "group": "goals, asking, wishes",
-    "clips": 3,
+    "clips": 4,
     "dms": 0,
     "dms_per_clip": 0.0,
     "clips_with_dms": 0,
     "dms_per_1k_views": 0.0,
-    "median_ig_views": 10
+    "median_ig_views": 9
    },
    {
     "group": "money system (banks, credit, taxes)",
@@ -73,12 +75,12 @@
    },
    {
     "group": "other",
-    "clips": 3,
+    "clips": 4,
     "dms": 1,
-    "dms_per_clip": 0.33,
+    "dms_per_clip": 0.25,
     "clips_with_dms": 1,
     "dms_per_1k_views": 0.59,
-    "median_ig_views": 120
+    "median_ig_views": 63
    },
    {
     "group": "the only",
@@ -96,7 +98,7 @@
     "dms_per_clip": 0.0,
     "clips_with_dms": 0,
     "dms_per_1k_views": 0.0,
-    "median_ig_views": 72
+    "median_ig_views": 100
    },
    {
     "group": "never",
@@ -105,7 +107,7 @@
     "dms_per_clip": 0.0,
     "clips_with_dms": 0,
     "dms_per_1k_views": 0.0,
-    "median_ig_views": 71
+    "median_ig_views": 73
    },
    {
     "group": "what",
@@ -120,12 +122,12 @@
   "len_b": [
    {
     "group": "45-59 s",
-    "clips": 6,
+    "clips": 7,
     "dms": 2,
-    "dms_per_clip": 0.33,
+    "dms_per_clip": 0.29,
     "clips_with_dms": 2,
-    "dms_per_1k_views": 0.99,
-    "median_ig_views": 141
+    "dms_per_1k_views": 0.96,
+    "median_ig_views": 138
    },
    {
     "group": "under 45 s",
@@ -152,18 +154,18 @@
     "dms_per_clip": 0.0,
     "clips_with_dms": 0,
     "dms_per_1k_views": 0.0,
-    "median_ig_views": 5
+    "median_ig_views": 7
    }
   ],
   "skip_b": [
    {
     "group": "skip 40-60%",
-    "clips": 5,
+    "clips": 7,
     "dms": 2,
-    "dms_per_clip": 0.4,
+    "dms_per_clip": 0.29,
     "clips_with_dms": 2,
-    "dms_per_1k_views": 1.0,
-    "median_ig_views": 144
+    "dms_per_1k_views": 0.97,
+    "median_ig_views": 120
    },
    {
     "group": "skip under 40%",
@@ -176,12 +178,12 @@
    },
    {
     "group": "skip over 60%",
-    "clips": 3,
+    "clips": 2,
     "dms": 0,
     "dms_per_clip": 0.0,
     "clips_with_dms": 0,
     "dms_per_1k_views": 0.0,
-    "median_ig_views": 6
+    "median_ig_views": 70
    },
    {
     "group": "unknown",
@@ -195,25 +197,17 @@
   ]
  },
  "platform_views": {
-  "instagram": 2282,
+  "instagram": 2342,
   "youtube": 0,
-  "facebook": 308,
+  "facebook": 310,
   "tiktok": 0
  },
  "last_7_days": {
-  "clips": 10,
+  "clips": 11,
   "dms": 2
  },
  "winners": [],
  "losers": [
-  {
-   "file": "KT_WEALTH5/01_NEVER-TELL-YOUR-DREAMS-TO-OTHERS_81s.mp4",
-   "hook": "Never tell your dreams to other people",
-   "ig_views": 5,
-   "skip": 100,
-   "len": 81,
-   "topic": "goals, asking, wishes"
-  },
   {
    "file": "KT_POSITIVE/01_THE-MOST-POWERFUL-EMOTION-IS-DISGUST_76s.mp4",
    "hook": "The most powerful emotion is disgust",
@@ -223,12 +217,28 @@
    "topic": "money system (banks, credit, taxes)"
   },
   {
+   "file": "KT_WEALTH5/01_NEVER-TELL-YOUR-DREAMS-TO-OTHERS_81s.mp4",
+   "hook": "Never tell your dreams to other people",
+   "ig_views": 8,
+   "skip": 60,
+   "len": 81,
+   "topic": "goals, asking, wishes"
+  },
+  {
    "file": "KT_FORMULA3/01_THE-MILLION-DOLLAR-DAY-DREAM_50s.mp4",
    "hook": "What do you want to make",
    "ig_views": 10,
    "skip": 50,
    "len": 50,
    "topic": "goals, asking, wishes"
+  },
+  {
+   "file": "KT_BUTTONS/01_HOW-TO-CONTROL-YOUR-MIND_53s.mp4",
+   "hook": "How to control your mind",
+   "ig_views": 57,
+   "skip": 45.7,
+   "len": 53,
+   "topic": "words and thoughts"
   },
   {
    "file": "KT_HABITS2/01_THE-BRAIN-ADDICTED-TO-FAILURE-HABITS_95s.mp4",
@@ -245,14 +255,6 @@
    "skip": 62.5,
    "len": 41,
    "topic": "goals, asking, wishes"
-  },
-  {
-   "file": "KT_THE/01_NEVER-SAY-I-CANT-AFFORD-THAT_46s.mp4",
-   "hook": "Never say I can't afford that",
-   "ig_views": 138,
-   "skip": 33.1,
-   "len": 46,
-   "topic": "words and thoughts"
   }
  ]
 }

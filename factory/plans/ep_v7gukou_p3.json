@@ -1,0 +1,33 @@
+{
+ "source": "v7gukou.mp4",
+ "brand": "KT_YOU4",
+ "test": false,
+ "note": "29 Dec 2026 - 'You Don’t Actually Want to Get Rich: The Invisible Brake' (Rumble v7gukou). GitHub planner, code windows judged by gemini-3.7-flash, gemini-3.5-flash-lite.",
+ "clips": [
+  {
+   "slug": "RICH-PEOPLE-ARE-SCREWED",
+   "in": 153.0,
+   "out": 212.0,
+   "start_words": "Rich people are screwed.",
+   "end_words": "field, you'll always be broke.",
+   "hook": [
+    "Rich people are screwed"
+   ],
+   "send": "Someone stuck in the paycheck grind sends this to a friend who keeps saying money is tight - anxiety about staying broke, hope in a rule that costs nothing",
+   "caption": "Comment \"WISH\" and I'll send you Kevin Trudeau's free manifesting training.\n\nKevin Trudeau says: \"Rich people are screwed. Money doesn't grow on trees. You don't deserve money. We don't deserve money. We were born on the wrong side of the tracks. I'm not smart enough. I'm not good enough. We are workers. That is all counter intention that's in your DNA. It's in the genes. So as you are going out there saying, \"I want to get rich,\" you have a counter intention that says, \"No! No!\"\n\nWould you try this?\n\n#kevintrudeau #money #wealthmindset #success #mindset #financialfreedom"
+  },
+  {
+   "slug": "YOU-DONT-WANT-TO-BE-RICH",
+   "in": 314.0,
+   "out": 362.0,
+   "start_words": "You don't want to be",
+   "end_words": "Money is bad.",
+   "hook": [
+    "You don't want",
+    "to be rich"
+   ],
+   "send": "Someone stuck in the paycheck grind sends this to a friend who keeps saying money is tight - anxiety about staying broke, hope in a rule that costs nothing",
+   "caption": "Comment \"WISH\" and I'll send you Kevin Trudeau's free manifesting training.\n\nKevin Trudeau says: \"You don't want to be rich. If you're rich, you're going to have nothing but headaches. You're going to have people who want to steal your money. You won't be able to trust anybody. You don't want to be rich, Kevin. So this is in the DNA on both sides. We're not entitled to more money. An honest day's work gives you an honest day's pay. How could you imagine that you make more? That's criminal. That's not fair. You don't deserve more money. You put in your hours.\"\n\nWould you try this?\n\n#kevintrudeau #money #wealthmindset #success #mindset #financialfreedom"
+  }
+ ]
+}
