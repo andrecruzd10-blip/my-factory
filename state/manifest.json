@@ -756,7 +756,11 @@
    "hook": "How to make over 100000 a week",
    "bytes": 104106989,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2027-01-15T17:24",
+   "cta_keyword": "WISH",
+   "cta_variant": 4,
+   "cta_kind": "offer"
   },
   {
    "file": "KT_MINDSET6/01_HOW-TO-GET-RICH-ON-THE-INTERNET_98s.mp4",
@@ -764,7 +768,11 @@
    "hook": "How to get rich on the internet",
    "bytes": 91316458,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2027-01-16T11:45",
+   "cta_keyword": "WISH",
+   "cta_variant": 5,
+   "cta_kind": "question"
   },
   {
    "file": "KT_PERSISTENCE/01_SPACED-REPETITION-SUCCESS-HABIT_49s.mp4",
@@ -772,7 +780,11 @@
    "hook": "The only key is spaced repetition",
    "bytes": 43251469,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2027-01-14T10:58",
+   "cta_keyword": "WISH",
+   "cta_variant": 1,
+   "cta_kind": "offer"
   },
   {
    "file": "KT_PERSISTENCE/02_RAY-KROC-WAS-BROKE-AT-52_59s.mp4",
@@ -780,7 +792,11 @@
    "hook": "Ray Kroc was broke at 52 years old",
    "bytes": 37182112,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2027-01-17T11:32",
+   "cta_keyword": "WISH",
+   "cta_variant": 7,
+   "cta_kind": "offer"
   },
   {
    "file": "KT_THE12/02_YOU-DONT-HAVE-A-MONEY-PROBLEM_54s.mp4",
@@ -788,7 +804,11 @@
    "hook": "You don't have a money problem",
    "bytes": 32549454,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2027-01-15T12:03",
+   "cta_keyword": "WISH",
+   "cta_variant": 3,
+   "cta_kind": "offer"
   },
   {
    "file": "KT_YOUR4/01_IF-YOU-WERE-IN-POSSESSION-OF-WHAT_100s.mp4",
@@ -796,7 +816,11 @@
    "hook": "if you were in possession of what you want",
    "bytes": 85830614,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2027-01-13T17:32",
+   "cta_keyword": "WISH",
+   "cta_variant": 0,
+   "cta_kind": "offer"
   },
   {
    "file": "KT_YOUR4/01_WHAT-A-SUCCESS-STORY_102s.mp4",
@@ -804,7 +828,11 @@
    "hook": "what a success story",
    "bytes": 87505903,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2027-01-16T17:39",
+   "cta_keyword": "WISH",
+   "cta_variant": 6,
+   "cta_kind": "offer"
   },
   {
    "file": "KT_YOUR4/02_HOW-YOU-MANIFEST-GOALS-DREAMS-AND-DESIRES_100s.mp4",
@@ -812,7 +840,11 @@
    "hook": "how you manifest goals dreams and desires",
    "bytes": 85635846,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2027-01-14T17:19",
+   "cta_keyword": "WISH",
+   "cta_variant": 2,
+   "cta_kind": "question"
   }
  ]
 }
