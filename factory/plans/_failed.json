@@ -907,6 +907,23 @@
     "You read and think",
     "and grow rich"
    ]
+  },
+  "ep_v75wjxi_p2/YOU-DONT-DESERVE-MONEY": {
+   "plan": "ep_v75wjxi_p2",
+   "source": "v75wjxi.mp4",
+   "brand": "KT_SUCCESS3",
+   "tries": 1,
+   "why": [
+    "FAIL 01_YOU-DONT-DESERVE-MONEY_96s.mp4: ends off the planned words: plan ends 'It's a counter intention.', clip ends 'minute you lose all your money'"
+   ],
+   "slug": "YOU-DONT-DESERVE-MONEY",
+   "in": 567.92,
+   "out": 661.28,
+   "start_words": "You don't deserve money.",
+   "end_words": "It's a counter intention.",
+   "hook": [
+    "You don't deserve money"
+   ]
   }
  },
  "attempts": {
@@ -935,6 +952,6 @@
   "ep_v6qunfi": 2,
   "ep_v6zdmb0_p2": 2,
   "ep_v779sqa": 2,
-  "ep_v75wjxi_p2": 1
+  "ep_v75wjxi_p2": 2
  }
 }
