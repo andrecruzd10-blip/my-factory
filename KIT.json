@@ -1,7 +1,8 @@
 {
- "version": "1.11.1",
+ "version": "1.11.2",
  "upstream": "kamaycampos/affiliate-factory",
  "changes": [
+  "1.11.2: from the live accounts, installed by itself: newest from the live accounts: rumble_stock.py",
   "1.11.1: an Instagram post that Instagram was too slow to fetch now gets up to three automatic retries with a longer wait (before: one)",
   "1.11.0: more choice, nothing forced. A new clip style you can ask for: words move with his voice and free footage shows what he says. It is OFF until you tell your Claude 'sync style'; then make your own version of it by talking. For every factory: a clip no longer ends in the middle of his thought (it runs on to the finished sentence, or is not made), and a clip is refused when somebody other than Kevin does the talking. First built by Yaren for Awakened Rise",
   "1.10.2: captions land exactly on Kevin's voice: the factory now installs the exact-timing tool itself, checks every caption against the sound, and never moves a clip already on time",
@@ -45,5 +46,5 @@
   "Faster, safer builds: trial hooks render on their own servers; the board's 'copied' ticks survive rebuilds",
   "Newest caption engine and edge checks (shared with the live accounts, 2 Nov)"
  ],
- "old_workflows_ok": "1.11.1"
+ "old_workflows_ok": "1.11.2"
 }

@@ -70,6 +70,37 @@ def plain_links(url, e):
     return out
 
 
+# SAVED AFTER EVERY SHOW (31 Dec 2026). The index was written once, at the end: a KT run with five 3-hour shows met the
+# 240-minute limit and eight finished uploads were unknown to every later step - and would have been fetched again, forever.
+T0 = time.time()
+ROOM = 170                                # minutes; a show that cannot finish inside them waits for the next run
+fits = lambda e: (time.time() - T0) / 60 + 5 + (e.get("dur") or 0) / 60 * .5 <= ROOM
+
+
+def clips_waiting():
+    """True when another factory run is in line behind this one. Old shows are for later; its clips are for now."""
+    r = sh("gh", "run", "list", "-R", REPO, "--workflow", "factory.yml", "--status", "pending", "--json", "databaseId", "-q", "length")
+    return r.returncode == 0 and (r.stdout or "0").strip() not in ("", "0")
+
+
+def save(idx, start):
+    # MERGE, NEVER OVERWRITE (12 Dec 2026). This run read the index at its start and may have worked for
+    # hours; the Mac's source sync and the inbox import write it too. Uploading the old copy wiped their
+    # records (14 stocked YouTube episodes lost theirs). Re-read now and put back only what THIS run changed.
+    mine = {v: e for v, e in idx.items() if e != start.get(v)}
+    if not mine:
+        return
+    for attempt in range(3):                # a failed re-read falls back to this run's own copy (the old way)
+        if not sh("gh", "release", "download", TAG, "-R", REPO, "-p", "sources_index.json", "-D", "/tmp",
+                  "--clobber").returncode:
+            break
+        time.sleep(20)
+    fresh = json.load(open("/tmp/sources_index.json")) if os.path.exists("/tmp/sources_index.json") else {}
+    fresh.update(mine)
+    json.dump(fresh, open("/tmp/sources_index.json", "w"), indent=1)
+    sh("gh", "release", "upload", TAG, "/tmp/sources_index.json", "--clobber", "-R", REPO)
+
+
 def main():
     sh("gh", "release", "download", TAG, "-R", REPO, "-p", "sources_index.json", "-D", "/tmp", "--clobber")
     idx = json.load(open("/tmp/sources_index.json")) if os.path.exists("/tmp/sources_index.json") else {}
@@ -192,8 +223,13 @@ def main():
         if v_:
             if vdone >= vneed or vtried >= vneed * 2:
                 break
+            if clips_waiting():
+                print("vault: clips are waiting to be built - the other shows come in the next run", flush=True)
+                break
+            if not fits(e):
+                continue
             vtried += 1
-        elif stocked >= need or tried >= need * 2:
+        elif stocked >= need or tried >= need * 2 or (time.time() - T0) / 60 > ROOM:
             continue
         else:
             tried += 1
@@ -295,22 +331,9 @@ def main():
             print(f"    VAULT: {sum(b - a for a, b in spans)} of {e['dur']} s are not Kevin's voice and stay closed")
         else:
             stocked += 1
-        print(f"    STOCKED {h}p")
-    # MERGE, NEVER OVERWRITE (12 Dec 2026). This run read the index at its start and may have worked for
-    # hours; the Mac's source sync and the inbox import write it too. Uploading the old copy wiped their
-    # records (14 stocked YouTube episodes lost theirs). Re-read now and put back only what THIS run changed.
-    mine = {v: e for v, e in idx.items() if e != start.get(v)}
-    if not mine:
-        return
-    for attempt in range(3):                # a failed re-read falls back to this run's own copy (the old way)
-        if not sh("gh", "release", "download", TAG, "-R", REPO, "-p", "sources_index.json", "-D", "/tmp",
-                  "--clobber").returncode:
-            break
-        time.sleep(20)
-    fresh = json.load(open("/tmp/sources_index.json")) if os.path.exists("/tmp/sources_index.json") else {}
-    fresh.update(mine)
-    json.dump(fresh, open("/tmp/sources_index.json", "w"), indent=1)
-    sh("gh", "release", "upload", TAG, "/tmp/sources_index.json", "--clobber", "-R", REPO)
+        print(f"    STOCKED {h}p", flush=True)
+        save(idx, start)
+    save(idx, start)
 
 
 if __name__ == "__main__":
