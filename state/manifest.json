@@ -968,7 +968,11 @@
    "hook": "you are going to feel like you won",
    "bytes": 72559755,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2027-01-22T11:35",
+   "cta_keyword": "WISH",
+   "cta_variant": 4,
+   "cta_kind": "offer"
   },
   {
    "file": "KT_HOW5/02_THE-NUMBER-ONE-MINDSET_84s.mp4",
@@ -976,7 +980,11 @@
    "hook": "the number one mindset",
    "bytes": 75562652,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2027-01-20T18:09",
+   "cta_keyword": "WISH",
+   "cta_variant": 1,
+   "cta_kind": "offer"
   },
   {
    "file": "KT_MINDSET8/01_YOU-HAVE-TO-FEED-YOUR-MIND-WITH_79s.mp4",
@@ -984,7 +992,11 @@
    "hook": "You have to feed your mind with positivity",
    "bytes": 70623485,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2027-01-21T17:36",
+   "cta_keyword": "WISH",
+   "cta_variant": 3,
+   "cta_kind": "offer"
   },
   {
    "file": "KT_SUCCESS4/02_RICH-PEOPLE-WRITE-DOWN-GOALS_57s.mp4",
@@ -992,7 +1004,11 @@
    "hook": "you have to know what you want",
    "bytes": 58881309,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2027-01-20T11:17",
+   "cta_keyword": "WISH",
+   "cta_variant": 0,
+   "cta_kind": "offer"
   },
   {
    "file": "KT_SUCCESS4/02_THE-ANGRY-ENERGY-SHIFT_63s.mp4",
@@ -1000,7 +1016,11 @@
    "hook": "you should get angry",
    "bytes": 74527611,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2027-01-21T11:38",
+   "cta_keyword": "WISH",
+   "cta_variant": 2,
+   "cta_kind": "question"
   }
  ]
 }
