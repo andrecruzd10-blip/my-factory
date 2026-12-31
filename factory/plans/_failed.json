@@ -924,6 +924,131 @@
    "hook": [
     "You don't deserve money"
    ]
+  },
+  "ep_v6hqxya/YOU-CAN-TRAIN-YOUR-MIND-TO-GET": {
+   "plan": "ep_v6hqxya",
+   "source": "v6hqxya.mp4",
+   "brand": "KT_WHY4",
+   "tries": 1,
+   "why": [
+    "NOT QUEUED** `01_YOU-CAN-TRAIN-YOUR-MIND-TO-GET_87s.mp4` - opens mid-sentence on \"adversity.\""
+   ],
+   "slug": "YOU-CAN-TRAIN-YOUR-MIND-TO-GET",
+   "in": 512.84,
+   "out": 607.04,
+   "start_words": "You can train your mind",
+   "end_words": "you haven't thought of before?",
+   "hook": [
+    "You can train your mind",
+    "to get excited"
+   ]
+  },
+  "ep_v6jxezj/IF-YOU-WANT-MONEY-YOU-GIVE-MONEY": {
+   "plan": "ep_v6jxezj",
+   "source": "v6jxezj.mp4",
+   "brand": "KT_LOSE",
+   "tries": 1,
+   "why": [
+    "NOT QUEUED** `01_IF-YOU-WANT-MONEY-YOU-GIVE-MONEY_98s.mp4` - ends mid-thought on \"by napoleon hill\"; sentence starts with no stop: \"happiness And\"; sentence starts with no stop: \"needed They\""
+   ],
+   "slug": "IF-YOU-WANT-MONEY-YOU-GIVE-MONEY",
+   "in": 1653.26,
+   "out": 1752.2,
+   "start_words": "If you want money, you",
+   "end_words": "was popularized by Napoleon Hill.",
+   "hook": [
+    "If you want money",
+    "you give money"
+   ]
+  },
+  "ep_v6mce7x/HOW-TO-DEAL-WITH-ENERGY-VAMPIRES": {
+   "plan": "ep_v6mce7x",
+   "source": "v6mce7x.mp4",
+   "brand": "KT_NO",
+   "tries": 1,
+   "why": [
+    "NOT QUEUED** `01_HOW-TO-DEAL-WITH-ENERGY-VAMPIRES_99s.mp4` - ends mid-thought on \"over the environment\"; sentence starts with no stop: \"and The\"; sentence starts with no stop: \"dynamics Every\""
+   ],
+   "slug": "HOW-TO-DEAL-WITH-ENERGY-VAMPIRES",
+   "in": 277.0,
+   "out": 376.0,
+   "start_words": "How to deal with energy",
+   "end_words": "at cause over the environment.",
+   "hook": [
+    "How to deal",
+    "with energy vampires"
+   ]
+  },
+  "ep_v6q4znk/HOW-TO-MAKE-YOUR-FIRST-MILLION": {
+   "plan": "ep_v6q4znk",
+   "source": "v6q4znk.mp4",
+   "brand": "KT_HOW5",
+   "tries": 1,
+   "why": [
+    "NOT QUEUED** `01_HOW-TO-MAKE-YOUR-FIRST-MILLION_101s.mp4` - opens mid-sentence on \"how to make\""
+   ],
+   "slug": "HOW-TO-MAKE-YOUR-FIRST-MILLION",
+   "in": 0.0,
+   "out": 99.12,
+   "start_words": "How to make your first",
+   "end_words": "not what you're looking for.",
+   "hook": [
+    "How to make",
+    "your first million"
+   ]
+  },
+  "ep_v6q4znk/WHEN-I-MADE-A-MILLION-DOLLARS": {
+   "plan": "ep_v6q4znk",
+   "source": "v6q4znk.mp4",
+   "brand": "KT_HOW5",
+   "tries": 1,
+   "why": [
+    "NOT QUEUED** `01_WHEN-I-MADE-A-MILLION-DOLLARS_98s.mp4` - opens mid-sentence on \"history.\""
+   ],
+   "slug": "WHEN-I-MADE-A-MILLION-DOLLARS",
+   "in": 177.76,
+   "out": 283.92,
+   "start_words": "When I made a million",
+   "end_words": "It is a myth.",
+   "hook": [
+    "When I made",
+    "a million dollars"
+   ]
+  },
+  "ep_v73yyiw_p3/THE-WEALTHY-BROADCAST-ON-THE-WEALTH-WAVE": {
+   "plan": "ep_v73yyiw_p3",
+   "source": "v73yyiw.mp4",
+   "brand": "KT_SUCCESS4",
+   "tries": 1,
+   "why": [
+    "NOT QUEUED** `01_THE-WEALTHY-BROADCAST-ON-THE-WEALTH-WAVE_58s.mp4` - opens mid-sentence on \"how to use\"; ends mid-thought on \"in your life\""
+   ],
+   "slug": "THE-WEALTHY-BROADCAST-ON-THE-WEALTH-WAVE",
+   "in": 714.56,
+   "out": 781.36,
+   "start_words": "how to use the mind",
+   "end_words": "manifest in your life.",
+   "hook": [
+    "How to use the mind"
+   ]
+  },
+  "ep_v73yyiw_p3/THE-WEALTHY-NEVER-WORK-TWO-HOURS": {
+   "plan": "ep_v73yyiw_p3",
+   "source": "v73yyiw.mp4",
+   "brand": "KT_SUCCESS4",
+   "tries": 1,
+   "why": [
+    "FAIL 01_THE-WEALTHY-NEVER-WORK-TWO-HOURS_82s.mp4: ends off the planned words: plan ends 'of work as possible.', clip ends 'with the least amount of w'"
+   ],
+   "slug": "THE-WEALTHY-NEVER-WORK-TWO-HOURS",
+   "in": 1115.44,
+   "out": 1206.4,
+   "start_words": "You look at any person",
+   "end_words": "of work as possible.",
+   "hook": [
+    "You look at any person",
+    "who is wealthy"
+   ]
   }
  },
  "attempts": {
