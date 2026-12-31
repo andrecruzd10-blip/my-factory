@@ -1,7 +1,8 @@
 {
- "version": "1.9.6",
+ "version": "1.9.7",
  "upstream": "kamaycampos/affiliate-factory",
  "changes": [
+  "1.9.7: from the live accounts, installed by itself: queue: a plan pulled mid-build never stops the other clips",
   "1.9.6: from the live accounts, installed by itself: newest from the live accounts: gh_planner.py",
   "1.9.5: newest caption and render engine from the live accounts, installed by itself (kt_cover.py, kt_render.py)",
   "1.9.4: from the live accounts, installed by itself: post: an Instagram leg that timed out or could not fetch gets one automatic retry, Instagram only",
@@ -37,5 +38,5 @@
   "Faster, safer builds: trial hooks render on their own servers; the board's 'copied' ticks survive rebuilds",
   "Newest caption engine and edge checks (shared with the live accounts, 2 Nov)"
  ],
- "old_workflows_ok": "1.9.6"
+ "old_workflows_ok": "1.9.7"
 }

@@ -3,14 +3,14 @@
   {
    "name": "kt",
    "repo": "kamaycampos/kt-machine",
-   "sha": "edf2cb8d8c82650f169060998b15ed61bb2a1ff2",
-   "since": "2026-12-26"
+   "sha": "fd59d4a65c512d16749c8b8c92be2ed8b60963a4",
+   "since": "2026-12-28"
   },
   {
    "name": "wb",
    "repo": "kamaycampos/wb-factory",
-   "sha": "fda5d838efb95b3b6628b2c2ac19e0b428ecdff5",
-   "since": "2026-12-26"
+   "sha": "442708630cc2bd9ea19317659a06905c36c4418f",
+   "since": "2026-12-28"
   }
  ],
  "allow": [
@@ -26,7 +26,18 @@
   "75605d3",
   "a54a9a4"
  ],
- "pending": [],
+ "pending": [
+  {
+   "repo": "kt",
+   "sha": "f8041c2ef5",
+   "subject": "post: Instagram retry waits up to 8 min and tries up to 3 times (KT_HOW14/02 timed out at 3 min twice)",
+   "files": [
+    "engine/poster.py",
+    "run_once.py"
+   ],
+   "why": "error: patch failed: engine/poster.py:1141"
+  }
+ ],
  "whole": [
   "factory/gh_planner.py",
   "factory/hook_spoken.py",
@@ -41,6 +52,6 @@
   "factory/pipeline/kt_batch_build.py",
   "tiktok_stats.py"
  ],
- "last_run": "2026-12-29T23:41Z",
+ "last_run": "2026-12-31T02:44Z",
  "last_applied": []
 }
