@@ -307,21 +307,21 @@ def main():
     # INSTAGRAM GETS ONE MORE TRY (28 Dec 2026). WB KT_THE14 went out on Facebook, YouTube and TikTok on
     # 27 Dec, but Instagram "timed out waiting for Instagram to fetch the video (3 min)" - its media was never
     # published, and nothing ever sent it again (TikTok has its own retry; Instagram had none). A clip whose
-    # Instagram leg timed out or could not be fetched is now re-sent to Instagram ONLY, once, 30+ min later.
+    # Instagram leg timed out or could not be fetched is now re-sent to Instagram ONLY, up to 3 times, 30+ min later.
     # publish() skips every platform already marked posted, so nothing else is posted twice.
     _now = engine.now_local()
     for c in man["clips"]:
         _ig = str((c.get("status") or {}).get("instagram", ""))
-        if c.get("ig_retried") or c.get("posting") or c.get("retry_only") or not c.get("posted_at") or not (
+        if int(c.get("ig_retried") or 0) >= 3 or c.get("posting") or c.get("retry_only") or not c.get("posted_at") or not (
                 _ig.startswith("timed out waiting for Instagram") or _ig.startswith("could not fetch the video")):
             continue
         try:
             _age = (_now - _dt_ig.strptime(c["posted_at"][:16], "%Y-%m-%dT%H:%M")).total_seconds()
         except ValueError:
             continue
-        if not 1800 <= _age <= 2 * 86400:
-            continue
-        c["ig_retried"] = True
+        if not 1800 * (int(c.get("ig_retried") or 0) + 1) <= _age <= 2 * 86400:
+            continue                      # 30 min before the 1st retry, 60 before the 2nd, 90 before the 3rd
+        c["ig_retried"] = int(c.get("ig_retried") or 0) + 1   # up to 3 retries (True from before counts as 1)
         c["retry_only"] = ["instagram"]
         c["done"] = False
         c["status"].pop("instagram", None)

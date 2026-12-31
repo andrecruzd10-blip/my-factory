@@ -1,0 +1,22 @@
+{
+ "_help": "THE SYNC LOOK, as settings. To make your own look: copy this file to my_brand/looks/<name>.json, change any line, delete the lines you keep. Updates never touch my_brand/. Colours are #RRGGBB. Fonts are files in my_brand/fonts/ or factory/assets/. What no recipe can change: only his real words, on time, Kevin speaking, a finished ending, free footage.",
+ "name": "Sync look",
+ "colors": {"plain": "#FFFFFF", "gold": "#FFCD4A", "red": "#FF5C52"},
+ "fonts": {
+  "quiet":  {"file": "sync_sans.ttf",   "on_kevin": 34,  "on_footage": 40,  "weight": 700},
+  "normal": {"file": "sync_sans.ttf",   "on_kevin": 47,  "on_footage": 56,  "weight": 800},
+  "heavy":  {"file": "sync_heavy.ttf",  "on_kevin": 104, "on_footage": 168},
+  "serif":  {"file": "sync_serif.ttf",  "on_kevin": 122, "on_footage": 200},
+  "script": {"file": "sync_script.ttf", "on_kevin": 142, "on_footage": 205}
+ },
+ "headline": {"style": "boxes", "font": "proven_serif_bold.ttf", "size": 62, "box": "#FFFFFF", "text": "#0C0C0C"},
+ "background": "#000000",
+ "zoom_kevin": 0.035,
+ "zoom_footage": 0.07,
+ "footage_contrast": 1.05,
+ "footage_saturation": 0.86,
+ "kevin_saturation": 1.0,
+ "longest_shot": 6.5,
+ "footage_share": "40 to 55",
+ "fade_seconds": 2.0
+}

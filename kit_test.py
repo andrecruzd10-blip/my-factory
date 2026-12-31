@@ -45,6 +45,13 @@ def main():
     shutil.copy(os.path.join(fresh, "kit_sync", "fixture_plan.json"), os.path.join(fresh, "factory", "plans", "ep_fixture.json"))
     code, out = run([sys.executable, "factory/check_plan.py", "factory/plans/ep_fixture.json"], fresh)
     check("plan check refuses a bad hook", "Traceback" not in out and "ends on 'miss'" in out and "PROBLEMS" in out, out)
+    # 5b. the automatic DMs: every silent failure is caught and named (kit 1.9.8)
+    for t_ in ("dm/test_dm_reply.py", "dm/test_dm_check.py"):
+        code, out = run([sys.executable, t_], fresh)
+        check(f"automatic DMs: {t_}", code == 0, out)
+    # 5c. Kamay's 2009-2012 shows and their black and white look stay in his own two factories
+    check("no old-show vault in the kit", not os.path.exists(os.path.join(fresh, "factory", "vault.py")),
+          "factory/vault.py must never ship to members")
     # 6. no live account's name or key leaked into what members receive
     code, out = run(["grep", "-rIl", "-E", "kamaycampos/(kt-machine|wb-factory)|gulyarens|AIza[0-9A-Za-z_-]{30}",
                      "--include=*.py", "."], fresh)
@@ -52,6 +59,12 @@ def main():
     known = {"./engine_sync.py", "./kit_sync.py", "./kit_test.py", "./shared/kt_lock.py"}
     leaks = [l for l in out.split() if l not in known]
     check("no live account's repo or key inside the code", not leaks, " ".join(leaks))
+    # 7. the look nobody asked for never appears; asked for without keys, the clip keeps its own look (kit 1.11.0)
+    code, out = run([sys.executable, "factory/test_looks.py"], fresh)
+    check("looks and clip gates", code == 0, out)
+    # 8. the kit's own changes still fit the files it copies whole from the live accounts
+    code, out = run(["git", "apply", "-R", "--check", os.path.join(HERE, "kit_sync", "patches", "factory__pipeline__kt_batch_build.py.patch")], HERE)
+    check("ending and voice gates are in the build", code == 0, out)
     shutil.rmtree(t, ignore_errors=True)
     print("ALL PASS" if not FAIL else f"{len(FAIL)} FAILED: {', '.join(FAIL)}")
     return 1 if FAIL else 0

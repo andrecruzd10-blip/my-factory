@@ -37,6 +37,15 @@ SECRET, USER = _got["secret"], _got["token"]
 
 long_user = get("oauth/access_token", grant_type="fb_exchange_token", client_id=APP,
                 client_secret=SECRET, fb_exchange_token=USER)["access_token"]
+# EVERY PERMISSION, CHECKED BEFORE THE KEY IS STORED (kit 1.9.8): a key without the message permissions posts fine and
+# sends no DM, and nothing said so.
+_need = ["pages_show_list", "pages_read_engagement", "pages_read_user_content", "pages_manage_posts", "pages_manage_engagement",
+         "pages_messaging", "instagram_basic", "instagram_content_publish", "instagram_manage_comments", "instagram_manage_messages"]
+_have = {x["permission"] for x in get("me/permissions", access_token=long_user).get("data", []) if x.get("status") == "granted"}
+_miss = [x for x in _need if x not in _have]
+if _miss:
+    sys.exit("  NOT STORED: this key is missing " + ", ".join(_miss) + ".\n  In Graph API Explorer tick them, press Generate Access Token "
+             "again, tick the Page AND the Instagram, and run this again.")
 pages = get("me/accounts", fields="name,id,access_token,instagram_business_account{username}",
             access_token=long_user).get("data", [])
 if not pages:
@@ -62,4 +71,8 @@ if not ig:
 for k, v in (("FB_PAGE_ID", p["id"]), ("FB_ACCESS_TOKEN", p["access_token"]),
              ("IG_USER_ID", ig["id"]), ("IG_ACCESS_TOKEN", p["access_token"])):
     subprocess.run(["gh", "secret", "set", k, "-R", REPO], input=v.encode(), check=True)
+# the DMs go on with the key, unless they were switched off on purpose (Meta's own rule, ManyChat)
+if subprocess.run(["gh", "variable", "get", "DM_AUTO", "-R", REPO], capture_output=True, text=True).stdout.strip().lower() != "off":
+    subprocess.run(["gh", "variable", "set", "DM_AUTO", "-b", "on", "-R", REPO], check=False)
+print("  Now prove the DMs: python3 dm/dm_check.py --cloud")
 print(f"\n  Done. Meta key stored for {REPO}. Page: {p['name']} · Instagram: @{ig.get('username')}")

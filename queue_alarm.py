@@ -36,3 +36,22 @@ elif days > DAYS:
         if not dry:
             gh("issue", "close", str(i["number"]), "--comment",
                f"Refilled: {len(left)} clips queued, lasting until {runs_out:%a %d %b}.")
+
+
+# THE DMS (kit 1.9.8, 31 Dec 2026): a silent DM bot costs leads and nobody sees it. Red under "health" in state/dms.json = one issue
+# (GitHub emails the owner) with the exact fix; it closes itself when the check is green. dm/dm_check.py writes the file.
+try:
+    h = json.load(open(os.path.join(os.environ.get("KT_DATA", "state"), "dms.json"))).get("health") or {}
+except (OSError, ValueError):
+    h = {}
+T = "Your automatic DMs are not working"
+isopen = json.loads(gh("issue", "list", "--state", "open", "--search", f'in:title "{T}"', "--json", "number").stdout or "[]")
+red = [c for c in h.get("checks", []) if c.get("ok") is False]
+if h.get("status") == "red" and not isopen and not dry:
+    body = ("People comment your word and get nothing. Open your Claude and say: **fix my DMs**\n\n"
+            + "\n".join(f"- {c['what']}\n  - Fix ({'Claude does it' if c['who'] == 'claude' else 'you, once'}): {c['fix']}" for c in red)
+            + "\n\nThis closes itself when the DMs work.")
+    print("OPEN:", T, gh("issue", "create", "--title", T, "--body", body).stdout.strip())
+elif h.get("status") in ("ready", "proven", "off") and isopen and not dry:
+    for i in isopen:
+        gh("issue", "close", str(i["number"]), "--comment", "The DM check is green again.")

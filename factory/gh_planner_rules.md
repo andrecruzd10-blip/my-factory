@@ -10,6 +10,8 @@
 8. **Every planner (Claude, the free planner, a member's copy) follows this same block.** The code gates enforce it. Nobody works around another's gate.
 <!-- CLIP-RULES:END -->
 
+**The ending must close his thought (30 Dec 2026).** A full stop in the transcript is not proof. Read the words after `end_words`: if they carry the same sentence on (whatever, because, which, unless, until), name the later ending. The factory listens too (`kt_ending.py`): it moves an unfinished ending or drops the clip.
+
 You choose short-video clips of Kevin Trudeau (KT money/mindset brand) from one transcript part. Output JSON only.
 
 PICK (best first; 0 clips is a correct answer):

@@ -192,7 +192,27 @@ def fix_edges(key):
             print(f"  {c['slug']}: cut {c['in']}-{c['out']} -> {a}-{b}")
         c["in"], c["out"] = a, b
         keep.append(c)
-    p["clips"] = keep
+    # HAS HE FINISHED? (30 Dec 2026, kt_ending.py) Settled here, before anything reads the plan, so the clip and its trial
+    # versions (build_shard renders those from this same plan) all end on the same finished sentence.
+    done = []
+    for c in keep:
+        try:
+            import kt_ending
+            out = float(c["out"])
+            out = (kt_payoff.snap_end(src, out, c["end_words"]) if c.get("end_words") else None) or out
+            fin, words, note = kt_ending.settle(src, out, c.get("end_words"))
+        except Exception as x:                              # the check may never stop a build; the batch gate asks again
+            print(f"  {c['slug']}: finished-thought check could not run ({type(x).__name__}: {x})")
+            done.append(c)
+            continue
+        if fin is None:
+            print(f"  {c['slug']}: he has not finished - {note} - dropped")
+            continue
+        if note:
+            print(f"  {c['slug']}: {note} ({float(c['out']):.2f} -> {fin:.2f})")
+            c["out"], c["end_words"] = fin, words
+        done.append(c)
+    p["clips"] = done
     json.dump(p, open(path, "w"), indent=1, ensure_ascii=False)
 
 

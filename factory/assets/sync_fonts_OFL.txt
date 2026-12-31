@@ -1,0 +1,6 @@
+Fonts of the sync look (factory/style_sync.py), all under the SIL Open Font License 1.1, free for commercial use:
+sync_sans.ttf = Inter, sync_heavy.ttf = Anton, sync_serif.ttf = Instrument Serif Italic, sync_script.ttf = Allura (github.com/google/fonts).
+Full licence text: cinema_fonts_OFL.txt
+
+----
+proven_serif_bold.ttf: Source Serif 4 Bold (Copyright 2014-2021 Adobe, github.com/adobe-fonts/source-serif), SIL Open Font License 1.1. Same licence text as above.

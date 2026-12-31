@@ -85,8 +85,29 @@ Walk them through `SETUP_POSTING.md` (for Instagram + Facebook follow `SETUP_MET
 - give the Page token `pages_messaging` and `instagram_manage_messages`
 - have them allow message access in Instagram's settings
 - set the variable `DM_AUTO` = `on`
+- run `python3 dm/dm_check.py --cloud` until nothing is red, then `--watch` for the proof. **Never tell the member the DMs are done before that.** Posting working says nothing about DMs: they need other permissions
 
 Then run `python3 dm/dm_reply.py --dry` with their secrets to show which comments would get the link. **Their Meta app must be Live** (App settings → Basic: privacy + data deletion URL = their panel's `legal/privacy.html`, terms = `legal/terms.html`, category Business → Save → Publish; the dashboard must read Live / Publicada): in Development mode Meta shows their Facebook reels only to people with a role on the app, so strangers see nothing. A member set up before kit 1.7.6 who says Facebook gets ~0 views, or types `facebook live`: open developers.facebook.com in their Chrome, check the mode, and switch it with them. First make sure their panel's `docs/legal/privacy.html` exists and covers Instagram and Facebook comments (copies made before 1.7.6 have none or a YouTube-only one, and updates never touch `docs/`): copy the kit's `docs/legal/` from upstream, push, and open the page before giving Meta its address. When at least one platform is set up, have them add the repository **variable** `AUTOPOST` = `on`. Until then the machine is in **Studio mode**: it makes and schedules clips and they post by hand from the board.
+
+### `fix my DMs` (or "nobody gets my DM", or the email "Your automatic DMs are not working")
+Do it yourself, start to finish. Do not explain, do not ask the member to test things one by one.
+1. `python3 kit_update.py`, then `python3 dm/dm_check.py --cloud` (3 minutes). It names each broken thing and its fix.
+2. Do every "you, Claude" fix, then run it again. Repeat until nothing is red. Causes it knows, most common first:
+
+| What it finds | The fix |
+|---|---|
+| DMs switched off | it sets `DM_AUTO` = `on` itself |
+| Key without message or comment permissions (posting still works) | new key with every box ticked, `meta_key.py` (it now refuses an incomplete key) |
+| "Allow access to messages" off | the member, on their phone, 30 seconds. The only thing you ask of them |
+| App still in Development: Instagram shows comments, the factory gets none, no error | set the app Live (SETUP_META.md step 4) |
+| Captions ask for a word the bot does not listen for | the command it prints |
+| No link stored | `gh secret set OFFER_URL` |
+| Key died (password change) | new key, `meta_key.py` |
+| Page linked to another Instagram | link the right one, then a new key |
+| Meta busy | nothing; the next run retries |
+
+3. All green and a comment is still unanswered? Look at its age and account: Meta allows one DM per comment, within 7 days; brand-new or empty test accounts get their comments hidden by Instagram; the member's own account never gets one; the DM can sit under **Message requests**. A viewer refused 3 times is not retried.
+4. Finish with `--watch` and one comment from another account. PROVEN = tell them in one line that it works.
 
 ### `report`: what is working
 Read `state/metrics.json`, `state/tiktok.json`, `state/dms.json` and `factory/MASTERY.md`. Read their money too when they give you the passphrase (`money.py show`). Rank each platform separately. The headline number is **skip rate** on Instagram, where lower is better and the target is under 40%. Say three things: what won, what lost, and what to change next week. If their numbers confirm or contradict a MASTERY pattern, add a dated line to the changelog at the end of `factory/MASTERY.md`. Never rewrite a pattern.
@@ -103,6 +124,14 @@ Their clips' look lives in `my_brand/style.json`. It covers:
 - `look`: `"cinema"` = the picture graded like film, the hook a quiet serif label with no box (it moves under the chin when it would cross the face), captions small and calm in sentence case low in the frame. Anything else is the plain look. Offer it only when what they describe is calm, premium or documentary.
 
 Turn what they describe ("calmer", "cyan like my brand", "no capitals") into values, show the change in one line, commit and push. Every clip built after that uses it. Remind them that the panel's Style room previews it.
+
+### `sync style`: moving words + footage of what he says (optional, OFF for everyone; kit 1.11.0)
+A second kind of clip: every word appears as Kevin says it, in mixed fonts, and the picture cuts to free footage of the very thing he names. **Never switch it on, or push it, unless they ask for it.** When they do:
+1. **Two free keys, their own.** The picker key (`GHP_KEY`, see `picker key`) and a free Pixabay key: they make the Pixabay account by hand, you start `python3 -u footage_key.py > .footage_key.log 2>&1 &` and open the address in `.key_box_url`. Workflow files must be current: run `python3 kit_update.py` first.
+2. **One private sample.** Actions -> `style cut` -> Run workflow with an episode, start, end and a headline (`LINE 1|LINE 2`) of one of their own clips. Watch it yourself start to finish, then show them. Never posted.
+3. **They say yes, and choose how much:** one clip (`"look": "sync"` on that clip in the plan), one plan (the same line at the top of the plan), or every new clip (`my_brand/sync_look.json` `"live": true`). `"look": "off"` keeps one clip out. Off again = `"live": false`.
+4. **Their own version, by talking:** copy `factory/looks/sync.json` to `my_brand/looks/<name>.json` and change its lines (fonts from `my_brand/fonts/`, colours, sizes, headline boxes / plain / none, movement, pace, black and white with `kevin_saturation` 0). A wrong line is refused by name. Set `"recipe": "<name>"`, or a list of names to take turns. Always make a new sample first.
+What no recipe can change: only his real words, on time, Kevin speaking, a finished ending, free footage. If any check fails, the clip goes out in their normal look and the build log says `SYNC LOOK KEPT OFF` with the reason: tell them that in one line. It uses the same free daily AI allowance as the clip picker; when that is used up the normal look is kept.
 
 ### `teach`: examples they love
 When they share a reel, a hook, a caption or an edit they love, add it to `my_brand/EXAMPLES.md` with what they love about it. Read that page before every `plan` and pull the same levers.

@@ -190,7 +190,7 @@ Check each one yourself before you say "done". Don't take a tool's word for it: 
 - [ ] Instagram, Facebook and YouTube post automatically; TikTok posts by itself through their own Buffer (or, if they skipped Buffer, lands in their TikTok inbox with each caption ready to copy on their Captions board)
 - [ ] `check_keys` prints all four account names, no FAILED
 - [ ] Their Meta app reads **Live** (not Development), so strangers see their Facebook reels
-- [ ] Comment → DM answers their keyword (prove it: comment the keyword from a second account and watch the DM arrive)
+- [ ] Comment → DM is PROVEN: `python3 dm/dm_check.py --cloud` shows nothing red, then `--watch` printed PROVEN
 - [ ] The first factory run has started (the first clips arrive in 1–3 hours)
 - [ ] The free clip picker has their key (`GHP_KEY`) and its first run planned clips (Actions → gh_planner, green)
 - [ ] The weekly look task exists in their Claude app (Monday morning: update + report)
@@ -277,16 +277,12 @@ Ask **one question at a time**, with examples they can see or hear:
 Then `[You]` set the repository **variable** `AUTOPOST` = `on`, and the secret `KT_PLATFORMS` = the platforms you connected (e.g. `instagram,facebook,youtube,tiktok`).
 
 ### Step 5: Comment → DM, their link sent automatically (5 min) · *Card 5*
-**Meta's own rule is the way: it answers in seconds, publicly and by DM.** Set it up first, always.
-- `[You]` Open **business.facebook.com → Inbox → Automations → Create automation → Comment to message**. It's built into Meta, free, and needs no app.
-  - Channels: Instagram and Facebook
-  - Keywords: their word, in capitals and lowercase (e.g. `MONEY`, `money`). Type one word, then **click the suggestion under the box** to make it a chip. Pressing Enter merges every word into one chip ("MONEYmoney"), which never matches.
-  - If the page shows **Connect Instagram** under their Page name, the Instagram account isn't linked yet: `[Them]` click it and log in to Instagram first, or Instagram comments never trigger the rule.
-  - Private message: *"Here it is: {their link} - #ad, I earn a commission if you buy through my link."*
-  - Comment reply (Meta pre-fills "Sent you a message!"): replace it with *"Just sent it to you - check your messages"*
-  - Save, then **reload the page** and confirm the rule shows as ON.
-- **Backup only:** if Meta's rule stays silent (it can stop if Meta ever restricts the Page), turn the rule OFF and switch on the factory's own DM bot (`DM_AUTO` = `on`; the Page token needs `pages_messaging` and `instagram_manage_messages`). It answers within minutes, not seconds. **Use one system, never both**, or people get two DMs.
-- **Prove it:** ask them to comment the keyword from another account (a friend or a second profile) on any post, and watch the DM arrive together. If it doesn't arrive in 2 minutes, say exactly why. Don't leave it.
+**One way only: the factory's own DM bot.** It comes on with the Meta key (`meta_key.py` checks every permission and sets `DM_AUTO`). It answers within about 20 minutes, on Instagram and Facebook, once per person.
+- `[Them]` On the phone, once: Instagram → Settings and activity → Messages and story replies → Message controls → **Allow access to messages** ON. No tool can do this one for them.
+- `[You]` **Never say the DMs are done until this says so:** `python3 dm/dm_check.py --cloud`. It turns on what it can, tests reading, messages and sending with their real keys (nobody gets a message), and prints the one fix for anything red. Do every fix marked "you" yourself, silently, and run it again until nothing is red.
+- `[Them]` + `[You]` **The proof:** they comment their word from another account (a friend's), you run `python3 dm/dm_check.py --watch` until it prints PROVEN. Only then tell them: *"Your DMs work."*
+- They already use ManyChat or Meta's own comment rule and want to keep it? Then `gh variable set DM_AUTO -b off`. **One system, never both**, or people get two DMs.
+- From then on the factory checks itself every 6 hours. If DMs ever break, GitHub emails them "Your automatic DMs are not working" with the fix; they say **fix my DMs** and you follow the command of that name in CLAUDE.md.
 
 ### Step 6: Switch it on, and the weekly brain (2 min) · *Card 6*
 - `[You]` Start the heartbeat that makes posting really happen every 20 minutes: `gh workflow run pulse.yml` (GitHub's own timer alone runs it only every few hours).

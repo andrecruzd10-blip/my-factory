@@ -37,12 +37,48 @@ FF = f"{HOME}/bin/ffmpeg"
 W = f"{HOME}/whisper.cpp/build/bin/whisper-cli"
 M = f"{HOME}/whisper.cpp/models/ggml-small.en.bin"
 MEDIAN_MAX = 0.30      # a caption's typical lead, including the deliberate 0.1s lead-in
-P90_MAX = 0.70         # and the worst tenth - one long burst may start a word early
+P90_MAX = 0.50         # and the worst tenth - one long burst may start a word early
+                       # 24 Nov 2026: was 0.70. Kamay saw captions late on 70-PERCENT-OF-10-MILLION (passed at
+                       # 0.93 before the per-caption re-time); frames read off the posted file showed words on
+                       # screen up to ~0.4 s after he said them. A clip past 0.50 is re-timed once, then refused.
 LEAD_IN = 0.10
 
 
 def norm(w):
     return re.sub(r"[^a-z0-9]", "", w.lower())
+
+
+EVERY_P90, EVERY_FAR, EVERY_SHARE = 0.40, 0.50, 0.08     # see every_caption()
+
+
+def every_caption(mp4, bursts):
+    """How far EVERY caption is from the moment its first word is said. [(caption start, seconds off)] or None.
+
+    31 Dec 2026, Kamay on the first black and white clip: "why are the captions timing ... so bad delayed". The check
+    below passed it: it grades only captions that open right after a pause (21 on that clip) and looks no further than
+    0.6 s, so captions drifting inside his sentences were never seen. The aligner (kt_align) knows where each word
+    sounds, so every caption is graded. None = no aligner here, or the sound refused its answer."""
+    try:
+        import torch  # noqa: F401
+        import kt_align
+    except ImportError:
+        return None
+    words, first = [], []
+    for k, (a, b, text) in enumerate(bursts):
+        ws = text.split()
+        step = max(b - a, 0.05) / max(1, len(ws))
+        for n, w in enumerate(ws):
+            if n == 0:
+                first.append((len(words), a))
+            words.append((round(a + n * step, 3), round(a + (n + 1) * step, 3), w))
+    try:
+        got = kt_align.align(mp4, 0.0, max(b for _a, b, _t in bursts) + 1.0, words, quiet=True, fill=False)
+    except Exception as e:
+        print(f"every-caption check skipped: {type(e).__name__}: {e}")
+        return None
+    if got is words or [w[0] for w in got] == [w[0] for w in words]:
+        return None
+    return [(a, a + LEAD_IN - got[i][0]) for i, a in first if i < len(got)]
 
 
 def check(mp4):
@@ -169,6 +205,20 @@ def check(mp4):
     med = st.median(err)
     p90 = sorted(abs(d) for d in err)[max(0, int(len(err) * 0.9) - 1)]
     ok = abs(med) <= med_max and p90 <= p90_max
+    every = every_caption(mp4, bursts)
+    if every:
+        off = sorted(abs(d) for _a, d in every)
+        e90, far = off[int(len(off) * 0.9)] if len(off) > 9 else off[-1], sum(d > EVERY_FAR for d in off)
+        how += f" [every caption: {len(off)}, worst-10% {e90:.2f}s, {far} over {EVERY_FAR:.1f}s]"
+        # THIS GRADE DECIDES (31 Dec 2026). The pause grade is whisper's guess of which word follows a pause; when it
+        # was wrong, a clip pinned to 0.04 s was "re-timed" by that guess and came out worse than before.
+        ok = e90 <= EVERY_P90 and far <= max(2, EVERY_SHARE * len(off))
+        if not ok:
+            if os.environ.get("SYNC_ANCHORS"):        # the re-time moves each caption by its own measured error
+                try:
+                    json.dump(sorted(every), open(os.environ["SYNC_ANCHORS"], "w"))
+                except OSError:
+                    pass
     # AND NOTHING SPOKEN GOES UNCAPTIONED. 16 Sept 2026: a rule meant to drop a
     # half-syllable deleted five whole seconds of captions from the YWIYC
     # flagship ("...New York City at the Carnegie Deli") and the timing check
@@ -187,12 +237,50 @@ def check(mp4):
     def said(w):
         n = norm(w)
         return bool(n) and not re.match(r"^\s*[\[\(\*]", w) and not re.fullmatch(r"(ha)+h?|(he){2,}h?", n)
+    # A WORD IN THE GAP THAT IS CAPTIONED NEXT DOOR IS NOT UNCAPTIONED (9 Nov 2026).
+    # 41 of 65 refusals in 10 days were this rule, many at "words captioned 100%"
+    # (LIBERACE: 100%, timing worst-10% 0.65s, failed for a 2.2s gap). Whisper's
+    # timestamp for a word sat in the gap while the very same word is on screen in
+    # the caption just before or after it - a timing nuance the timing grade above
+    # already judges. A hole now needs a heard word with NO caption word aligned to
+    # it in the two captions around the gap: deleted captions (YWIYC) and a dropped
+    # "So I..." still fail exactly as before.
+    burst_of = [bi for bi, (_a, _b, text) in enumerate(bursts) for _w in text.split()]
+    # THE SAME WORD, SPELT ANOTHER WAY, IS CAPTIONED (22 Nov 2026). GURU-JO-SO-SELLS-HYPNOSIS failed
+    # with timing median +0.03s, worst-10% 0.42s and 100% of words captioned, for one 1.6 s "hole":
+    # the order map only pairs words spelt identically, so where the clip's second whisper pass hears
+    # "the mess" and the caption reads "a mess", or "$1,000" against "thousand", the heard word has no
+    # pair and counts as unspoken-for. A heard word now also counts as captioned when the captions
+    # just around the gap (the one before it to the two after) hold that word or one within a letter
+    # or two of it. Deleted captions (16 Sept, five whole seconds) and a dropped "So I..." still fail:
+    # those words are in no caption nearby at all.
+    import difflib as _dl
+    _near_words = {}
+    def _words_around(k):
+        if k not in _near_words:
+            _near_words[k] = {norm(w) for bi in range(max(0, k - 1), min(len(bursts), k + 3))
+                              for w in bursts[bi][2].split() if norm(w)}
+        return _near_words[k]
+    def captioned_near(hi, k):
+        ci = h2c.get(hi)
+        if ci is not None and ci < len(burst_of) and burst_of[ci] in (k, k + 1):
+            return True
+        n = norm(heard[hi][2])
+        if not n:
+            return True
+        near = _words_around(k)
+        return n in near or any(_dl.SequenceMatcher(a=n, b=w).ratio() >= 0.8 for w in near if abs(len(w) - len(n)) <= 2)
     holes = []
     for k in range(len(bursts) - 1):
         a, b = bursts[k][1], bursts[k + 1][0]
-        if (b - a > 1.2 and speaking((a + b) / 2)
-                and any(a + 0.1 <= hs < b - 0.1 and said(w) for hs, _he, w in heard)):
-            holes.append((round(a, 1), round(b, 1)))
+        if b - a > 1.2 and speaking((a + b) / 2):
+            # ONE SHORT WORD IS NOT A HOLE (22 Nov 2026): a lone "the" / "a" / "uh" the second pass hears
+            # in a pause is the transcripts disagreeing, not speech left without a caption. A hole is two
+            # uncaptioned words, or one of 4+ letters (the dropped "So I..." of 3 Oct still fails).
+            miss = [norm(w) for hi, (hs, _he, w) in enumerate(heard)
+                    if a + 0.1 <= hs < b - 0.1 and said(w) and not captioned_near(hi, k)]
+            if len(miss) >= 2 or any(len(m) >= 4 for m in miss):
+                holes.append((round(a, 1), round(b, 1)))
     cw = sum(len(t.split()) for _a, _b, t in bursts)
     cover = cw / max(1, len(heard))
     if holes or cover < 0.85:

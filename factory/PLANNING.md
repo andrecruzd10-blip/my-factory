@@ -117,7 +117,7 @@ Instagram is not connected.
 - Length: 45-180 seconds. Value wins over length, but cut the wind-up.
 - **Name the edges in words.** Every clip carries `start_words` (its first 3-5 words, copied exactly from the transcript) and `end_words` (the last 3-5 words of the payoff, copied exactly). The factory finds those words at word level and cuts exactly there, then listens to the finished file to confirm it starts and ends on them. This is how a clip ends on the punchline and not a breath later in someone else's question.
 - `in` / `out` are your best estimate of when those words are spoken (the words are searched within 9 seconds of them). A cue line holds several sentences: `in` is the start of the cue where your first words appear, and `out` is the END time of the cue holding your last words (the time after `-->`). Never use a cue's start time for words spoken inside it.
-- Double-check the ending by reading the next two lines of the transcript: if the next line is the payoff ("They gave me a gift."), your clip isn't finished yet.
+- Double-check the ending by reading the next two lines of the transcript: if the next line is the payoff ("They gave me a gift."), your clip isn't finished yet. A full stop in the transcript is not proof: it wrote "That's what happens to you." where he says "That's what happens to you, whatever external situations or conditions happen, it affects you." (30 Dec 2026). If the next words are whatever / because / which / unless / until, or the sentence reads on, name the later ending. The factory listens for it too (kt_ending.py) and moves or drops an ending he has not finished.
 
 ## Hooks (two short lines)
 - **THE HOOK TEST (3 Nov 2026, Kamay: "the hooks should be perfect and so shocking and emotional

@@ -8,10 +8,33 @@ queued from here, so parallel shards never fight over the manifest.
 
     python factory/build_shard.py <plan> <shard>
 """
-import glob, json, os, shutil, sys
+import glob, json, os, shutil, sys, time
+T0 = time.time()
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.expanduser("~/Kamay"))
+
+
+def exact_captions():
+    """EXACT CAPTION TIMING FOR EVERY MEMBER (31 Dec 2026). kt_align pins each word to the moment it is said, but it needs a
+    speech model this factory never installed: captions ran on guesses, up to 1.6 s off. Installed here, on GitHub's
+    server only (about 2 minutes, free). If it fails, the clip still renders and the old checks judge it."""
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        return
+    import importlib.util, subprocess
+    try:
+        if not (importlib.util.find_spec("torch") and importlib.util.find_spec("torchaudio")):
+            subprocess.run([sys.executable, "-m", "pip", "install", "-q", "torch==2.8.0", "torchaudio==2.8.0", "soundfile",
+                            "--index-url", "https://download.pytorch.org/whl/cpu", "--extra-index-url",
+                            "https://pypi.org/simple"], check=True, timeout=600)
+        subprocess.run([sys.executable, "-c", "import torchaudio; torchaudio.pipelines.WAV2VEC2_ASR_BASE_960H.get_model()"],
+                       check=True, timeout=300)
+        print("captions: exact timing ready", flush=True)
+    except Exception as e:
+        print(f"captions: exact timing not installed ({type(e).__name__}) - normal timing used", flush=True)
+
+
+exact_captions()
 import run_plans as R  # noqa: E402
 from shard import SIZE  # noqa: E402
 
@@ -62,6 +85,14 @@ else:
         hits = [f for f in glob.glob(os.path.join(bdir, f"*_{c['slug']}_*s.mp4")) if "__" not in os.path.basename(f)]
         if not hits:
             continue                                # failed a gate (moved to _failed) or dropped
+        # A LOOK THE MEMBER ASKED FOR (30 Dec 2026, Yaren's sync look): the checked clip made again in it, checked again; any
+        # doubt keeps it as it is. Never started late: this server has 2 hours, and the checked clips must get out.
+        import style_auto
+        look = style_auto.wanted(c, p)
+        if look and time.time() - T0 > 65 * 60:
+            print(f"SYNC LOOK KEPT OFF {os.path.basename(hits[0])}: too little time left on this server", flush=True)
+        elif look:
+            style_auto.upgrade(hits[0], mp4, c, f"{key}_{c['slug']}", look)
         result["clips"].append(c)
         for f in glob.glob(os.path.join(bdir, os.path.basename(hits[0])[:-4] + "*")):
             shutil.copy(f, out)

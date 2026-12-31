@@ -111,6 +111,19 @@ def main():
                     log(f"  note {p['brand']}/{c.get('slug')}: end snapped {float(c['out']):.2f} -> {new_out:.2f}s "
                         f"(after '{c['end_words']}')")
                     c["out"] = new_out
+            # HAS HE FINISHED? (30 Dec 2026) Named or not, an ending inside a running sentence is never built: it runs on
+            # to where he stops, or the clip is dropped. See kt_ending.py.
+            try:
+                import kt_ending
+                fin, fin_words, note = kt_ending.settle(src, float(c["out"]), c.get("end_words"))
+            except Exception as x:
+                fin, fin_words, note = float(c["out"]), c.get("end_words"), f"finished-thought check could not run ({type(x).__name__}: {x})"
+            if fin is None:
+                log(f"  drop {p['brand']}/{c.get('slug')}: he has not finished - {note}")
+                continue
+            if note:
+                log(f"  note {p['brand']}/{c.get('slug')}: {note} ({float(c['out']):.2f} -> {fin:.2f}s)")
+                c["out"], c["end_words"] = fin, fin_words
             v = kt_payoff.verdict(src, float(c["in"]), float(c["out"]))
             # 22 Sept 2026: a planner that NAMED its last words has already chosen
             # the ending by meaning (factory/PLANNING.md); only an advert or
@@ -215,6 +228,17 @@ def main():
                     seen = speaker_in_frame(mp4, opener=bool(plan_c.get("opener")))
             if seen and not seen[0]:
                 log(f"  FAIL {f}: speaker not in the posted frame ({seen[1]})")
+                for side in glob.glob(os.path.splitext(mp4)[0] + "*"):
+                    shutil.move(side, os.path.join(FAILED, os.path.basename(side)))
+                continue
+            # WHO IS TALKING (27 Dec 2026, Yaren): the voice decides; a check that cannot run fails the clip
+            import kt_kevin
+            try:
+                kok, kwhy = kt_kevin.check(mp4)
+            except Exception as e:
+                kok, kwhy = False, f"the voice check could not run ({type(e).__name__}: {e})"
+            if not kok:
+                log(f"  FAIL {f}: {kwhy}")
                 for side in glob.glob(os.path.splitext(mp4)[0] + "*"):
                     shutil.move(side, os.path.join(FAILED, os.path.basename(side)))
                 continue
@@ -342,7 +366,7 @@ _REC = []
 
 
 def kevin_share(mp4, n=8):
-    """(share of sampled frames whose main face is Kevin, frames with a face) or None."""
+    """(share of sampled frames with Kevin's face in them, frames with a face) or None."""
     try:
         import cv2
         import numpy as np
@@ -376,10 +400,14 @@ def kevin_share(mp4, n=8):
         _, found = det.detect(img)
         if found is None or not len(found):
             continue
-        f = max(found, key=lambda r: r[2] * r[3])
-        v = rec.feature(rec.alignCrop(img, f)).flatten()
+        # 27 Dec 2026: any of the faces, not only the biggest - in a split screen Kevin talks beside a larger guest.
+        # Who is talking is settled by his voice (kt_kevin).
+        best = 0.0
+        for f in sorted(found, key=lambda r: -r[2] * r[3])[:4]:
+            v = rec.feature(rec.alignCrop(img, f)).flatten()
+            best = max(best, float(v @ cen / (np.linalg.norm(v) + 1e-9)))
         faces += 1
-        hits += float(v @ cen / (np.linalg.norm(v) + 1e-9)) >= KEVIN_MIN
+        hits += best >= KEVIN_MIN
     return (hits / faces, faces) if faces else None
 
 

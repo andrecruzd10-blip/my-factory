@@ -57,12 +57,11 @@ Go to your repository → **Settings** → **Secrets and variables** → **Actio
 | `DM_AUTO` | `on` |
 | `AUTOPOST` | `on`, when you want posting automatic too |
 
-## 7. Test it (2 min)
-1. From a **second** account (a friend's, or your personal one), comment your keyword, e.g. `KT`, on one of your posts.
-2. In your repository → **Actions** → **post** → **Run workflow**. Or wait up to 20 minutes.
-3. The second account receives your link by DM. Your control panel's **Messages** room shows **1 sent**.
+## 7. Prove it (3 min). Claude does it:
+1. `python3 dm/dm_check.py --cloud`: tests the link, the word, reading comments, messages and sending with your real keys. Nobody gets a message. Claude fixes whatever is red and runs it again.
+2. From a **second** account (a friend's), comment your word on one of your posts. Claude runs `python3 dm/dm_check.py --watch` and tells you the moment the DM goes out. It can land under **Message requests**.
 
-You can't test with your own account: Meta does not let a Page message itself. If nothing arrives, open **Messages** in the panel. It shows Meta's exact error, and Claude fixes it with you.
+Your own account can't be the test: Meta never messages a Page's own account. After this the factory checks itself every 6 hours and emails you if the DMs ever stop.
 
 ## Already using ManyChat or Meta's own auto-replies?
 Keep one system, or people get two DMs. Either turn yours off, or leave `DM_AUTO` off.

@@ -41,6 +41,7 @@ That's it. After that, these words run your factory:
 | `report` | What's winning, what's not, and what to change next week |
 | `post` | Switch on autopilot, one platform at a time |
 | `style` | Change your look: colours, font, capitals, shadow, timing |
+| `sync style` | Optional, off until you ask: words that move with his voice over free footage of what he says, or your own version of it |
 | `teach` | Show it a reel you love, and your next clips learn from it |
 | `update` | Check for the newest kit version now. Your factory also updates itself, and keeps everything that's yours |
 | anything else | Ask for a theme week, a series, a new style. It's your studio. |

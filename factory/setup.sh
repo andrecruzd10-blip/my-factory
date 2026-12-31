@@ -27,7 +27,26 @@ ln -sf /usr/bin/ffmpeg  "$K/bin/ffmpeg"
 ln -sf /usr/bin/ffprobe "$K/bin/ffprobe"
 ln -sf "$(command -v gh)" "$K/bin/gh"
 cp factory/assets/mont_black.ttf factory/assets/yunet.onnx "$K/bin/"
-cp factory/assets/cinema_*.ttf "$K/bin/" 2>/dev/null || true   # the cinema look (kt_render, 1 Nov 2026)
+cp factory/assets/cinema_*.ttf factory/assets/proven_*.ttf "$K/bin/" 2>/dev/null || true   # the cinema look (kt_render, 1 Nov 2026)
+# WHERE CLIPS ARE BUILT, two more tools (kit 1.11.0, 30 Dec 2026; found by Yaren's factory). Here and not in the workflow file,
+# so every member's factory gets them without anybody at a computer.
+# 1. IT MUST BE KEVIN: a guest's own story was posted as "Kevin Trudeau says". His voice and face references ship with the kit,
+#    the two models come from the kit's own "models" release and are checked by fingerprint. Without them no clip is built.
+# 2. EXACT CAPTIONS (kt_align): it was never installed in members' factories, so words ran up to 1 s late. No aligner = the older
+#    anchored times, as before.
+cp factory/assets/kevin_face_refs.npy factory/assets/kevin_voice_ref.npy "$K/bin/"
+if [ "${GITHUB_JOB:-}" = build ] || [ "${KEVIN_TOOLS:-}" = 1 ]; then
+  KIT="$(python3 -c "import json;print(json.load(open('KIT.json')).get('upstream') or 'kamaycampos/affiliate-factory')")"
+  for m in "sface.onnx 0ba9fbfa01b5270c96627c4ef784da859931e02f04419c829e83484087c34e79" "kevin_spk.onnx 00eddc01af58afef93d870df1138e41711619b4b7c1c505b48106ee003daa833"; do
+    set -- $m
+    curl -sfL --retry 5 --retry-delay 5 --max-time 180 -o "$K/bin/$1" "https://github.com/$KIT/releases/download/models/$1" || true
+    echo "$2  $K/bin/$1" | sha256sum -c --quiet || { echo "KEVIN CHECK: $1 did not arrive whole - nothing is built, the next run tries again"; exit 1; }
+  done
+  pip install -q sherpa-onnx
+  { timeout 600 pip install -q torch==2.8.0 torchaudio==2.8.0 soundfile --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple \
+      && timeout 300 python3 -c "import torchaudio; torchaudio.pipelines.WAV2VEC2_ASR_BASE_960H.get_model()" 2>/dev/null \
+      && echo "setup: caption aligner ready"; } || echo "setup: caption aligner NOT installed - anchored times"
+fi
 # Liberation Sans is metrically identical to Arial and free to ship; Apple's
 # Arial file is not ours to publish in a public repository.
 ln -sf /usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf "$K/bin/arial_bold.ttf"
