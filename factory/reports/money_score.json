@@ -1,9 +1,9 @@
 {
- "made_at": "2026-12-30T18:38Z",
+ "made_at": "2026-12-31T00:35Z",
  "days": "all",
- "clips": 14,
+ "clips": 15,
  "dms": 2,
- "dms_per_clip": 0.14,
+ "dms_per_clip": 0.13,
  "clips_with_dms": 2,
  "keywords": {
   "WISH": 2
@@ -32,7 +32,7 @@
     "dms": 1,
     "dms_per_clip": 0.25,
     "clips_with_dms": 1,
-    "dms_per_1k_views": 0.54,
+    "dms_per_1k_views": 0.53,
     "median_ig_views": 132
    },
    {
@@ -64,12 +64,12 @@
    },
    {
     "group": "goals, asking, wishes",
-    "clips": 4,
+    "clips": 5,
     "dms": 0,
     "dms_per_clip": 0.0,
     "clips_with_dms": 0,
     "dms_per_1k_views": 0.0,
-    "median_ig_views": 73
+    "median_ig_views": 14
    }
   ],
   "opener": [
@@ -84,12 +84,12 @@
    },
    {
     "group": "other",
-    "clips": 6,
+    "clips": 7,
     "dms": 1,
-    "dms_per_clip": 0.17,
+    "dms_per_clip": 0.14,
     "clips_with_dms": 1,
     "dms_per_1k_views": 0.47,
-    "median_ig_views": 130
+    "median_ig_views": 122
    },
    {
     "group": "how to",
@@ -116,7 +116,7 @@
     "dms_per_clip": 0.0,
     "clips_with_dms": 0,
     "dms_per_1k_views": 0.0,
-    "median_ig_views": 75
+    "median_ig_views": 76
    },
    {
     "group": "what",
@@ -135,17 +135,8 @@
     "dms": 2,
     "dms_per_clip": 0.2,
     "clips_with_dms": 2,
-    "dms_per_1k_views": 0.78,
+    "dms_per_1k_views": 0.77,
     "median_ig_views": 138
-   },
-   {
-    "group": "under 45 s",
-    "clips": 1,
-    "dms": 0,
-    "dms_per_clip": 0.0,
-    "clips_with_dms": 0,
-    "dms_per_1k_views": 0.0,
-    "median_ig_views": 134
    },
    {
     "group": "90 s and up",
@@ -157,13 +148,22 @@
     "median_ig_views": 121
    },
    {
+    "group": "under 45 s",
+    "clips": 2,
+    "dms": 0,
+    "dms_per_clip": 0.0,
+    "clips_with_dms": 0,
+    "dms_per_1k_views": 0.0,
+    "median_ig_views": 67
+   },
+   {
     "group": "60-89 s",
     "clips": 2,
     "dms": 0,
     "dms_per_clip": 0.0,
     "clips_with_dms": 0,
     "dms_per_1k_views": 0.0,
-    "median_ig_views": 10
+    "median_ig_views": 11
    }
   ],
   "skip_b": [
@@ -187,12 +187,12 @@
    },
    {
     "group": "skip over 60%",
-    "clips": 3,
+    "clips": 4,
     "dms": 0,
     "dms_per_clip": 0.0,
     "clips_with_dms": 0,
     "dms_per_1k_views": 0.0,
-    "median_ig_views": 121
+    "median_ig_views": 82
    },
    {
     "group": "unknown",
@@ -206,13 +206,13 @@
   ]
  },
  "platform_views": {
-  "instagram": 2845,
+  "instagram": 2891,
   "youtube": 0,
-  "facebook": 468,
+  "facebook": 481,
   "tiktok": 0
  },
  "last_7_days": {
-  "clips": 13,
+  "clips": 14,
   "dms": 1
  },
  "winners": [],
@@ -236,10 +236,18 @@
   {
    "file": "KT_WEALTH5/01_NEVER-TELL-YOUR-DREAMS-TO-OTHERS_81s.mp4",
    "hook": "Never tell your dreams to other people",
-   "ig_views": 13,
-   "skip": 75,
+   "ig_views": 14,
+   "skip": 66.7,
    "len": 81,
    "topic": "goals, asking, wishes"
+  },
+  {
+   "file": "KT_THE5/01_HOW-TO-ESCAPE-THE-AMERICAN-RAT-RACE_54s.mp4",
+   "hook": "How to escape the American rat race",
+   "ig_views": 44,
+   "skip": 63.9,
+   "len": 54,
+   "topic": "other"
   },
   {
    "file": "KT_HABITS2/01_THE-BRAIN-ADDICTED-TO-FAILURE-HABITS_95s.mp4",
@@ -256,14 +264,6 @@
    "skip": 58.7,
    "len": 56,
    "topic": "rich people habits"
-  },
-  {
-   "file": "KT_TODAY/01_THE-ONLY-THING-TO-FOCUS-ON_41s.mp4",
-   "hook": "The only thing you should focus on is today",
-   "ig_views": 134,
-   "skip": 62.5,
-   "len": 41,
-   "topic": "goals, asking, wishes"
   }
  ]
 }
