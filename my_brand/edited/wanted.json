@@ -1,6 +1,9 @@
 {
-"clips": 1,
+"clips": 2,
 "miss": {
+"don't": 3,
+"truth": 2,
+"both": 2,
 "example": 1,
 "read": 1,
 "copy": 1,
@@ -32,13 +35,36 @@
 "becomes": 1,
 "number": 1,
 "bodybuilding": 1,
-"fourth": 1
+"fourth": 1,
+"true": 1,
+"believe": 1,
+"less": 1,
+"smart": 1,
+"helpless": 1,
+"powerless": 1,
+"control": 1,
+"infinite": 1,
+"unlimited": 1,
+"creative": 1,
+"create": 1,
+"reality": 1,
+"choose": 1,
+"dwells": 1,
+"within": 1,
+"improve": 1,
+"standard": 1,
+"living": 1,
+"quality": 1,
+"trance": 1,
+"lives": 1
 },
 "used": {
 "bank": 2,
+"bolt": 2,
 "pen": 1,
 "down": 1,
 "bills": 1,
-"trophy": 1
+"trophy": 1,
+"bulb": 1
 }
 }
