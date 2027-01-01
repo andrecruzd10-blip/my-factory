@@ -539,12 +539,26 @@
    "caption": "Comment \"WISH\" and I'll send you Kevin Trudeau's free manifesting training.\n\nKevin Trudeau shares a classic lesson passed down from master negotiator Herb Cohen, author of You Can Negotiate Anything.\n\nHerb revealed that the ultimate leverage in any business deal is simple: you must care, but not that much. Detachment from the final outcome gives you total control in high-stakes situations.\n\nCan you stay detached when closing your next big deal?\n\n#kevintrudeau #negotiation #businessadvice #mindset #wealthmindset #wish",
    "hook": "The secret to negotiation",
    "bytes": 34083904,
-   "done": false,
-   "status": {},
+   "done": true,
+   "status": {
+    "facebook": "posted",
+    "tiktok": "posted",
+    "instagram": "posted"
+   },
    "scheduled_at": "2027-01-01T17:17",
    "cta_keyword": "WISH",
    "cta_variant": 0,
-   "cta_kind": "offer"
+   "cta_kind": "offer",
+   "posting": false,
+   "links": {
+    "facebook": "https://facebook.com/reel/2110844950325372/",
+    "tiktok": "https://tiktok.com/@the.success.mindsett/video/7725983747069299986",
+    "instagram": "https://www.instagram.com/reel/Dhq-f-qoHZI/"
+   },
+   "caption_at_post": "Comment \"WISH\" and I'll send you Kevin Trudeau's free manifesting training.\n\nKevin Trudeau shares a classic lesson passed down from master negotiator Herb Cohen, author of You Can Negotiate Anything.\n\nHerb revealed that the ultimate leverage in any business deal is simple: you must care, but not that much. Detachment from the final outcome gives you total control in high-stakes situations.\n\nCan you stay detached when closing your next big deal?\n\n#kevintrudeau #negotiation #businessadvice #mindset #wealthmindset #wish",
+   "posted_at": "2027-01-01T17:25",
+   "tiktok_buffer_at": "2027-01-01T23:25",
+   "tiktok_done": true
   },
   {
    "file": "KT_HABITS4/01_HOW-TO-SET-GOALS-AND-ATTRACT-SUCCESS_47s.mp4",
