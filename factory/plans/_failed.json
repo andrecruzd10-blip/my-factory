@@ -1138,6 +1138,41 @@
    "hook": [
     "The formula that never fails"
    ]
+  },
+  "ep_v6p4et6/BILL-GATES-ON-LUCK-AND-SUCCESS": {
+   "plan": "ep_v6p4et6",
+   "source": "v6p4et6.mp4",
+   "brand": "KT_LUCK2",
+   "tries": 1,
+   "why": [
+    "no clip came out of the render"
+   ],
+   "slug": "BILL-GATES-ON-LUCK-AND-SUCCESS",
+   "in": 332.2,
+   "out": 429.24,
+   "start_words": "All these successful people say",
+   "end_words": "same place I was.\"",
+   "hook": [
+    "The secret to success is luck"
+   ]
+  },
+  "ep_v6rjcpv/THE-SECRET-TO-MANIFESTING-FASTER": {
+   "plan": "ep_v6rjcpv",
+   "source": "v6rjcpv.mp4",
+   "brand": "KT_FREQUENCY2",
+   "tries": 1,
+   "why": [
+    "drop KT_FREQUENCY2/THE-SECRET-TO-MANIFESTING-FASTER: he has not finished - he does not stop there (0.20 s before the next word)"
+   ],
+   "slug": "THE-SECRET-TO-MANIFESTING-FASTER",
+   "in": 0.0,
+   "out": 71.68,
+   "start_words": "Rich people, people that are",
+   "end_words": "the top, karmic management.",
+   "hook": [
+    "The secret to manifesting",
+    "quicker and easier"
+   ]
   }
  },
  "attempts": {
@@ -1168,7 +1203,7 @@
   "ep_v779sqa": 2,
   "ep_v75wjxi_p2": 2,
   "ep_v6x6fvg": 2,
-  "ep_v6p4et6": 1,
-  "ep_v6rjcpv": 1
+  "ep_v6p4et6": 2,
+  "ep_v6rjcpv": 2
  }
 }
