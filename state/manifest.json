@@ -1115,7 +1115,11 @@
    "hook": "There are 40 points in the money algorithm",
    "bytes": 84826142,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2027-01-15T12:03",
+   "cta_keyword": "WISH",
+   "cta_variant": 2,
+   "cta_kind": "question"
   },
   {
    "file": "KT_MANIFESTING/02_THE-100000-A-WEEK-GOAL_78s.mp4",
@@ -1123,7 +1127,11 @@
    "hook": "How to have 100,000 a week",
    "bytes": 90939805,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2027-01-14T10:58",
+   "cta_keyword": "WISH",
+   "cta_variant": 0,
+   "cta_kind": "offer"
   },
   {
    "file": "KT_THE16/01_MONEY-IS-A-RENEWABLE-RESOURCE_60s.mp4",
@@ -1131,7 +1139,11 @@
    "hook": "The rich understand money is renewable",
    "bytes": 56423428,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2027-01-14T17:19",
+   "cta_keyword": "WISH",
+   "cta_variant": 1,
+   "cta_kind": "offer"
   },
   {
    "file": "KT_THE16/02_WALT-DISNEY-OSWALD-THE-RABBIT_62s.mp4",
@@ -1139,7 +1151,11 @@
    "hook": "You have the ability to create money anytime",
    "bytes": 54962746,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2027-01-15T17:24",
+   "cta_keyword": "WISH",
+   "cta_variant": 3,
+   "cta_kind": "offer"
   }
  ]
 }
