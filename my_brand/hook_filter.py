@@ -42,7 +42,7 @@ def sensitive(*parts):
 # emergency clips (made with no AI: his raw words pasted, often the interviewer's, with "Would you try this?") wait.
 _CLAIM = re.compile(r"\b(fraud\w*|scam\w*|roth|ira|401k|taxes|tax|insider|senators?|congress|get rich|"
                     r"(make|making|earn|earning|made)( over| more than)? (a |an )?\$?\d[\d,.]*|(make|making|earn|earning)( over)? a (million|billion)|"
-                    r"make all my money)\b", re.I)
+                    r"\$?\d[\d,.]*( thousand| million)?( dollars)? (a|per|every) (day|week|month|year)|make all my money)\b", re.I)
 SPARE_QUEUE = 10
 
 
