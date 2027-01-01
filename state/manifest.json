@@ -737,7 +737,7 @@
    "bytes": 80807293,
    "done": false,
    "status": {},
-   "scheduled_at": "2027-01-10T16:50",
+   "scheduled_at": "2027-01-07T11:46",
    "cta_keyword": "WISH",
    "cta_variant": 6,
    "cta_kind": "offer"
@@ -788,7 +788,7 @@
    "bytes": 118840754,
    "done": false,
    "status": {},
-   "scheduled_at": "2027-01-10T10:57",
+   "scheduled_at": "2027-01-03T11:26",
    "cta_keyword": "WISH",
    "cta_variant": 5,
    "cta_kind": "question"
@@ -800,7 +800,7 @@
    "bytes": 34267678,
    "done": false,
    "status": {},
-   "scheduled_at": "2027-01-11T18:02",
+   "scheduled_at": "2027-01-08T11:48",
    "cta_keyword": "WISH",
    "cta_variant": 0,
    "cta_kind": "offer"
@@ -838,7 +838,7 @@
    "bytes": 73773191,
    "done": false,
    "status": {},
-   "scheduled_at": "2027-01-13T11:15",
+   "scheduled_at": "2027-01-08T16:59",
    "cta_keyword": "WISH",
    "cta_variant": 3,
    "cta_kind": "offer"
@@ -876,7 +876,7 @@
    "bytes": 43251469,
    "done": false,
    "status": {},
-   "scheduled_at": "2027-01-14T10:58",
+   "scheduled_at": "2027-01-09T10:58",
    "cta_keyword": "WISH",
    "cta_variant": 1,
    "cta_kind": "offer"
@@ -888,7 +888,7 @@
    "bytes": 37182112,
    "done": false,
    "status": {},
-   "scheduled_at": "2027-01-17T11:32",
+   "scheduled_at": "2027-01-09T18:10",
    "cta_keyword": "WISH",
    "cta_variant": 7,
    "cta_kind": "offer"
@@ -965,7 +965,7 @@
    "bytes": 56014229,
    "done": false,
    "status": {},
-   "scheduled_at": "2027-01-17T18:00",
+   "scheduled_at": "2027-01-10T10:57",
    "cta_keyword": "WISH",
    "cta_variant": 0,
    "cta_kind": "offer"
@@ -977,7 +977,7 @@
    "bytes": 75089134,
    "done": false,
    "status": {},
-   "scheduled_at": "2027-01-18T11:55",
+   "scheduled_at": "2027-01-10T16:50",
    "cta_keyword": "WISH",
    "cta_variant": 1,
    "cta_kind": "offer"
@@ -1028,7 +1028,7 @@
    "bytes": 75562652,
    "done": false,
    "status": {},
-   "scheduled_at": "2027-01-20T18:09",
+   "scheduled_at": "2027-01-11T18:02",
    "cta_keyword": "WISH",
    "cta_variant": 1,
    "cta_kind": "offer"
@@ -1040,7 +1040,7 @@
    "bytes": 70623485,
    "done": false,
    "status": {},
-   "scheduled_at": "2027-01-21T17:36",
+   "scheduled_at": "2027-01-12T11:36",
    "cta_keyword": "WISH",
    "cta_variant": 3,
    "cta_kind": "offer"
@@ -1052,7 +1052,7 @@
    "bytes": 58881309,
    "done": false,
    "status": {},
-   "scheduled_at": "2027-01-20T11:17",
+   "scheduled_at": "2027-01-11T11:48",
    "cta_keyword": "WISH",
    "cta_variant": 0,
    "cta_kind": "offer"
