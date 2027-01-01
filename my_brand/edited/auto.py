@@ -132,6 +132,9 @@ def layout(c, hit):
 
 def film(hook):
     import soundfile as sf
+    if len(hook) == 1 and len(hook[0].split()) > 2:            # one long line would be tiny: two even ones
+        q = hook[0].split(); k = min(range(1, len(q)), key=lambda k: abs(len(" ".join(q[:k])) - len(" ".join(q[k:])))); hook = [" ".join(q[:k]), " ".join(q[k:])]
+    hook = [h[0].upper() + h[1:] if not i else h for i, h in enumerate(hook)]
     w = json.load(open("words.json")); w = [[re.sub("'", "\u2019", t), s] for t, s in w if re.search(r"[A-Za-z0-9]", t)]
     if len(w) < 40: raise Keep("too few words heard")
     au, sr = sf.read("raw16.wav"); end = len(au) / sr
@@ -181,7 +184,7 @@ def film(hook):
         else:
             s["bg"] = "navy" if not out or out[-1]["bg"] != "navy" else "cream"
         if kind != "draw" and out: sfx.append([round(a, 2), "whoosh"])
-        if first: s["hook"] = hook; s["text"] = []
+        if first: s["hook"] = hook; s["text"] = [t for t in s["text"] if T(t["a"]) - t0 > 2.2]
         out.append(s); i = j
     kev = [s for s in out if s["kind"] == "kevin"]
     share = sum(T(s["b"]) - T(s["a"]) for s in kev) / T(last)
