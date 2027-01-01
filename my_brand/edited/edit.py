@@ -10,6 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 MODELS = os.environ.get("EDIT_MODELS", "/tmp/edit_models")
 ASR = "sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8"
 X0, X1 = 330, 1670
+CRF = os.environ.get("EDIT_CRF", "18")
 
 
 def model(name, url, tar=False):
@@ -65,7 +66,7 @@ def film():
 def matte(boxes):
     import cv2, onnxruntime as ort
     m = model("rvm.onnx", "https://github.com/PeterL1n/RobustVideoMatting/releases/download/v1.0.0/rvm_mobilenetv3_fp32.onnx")
-    F0 = film()[0]; ranges = F0["kevin"]; crop0 = F0.get("crop"); crops = F0.get("crops")
+    F0 = film()[0]; ranges = F0["kevin"]; crop0 = F0.get("crop"); crops = F0.get("crops"); solid = F0.get("solid")
     o = ort.SessionOptions(); o.intra_op_num_threads = 2; s = ort.InferenceSession(m, o, providers=["CPUExecutionProvider"])
     M = np.zeros((1080, 1920), np.float32)
     for b in boxes: x0, y0, x1, y1 = map(int, b.split(",")); cv2.rectangle(M, (x0, y0), (x1, y1), 1, -1)
@@ -84,6 +85,11 @@ def matte(boxes):
         at = next((i for i, (a, b) in enumerate(ranges) if a <= t <= b), None)
         if at is None: at = next(i for i, (a, b) in enumerate(ranges) if a - .4 <= t <= b)
         crop = crops[at] if crops else crop0
+        if solid and solid[at]:
+            if ranges[at][0] - .05 <= t <= ranges[at][1]:
+                f = c.retrieve()[1]; x, y, w, h = crop
+                cv2.imwrite(f"k/{n // step:05d}.webp", cv2.resize(f[y:y + h, x:x + w], (760, 760), interpolation=cv2.INTER_AREA if h > 760 else cv2.INTER_CUBIC), [cv2.IMWRITE_WEBP_QUALITY, 88]); done += 1
+            prev = False; last = at; continue
         if not prev or (crops and at != last): r = zero()
         last = at
         prev = True; f = c.retrieve()[1]
@@ -151,7 +157,7 @@ def sound(F, dur):
 
 def part(a, b, o):
     f = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "image2pipe", "-framerate", "30", "-c:v", "mjpeg", "-i", "-", "-vf",
-        "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-threads", "1",
+        "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", "-crf", CRF, "-preset", "veryfast", "-threads", "1",
         "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", o + ".t.mp4"], stdin=subprocess.PIPE)
     with Page() as g:
         for i in range(a, b): f.stdin.write(base64.b64decode(g.evaluate(f"frame({i / 30})")))
@@ -160,7 +166,7 @@ def part(a, b, o):
 
 def render(name):
     F, dur = film(); sound(F, dur); n = round(dur * 30); h = n // 2
-    ps = [subprocess.Popen([sys.executable, os.path.abspath(__file__), "part", str(a), str(b), o]) for a, b, o in ((0, h, "A.mp4"), (h, n, "B.mp4"))]
+    ps = [subprocess.Popen([sys.executable, os.path.abspath(__file__), "part", str(a), str(b), o], env=dict(os.environ, EDIT_CRF=CRF)) for a, b, o in ((0, h, "A.mp4"), (h, n, "B.mp4"))]
     assert all(p.wait() == 0 for p in ps)
     open("l.txt", "w").write("file A.mp4\nfile B.mp4\n")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-i", "l.txt", "-i", "mix.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", name], check=True)

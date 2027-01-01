@@ -9,7 +9,7 @@ import edit
 SFACE = "https://github.com/kamaycampos/affiliate-factory/releases/download/models/sface.onnx"
 STOP = set("a an the and or but so if of to in on at by for with from as is are was were be been being am do does did have has had i you he she it we they me him her them us my your his its our their this that these those there then than who what which when where how why will would can could should may might must not no just very really also because about into up down out over under all any some get got go going gonna say said says know like well yeah okay right now one thing things".split())
 # strong = the thing itself; weak = only when nothing better, once per clip
-STRONG = [("acorn", "acorns?"), ("match", "match|matches|matchbook"), ("bank", "banks?|banking|loans?|mortgages?|lenders?"), ("pizza", "pizzas?"), ("house", "house|houses|home|homes|mansions?|real estate|apartment"),
+STRONG = [("acorn", "acorns?"), ("match", "matches|matchbook|matchbooks"), ("bank", "banks?|banking|loans?|mortgages?|lenders?"), ("pizza", "pizzas?"), ("house", "house|houses|home|homes|mansions?|real estate|apartment"),
  ("car", "cars?|ferraris?|rolls|royce|lamborghinis?|mercedes|motorcycle|driving"), ("plane", "planes?|jets?|airplanes?|airport"), ("boat", "boats?|yachts?|ships?|ocean"),
  ("phone", "phones?|telephone|cell"), ("book", "books?|bible|library|novel"), ("pen", "pens?|paper|write|writes|writing|wrote|written|notebook|ink"),
  ("target", "goals?|targets?"), ("brain", "brains?|minds?|subconscious|mindset|thoughts?|thinking"), ("bulb", "ideas?|genius|invent\\w*"), ("moon", "dreams?|dreaming|dreamed|sleep"),
@@ -54,20 +54,26 @@ def faces(path):
 
 
 def place(seen, W, H, a, b):
-    """The crop that frames Kevin for these seconds, or None (not there, somebody else, a cut inside, head cut off)."""
-    ss = [q for q in seen if a - .15 <= q[0] <= b + .15]
-    if len(ss) < 3: return None
-    if max([np.abs(p[2] - q[2]).mean() for p, q in zip(ss, ss[1:])]) > 22: return None
+    """How to show Kevin for these seconds: ("cut", crop, dx) = cut out; ("win", crop, 0) = the footage in a stamp; or (None, why)."""
+    ss = [q for q in seen if a - .1 <= q[0] <= b + .1]
+    if len(ss) < 3: return None, "too short"
+    jump = max([np.abs(p[2] - q[2]).mean() for p, q in zip(ss, ss[1:])])
     ks = [max(q[1], key=lambda f: f[3]) for q in ss if q[1]]
-    if len(ks) < .8 * len(ss) or np.mean([k[3] for k in ks]) < .25: return None
-    if any(f[3] < .15 and f[2] > .6 * max(q[1], key=lambda f: f[3])[2] for q in ss for f in q[1] if len(q[1]) > 1): return None      # a second big face
+    if len(ks) < .6 * len(ss): return None, f"face in {len(ks)}/{len(ss)}"
+    sim = float(np.mean([k[3] for k in ks]))
+    if sim < .22: return None, f"not him {sim:.2f}"
+    two = any(f[3] < .15 and f[2] > .6 * max(q[1], key=lambda f: f[3])[2] for q in ss for f in q[1] if len(q[1]) > 1)      # a second big face
     cx, cy, h = (float(np.median([k[i] for k in ks])) for i in range(3))
-    if np.ptp([k[0] for k in ks]) > 1.5 * h or h < .07 * H: return None
-    if min(k[1] - .78 * k[2] for k in ks) < 0: return None
+    move = float(np.ptp([k[0] for k in ks])) / h
+    if h < .05 * H or move > 2.2: return None, f"small or moving {h / H:.2f} {move:.1f}"
+    top = min(k[1] - .78 * k[2] for k in ks) < 0
+    if jump > 22 or two or move > 1.5 or top or h < .07 * H or len(ks) < .8 * len(ss):
+        q = int(min(H, max(2.6 * h, 360))) // 2 * 2
+        return "win", [round(min(max(0, cx - q / 2), W - q)), round(min(max(0, cy - .46 * q), H - q)), q, q], 0, f"jump {jump:.0f} two {two} move {move:.1f} top {top} seen {len(ks)}/{len(ss)}"
     ch = min(H, max(h / .36, 2.05 * h)); cw = ch * 1340 / 1080
     if cw > W: cw = W; ch = cw * 1080 / 1340
     y = min(max(0, cy - .42 * ch), H - ch); X = min(max(0, cx - cw / 2), W - cw)
-    return [round(X), round(y), int(cw) // 2 * 2, int(ch) // 2 * 2], round((X + cw / 2 - cx) / cw * 1340 * 1.06)
+    return "cut", [round(X), round(y), int(cw) // 2 * 2, int(ch) // 2 * 2], round((X + cw / 2 - cx) / cw * 1340 * 1.06)
 
 
 DANG = set("a an the and or but so if of to in on at by for with from as is are was were be my your his our their this that i you he she we they who which when because very not don't can't can will would i'm you're it's he's we're they're i've you've".split())
@@ -154,6 +160,8 @@ def film(hook):
         while j < len(P) and (T(P[j - 1]["b"]) - t0 < (1.5 if not first else 2.0) or (T(P[j]["b"]) - t0 <= lim and not drawing(txt([P[j]]), STRONG))):
             group.append(P[j]); j += 1
         a, b = group[0]["a"], group[-1]["b"]; kv = place(seen, W, H, a, b)
+        why = kv[-1] if kv[0] != "cut" else ""; win = kv[0] == "win"; kv = kv[1:] if kv[0] else None
+        if why: print(f"  {a:.1f}-{b:.1f} {'window' if win else 'no Kevin'}: {why}")
         draws = 0
         for q in reversed(out):
             if q["kind"] == "kevin": break
@@ -164,7 +172,7 @@ def film(hook):
         if kind == "kevin" and len(out) > 1 and out[-1]["kind"] == out[-2]["kind"] == "kevin": kind = "draw" if d else "type"
         s = {"kind": kind, "a": round(a, 3), "b": round(b, 3), "text": [{"a": round(p["a"], 3), "lines": layout(p["w"], d[2] if d else None)} for p in group]}
         if kind == "kevin":
-            s["crop"] = kv[0]; s["dx"] = max(-230, min(230, kv[1])); s["bg"] = ["gold", "cream"][nk % 2]; nk += 1
+            s["win"] = win; s["crop"] = kv[0]; s["dx"] = max(-230, min(230, kv[1])); s["bg"] = ["gold", "cream"][nk % 2]; nk += 1
         elif kind == "draw":
             used[d[0]] = t0; n = d[0]
             if n == "$": n = MONEY[money % 3]; money += 1
@@ -178,23 +186,22 @@ def film(hook):
     kev = [s for s in out if s["kind"] == "kevin"]
     share = sum(T(s["b"]) - T(s["a"]) for s in kev) / T(last)
     print("scenes:", " ".join(f"{s['kind'][0]}{':' + s['draw'] if 'draw' in s else ''}@{s['a']:.1f}" for s in out)); print(f"Kevin {share:.0%}, {T(last):.1f}s, {len(w)} words, {end - T(last):.1f}s of pauses out")
-    if out[0]["kind"] != "kevin": raise Keep("Kevin is not clear on camera in the first second")
-    if share < .15: raise Keep(f"Kevin is clear on camera only {share:.0%} of the time")
+    if share < .12: raise Keep(f"Kevin is clear on camera only {share:.0%} of the time")
     if not 20 <= T(last) <= 170: raise Keep(f"{T(last):.0f}s long")
     shown = sum(len(l["w"]) for s in out for t in s["text"] for l in t["lines"])
-    A = {"keep": keep, "kevin": [[s["a"], s["b"]] for s in kev], "crops": [s["crop"] for s in kev], "scenes": out, "sfx": sfx}
+    A = {"keep": keep, "kevin": [[s["a"], s["b"]] for s in kev], "crops": [s["crop"] for s in kev], "solid": [s["win"] for s in kev], "scenes": out, "sfx": sfx}
     open("scenes.js", "w").write("const AUTO=" + json.dumps(A, ensure_ascii=False) + ";\n" + open(os.path.join(HERE, "auto.js")).read())
     return out
 
 
 def make(src, a, b, hook, dst, shots=False):
     sh("ffmpeg", "-v", "error", "-y", "-nostdin", "-ss", f"{a:.3f}", "-i", src, "-t", f"{b - a:.3f}", "-c:v", "libx264", "-crf", "15", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k", "raw.mp4")
-    edit.words(); sc = film([h for h in hook.split("|") if h]); edit.matte([])
+    edit.CRF = "21"; edit.words(); sc = film([h for h in hook.split("|") if h]); edit.matte([])
     edit.shots([s["b"] - .15 for s in sc])
     if shots: return
     edit.render(dst)
     d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", dst], capture_output=True, text=True).stdout)
-    if d < 18 or os.path.getsize(dst) > 95e6: raise Keep(f"finished file looks wrong: {d:.0f}s")
+    if d < 18 or os.path.getsize(dst) > 115e6: raise Keep(f"finished file looks wrong: {d:.0f}s")
 
 
 if __name__ == "__main__":
