@@ -1173,6 +1173,40 @@
     "The secret to manifesting",
     "quicker and easier"
    ]
+  },
+  "ep_v6mpcxl/BILL-GATES-AND-THE-SECRET-TO-SUCCESS": {
+   "plan": "ep_v6mpcxl",
+   "source": "v6mpcxl.mp4",
+   "brand": "KT_LUCK3",
+   "tries": 1,
+   "why": [
+    "drop KT_LUCK3/BILL-GATES-AND-THE-SECRET-TO-SUCCESS: hook - 857px wide at 44px - over the 780px safe zone, will be cut off on a phone"
+   ],
+   "slug": "BILL-GATES-AND-THE-SECRET-TO-SUCCESS",
+   "in": 1816.72,
+   "out": 1947.28,
+   "start_words": "Bill what is the secret",
+   "end_words": "universe shut you off",
+   "hook": [
+    "The secret to luck and success"
+   ]
+  },
+  "ep_v6mpcxl/THE-MATCHBOX-AND-DEPTH-OF-VISION": {
+   "plan": "ep_v6mpcxl",
+   "source": "v6mpcxl.mp4",
+   "brand": "KT_LUCK3",
+   "tries": 1,
+   "why": [
+    "drop KT_LUCK3/THE-MATCHBOX-AND-DEPTH-OF-VISION: hook - 830px wide at 44px - over the 780px safe zone, will be cut off on a phone"
+   ],
+   "slug": "THE-MATCHBOX-AND-DEPTH-OF-VISION",
+   "in": 2100.72,
+   "out": 2177.6,
+   "start_words": "you need to expand your",
+   "end_words": "growing your imagination",
+   "hook": [
+    "You need to expand your mind"
+   ]
   }
  },
  "attempts": {
@@ -1205,6 +1239,8 @@
   "ep_v6x6fvg": 2,
   "ep_v6p4et6": 2,
   "ep_v6rjcpv": 2,
-  "ep_v6mpcxl": 1
+  "ep_v6mpcxl": 2,
+  "ep_v5ky2q7": 1,
+  "ep_v73yyiw_p5": 1
  }
 }
