@@ -65,7 +65,7 @@ def film():
 def matte(boxes):
     import cv2, onnxruntime as ort
     m = model("rvm.onnx", "https://github.com/PeterL1n/RobustVideoMatting/releases/download/v1.0.0/rvm_mobilenetv3_fp32.onnx")
-    F0 = film()[0]; ranges = F0["kevin"]; crop = F0.get("crop")
+    F0 = film()[0]; ranges = F0["kevin"]; crop0 = F0.get("crop"); crops = F0.get("crops")
     o = ort.SessionOptions(); o.intra_op_num_threads = 2; s = ort.InferenceSession(m, o, providers=["CPUExecutionProvider"])
     M = np.zeros((1080, 1920), np.float32)
     for b in boxes: x0, y0, x1, y1 = map(int, b.split(",")); cv2.rectangle(M, (x0, y0), (x1, y1), 1, -1)
@@ -75,21 +75,27 @@ def matte(boxes):
     for f in glob.glob("k/*.webp"): os.remove(f)
     json.dump(fps / step, open("k/fps.json", "w"))
     zero = lambda: [np.zeros([1, 1, 1, 1], np.float32)] * 4
-    n, r, prev, done = -1, zero(), False, 0
+    n, r, prev, done, last = -1, zero(), False, 0, None
     while c.grab():
         n += 1; t = n / fps
         if t > max(b for _, b in ranges): break
         if n % step: continue
         if not any(a - .4 <= t <= b for a, b in ranges): prev = False; continue
-        if not prev: r = zero()
+        at = next((i for i, (a, b) in enumerate(ranges) if a <= t <= b), None)
+        if at is None: at = next(i for i, (a, b) in enumerate(ranges) if a - .4 <= t <= b)
+        crop = crops[at] if crops else crop0
+        if not prev or (crops and at != last): r = zero()
+        last = at
         prev = True; f = c.retrieve()[1]
         if crop: x, y, w, h = crop; f = cv2.copyMakeBorder(cv2.resize(f[y:y + h, x:x + w], (X1 - X0, 1080), interpolation=cv2.INTER_AREA), 0, 0, X0, 1920 - X1, cv2.BORDER_REPLICATE)
         if f.shape[:2] != (1080, 1920): f = cv2.resize(f, (1920, 1080), interpolation=cv2.INTER_CUBIC)
+        if crop: f = f[:, X0 - 10:X1 + 10]
         x = cv2.cvtColor(f, cv2.COLOR_BGR2RGB).astype(np.float32).transpose(2, 0, 1)[None] / 255
         fg, a, *r = s.run(None, {"src": x, "r1i": r[0], "r2i": r[1], "r3i": r[2], "r4i": r[3], "downsample_ratio": np.array([.35], np.float32)})
         if not any(p - .05 <= t <= q for p, q in ranges): continue
-        A = np.clip((a[0, 0] - .06) / .88, 0, 1)[:, X0:X1, None]
-        F = fg[0].transpose(1, 2, 0)[:, X0:X1, ::-1] * 255 * (1 - M) + f[:, X0:X1] * M
+        L = 10 if crop else X0; R = L + X1 - X0
+        A = np.clip((a[0, 0] - .06) / .88, 0, 1)[:, L:R, None]
+        F = fg[0].transpose(1, 2, 0)[:, L:R, ::-1] * 255 * (1 - M) + f[:, L:R] * M
         F = np.clip((F - 128) * 1.07 + 134, 0, 255)
         cv2.imwrite(f"k/{n // step:05d}.webp", np.dstack([F, np.maximum(A, M) * 255]).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 90]); done += 1
     print(done, "frames at", round(fps / step, 2))
