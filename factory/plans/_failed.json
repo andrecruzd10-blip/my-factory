@@ -1067,6 +1067,77 @@
     "You can't take away",
     "my ability to create"
    ]
+  },
+  "ep_v6qh3hy/WHAT-BECOMING-A-MILLIONAIRE-REALLY-MEANS": {
+   "plan": "ep_v6qh3hy",
+   "source": "v6qh3hy.mp4",
+   "brand": "KT_MINDSET9",
+   "tries": 1,
+   "why": [
+    "NOT QUEUED** `01_WHAT-BECOMING-A-MILLIONAIRE-REALLY-MEANS_65s.mp4` - opens mid-sentence on \"how to make\""
+   ],
+   "slug": "WHAT-BECOMING-A-MILLIONAIRE-REALLY-MEANS",
+   "in": 0.0,
+   "out": 65.12,
+   "start_words": "How to make your first million.",
+   "end_words": "you're a millionaire.",
+   "hook": [
+    "How to make",
+    "your first million"
+   ]
+  },
+  "ep_v6x6fvg/THE-RICH-POWER-BROKERS-BEHIND-SCENES": {
+   "plan": "ep_v6x6fvg",
+   "source": "v6x6fvg.mp4",
+   "brand": "KT_KEVIN4",
+   "tries": 1,
+   "why": [
+    "no clip came out of the render"
+   ],
+   "slug": "THE-RICH-POWER-BROKERS-BEHIND-SCENES",
+   "in": 320.0,
+   "out": 376.0,
+   "start_words": "The people in the Brotherhood",
+   "end_words": "principles of those organizations.",
+   "hook": [
+    "The real power brokers",
+    "behind the scenes"
+   ]
+  },
+  "ep_v73yyiw_p4/THE-BOOK-THAT-CHANGES-EVERYTHING": {
+   "plan": "ep_v73yyiw_p4",
+   "source": "v73yyiw.mp4",
+   "brand": "KT_MANIFESTING",
+   "tries": 1,
+   "why": [
+    "drop KT_MANIFESTING/THE-BOOK-THAT-CHANGES-EVERYTHING: he has not finished - he does not stop there (0.08 s before the next word)"
+   ],
+   "slug": "THE-BOOK-THAT-CHANGES-EVERYTHING",
+   "in": 3582.72,
+   "out": 3637.44,
+   "start_words": "It gives you the absolute",
+   "end_words": "on demand gaff book.",
+   "hook": [
+    "The success system",
+    "that never fails"
+   ]
+  },
+  "ep_v73yyiw_p4/THE-MILLION-DOLLAR-SUCCESS-ALGORITHM": {
+   "plan": "ep_v73yyiw_p4",
+   "source": "v73yyiw.mp4",
+   "brand": "KT_MANIFESTING",
+   "tries": 1,
+   "why": [
+    "drop KT_MANIFESTING/THE-MILLION-DOLLAR-SUCCESS-ALGORITHM: hook - 806px wide at 44px - over the 780px safe zone, will be cut off on a phone"
+   ],
+   "slug": "THE-MILLION-DOLLAR-SUCCESS-ALGORITHM",
+   "in": 358.24,
+   "out": 406.4,
+   "start_words": "I went to the Alps",
+   "end_words": "your goals and dreams",
+   "hook": [
+    "The formula that never fails"
+   ]
   }
  },
  "attempts": {
@@ -1096,6 +1167,8 @@
   "ep_v6zdmb0_p2": 2,
   "ep_v779sqa": 2,
   "ep_v75wjxi_p2": 2,
-  "ep_v6x6fvg": 1
+  "ep_v6x6fvg": 2,
+  "ep_v6p4et6": 1,
+  "ep_v6rjcpv": 1
  }
 }
