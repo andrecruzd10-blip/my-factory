@@ -24,7 +24,9 @@ STRONG = [("acorn", "acorns?"), ("match", "matches|matchbook|matchbooks"), ("ban
  ("$", "money|cash|dollars?|bucks|income|wealth|wealthy|rich|richest|richer|millionaires?|billionaires?|millions?|billions?|paid|expensive|afford")]
 WEAK = [("clock", "time|hours?|minutes?|days?|years?|morning|tomorrow|today"), ("people", "people|friends?|everybody|everyone|family|men|women|person"), ("eye", "see|look|vision|watch|picture|image"),
  ("talk", "talk|talking|tell|told|words?|speak|conversation"), ("ask", "question|questions|ask|asked|wonder|don't know|want")]
-MONEY = ["coins", "bills", "gold"]
+# several drawings for one idea take turns; each clip starts on a different one. Add second versions here.
+VARIANTS = {"$": ["coins", "bills", "gold"]}
+COMMON = set("people really want because something everything anything nothing thing things going there here kind being doing these those first second even every never always think thought actually probably talking trying didn't doesn't isn't wasn't couldn't wouldn't haven't that's what's there's they're we're you're make makes made take takes give gives need needs come comes start started kevin trudeau little much many more most than then back good great better best life feel happen happened work works still whole same different through around before after while where other another someone somebody tell told asked says called point".split())
 
 
 class Keep(Exception):
@@ -152,7 +154,8 @@ def film(hook):
     for p, n in zip(P, P[1:] + [None]): p["b"] = n["a"] if n else last
     P[0]["a"] = keep[0][0]
     T = lambda s: sum(max(0, min(s, b) - a) for a, b in keep)
-    used, out, sfx, i, money, nk, bgk = {}, [], [], 0, 0, 0, 0
+    used, out, sfx, i, nk, bgk = {}, [], [], 0, 0, 0
+    turn = {k: sum(map(ord, "".join(hook))) % len(v) for k, v in VARIANTS.items()}
     while i < len(P):
         group = [P[i]]; j = i + 1; t0 = T(P[i]["a"]); first = not out
         txt = lambda g: " ".join(q[0] for p in g for q in p["w"]).replace("\u2019", "'")
@@ -178,7 +181,7 @@ def film(hook):
             s["win"] = win; s["crop"] = kv[0]; s["dx"] = max(-230, min(230, kv[1])); s["bg"] = ["gold", "cream"][nk % 2]; nk += 1
         elif kind == "draw":
             used[d[0]] = t0; n = d[0]
-            if n == "$": n = MONEY[money % 3]; money += 1
+            if n in VARIANTS: turn[n] += 1; n = VARIANTS[n][(turn[n] - 1) % len(VARIANTS[n])]
             s["draw"] = n; s["bg"] = ["navy", "cream"][bgk % 2]; bgk += 1; s["rot"] = [-.03, .03][bgk % 2]; s["paper"] = ["#F3D27E", "#CFE0E6", "#F3EAD5"][bgk % 3]
             sfx.append([round(a, 2), "stamp" if s["bg"] == "navy" else "whoosh"])
         else:
@@ -187,6 +190,12 @@ def film(hook):
         if first: s["hook"] = hook; s["text"] = [t for t in s["text"] if T(t["a"]) - t0 > 2.2]
         out.append(s); i = j
     kev = [s for s in out if s["kind"] == "kevin"]
+    # for the monthly drawing task: his words that no drawing stands for yet, and which drawings were used
+    every = "|".join(r for t in (STRONG, WEAK) for _, r in t); miss = {}
+    for t, _ in w:
+        q = re.sub(r"[^a-z']", "", t.lower().replace("\u2019", "'"))
+        if len(q) > 3 and q not in STOP and q not in COMMON and not re.fullmatch("(?:" + every + ")", q): miss[q] = miss.get(q, 0) + 1
+    json.dump({"miss": miss, "used": [s["draw"] for s in out if "draw" in s]}, open("wanted.json", "w"))
     share = sum(T(s["b"]) - T(s["a"]) for s in kev) / T(last)
     print("scenes:", " ".join(f"{s['kind'][0]}{':' + s['draw'] if 'draw' in s else ''}@{s['a']:.1f}" for s in out)); print(f"Kevin {share:.0%}, {T(last):.1f}s, {len(w)} words, {end - T(last):.1f}s of pauses out")
     if share < .12: raise Keep(f"Kevin is clear on camera only {share:.0%} of the time")

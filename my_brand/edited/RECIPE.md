@@ -25,4 +25,6 @@ One film = one clip from the queue, rebuilt with drawings, words that land when 
 8. **After the yes:** branch `claude/edit-up` with `edit/up/<BRAND>--<slug>_<sec>s.mp4`; when it is on release `media`, compare it with the local file, then change `file`, `bytes` and, if needed, the caption in `state/manifest.json`. Keep its date and time. Check again right before the push that it is still not posted.
 9. **Clean up:** push branch `claude/edit-clean` only after the footage is downloaded.
 
+**Automatic version:** `auto.py` + `auto.js`, run by `.github/workflows/stamp.yml` every 4 hours for clips dated after `after` in `auto.json`. Monthly new drawings: `DRAWINGS.md`.
+
 Budget: about 4 edited clips a week, one new chat per clip.

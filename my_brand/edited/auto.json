@@ -1,5 +1,5 @@
 {
- "live": false,
+ "live": true,
  "after": "2027-01-12T12:00",
- "note": "Andre, 31 Dec 2026: only clips dated after the ones already queued that day. live=true after he approves the sample."
+ "note": "Andre, 31 Dec 2026: only clips dated after the ones already queued that day. Switched on 31 Dec 2026 after he saw two samples. live=false switches it off."
 }

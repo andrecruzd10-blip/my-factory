@@ -4,7 +4,7 @@
 The plain clip stays in the queue until the new one is uploaded and checked. Two failed tries = it stays plain."""
 import datetime as dt, glob, hashlib, json, os, re, shutil, subprocess, sys, zoneinfo
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE)); sys.path.insert(0, HERE)
-MAN, LOG, SER = (os.path.join(ROOT, *p) for p in (("state", "manifest.json"), ("my_brand", "edited", "auto_log.json"), ("factory", "kt_series.json")))
+MAN, LOG, SER, WANT = (os.path.join(ROOT, *p) for p in (("state", "manifest.json"), ("my_brand", "edited", "auto_log.json"), ("factory", "kt_series.json"), ("my_brand", "edited", "wanted.json")))
 REPO = os.environ.get("GITHUB_REPOSITORY", "")
 run = lambda *a, **k: subprocess.run(a, check=True, text=True, **k)
 load = lambda p, d=None: json.load(open(p)) if os.path.exists(p) else d
@@ -45,7 +45,7 @@ def save(change, msg):
     for _ in range(8):
         run("git", "fetch", "-q", "origin", "main", cwd=ROOT); run("git", "reset", "-q", "--hard", "origin/main", cwd=ROOT)
         if not change(): return False
-        run("git", "add", MAN, LOG, cwd=ROOT); run("git", "commit", "-qm", msg, cwd=ROOT)
+        run("git", "add", *[p for p in (MAN, LOG, WANT) if os.path.exists(p)], cwd=ROOT); run("git", "commit", "-qm", msg, cwd=ROOT)
         if subprocess.run(["git", "push", "-q", "origin", "HEAD:main"], cwd=ROOT).returncode == 0: return True
     raise SystemExit("could not save")
 
@@ -75,13 +75,20 @@ def make(f, test):
     os.makedirs("chk"); run("gh", "release", "download", "media", "-R", REPO, "-p", asset, "-D", "chk")
     h = lambda p: hashlib.sha256(open(p, "rb").read()).hexdigest()
     if h(asset) != h("chk/" + asset): raise SystemExit("the upload is not the same file")
-    size = os.path.getsize(asset)
+    size = os.path.getsize(asset); got = load("wanted.json", {"miss": {}, "used": []})
+
+    def tally():
+        t = load(WANT, {"clips": 0, "miss": {}, "used": {}}); t["clips"] += 1
+        for k, n in got["miss"].items(): t["miss"][k] = t["miss"].get(k, 0) + n
+        for k in got["used"]: t["used"][k] = t["used"].get(k, 0) + 1
+        t["miss"] = dict(sorted(t["miss"].items(), key=lambda q: -q[1])[:400]); t["used"] = dict(sorted(t["used"].items(), key=lambda q: -q[1]))
+        json.dump(t, open(WANT, "w"), indent=0, ensure_ascii=False)
 
     def ch():
         s = open(MAN).read(); m = json.loads(s)
         for k in m["clips"]:
             if k["file"] == f and not k.get("done") and not k.get("posted_at") and not k.get("status"):
-                k["file"] = new; k["bytes"] = size; k["stamp"] = f; open(MAN, "w").write(json.dumps(m, indent=1, ensure_ascii=False) + ("\n" if s.endswith("\n") else "")); return True
+                k["file"] = new; k["bytes"] = size; k["stamp"] = f; tally(); open(MAN, "w").write(json.dumps(m, indent=1, ensure_ascii=False) + ("\n" if s.endswith("\n") else "")); return True
         print("the clip left the queue meanwhile - nothing changed")
     save(ch, f"stamp style: {c['slug']}")
 
