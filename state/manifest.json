@@ -1076,7 +1076,11 @@
    "hook": "The truth is you have infinite power",
    "bytes": 53371984,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2027-01-13T11:15",
+   "cta_keyword": "WISH",
+   "cta_variant": 1,
+   "cta_kind": "offer"
   },
   {
    "file": "KT_KEVIN5/01_THE-MISSING-KEY-TO-MANIFESTING_73s.mp4",
@@ -1084,7 +1088,11 @@
    "hook": "The missing key to the manifesting formula",
    "bytes": 66600281,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2027-01-13T17:32",
+   "cta_keyword": "WISH",
+   "cta_variant": 2,
+   "cta_kind": "question"
   },
   {
    "file": "KT_KEVIN5/02_BRUCE-LEES-10-MILLION-DOLLAR-GOAL_51s.mp4",
@@ -1092,7 +1100,11 @@
    "hook": "The rich have 10 million in the bank",
    "bytes": 33295621,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2027-01-12T17:38",
+   "cta_keyword": "WISH",
+   "cta_variant": 0,
+   "cta_kind": "offer"
   }
  ]
 }
