@@ -1049,6 +1049,24 @@
     "You look at any person",
     "who is wealthy"
    ]
+  },
+  "ep_v6xhs7q/THE-RICH-CANT-CRUSH-YOU": {
+   "plan": "ep_v6xhs7q",
+   "source": "v6xhs7q.mp4",
+   "brand": "KT_CLASSIFIED",
+   "tries": 1,
+   "why": [
+    "no clip came out of the render"
+   ],
+   "slug": "THE-RICH-CANT-CRUSH-YOU",
+   "in": 967.28,
+   "out": 1035.36,
+   "start_words": "They will crawl into a",
+   "end_words": "10 years, 10 years.",
+   "hook": [
+    "You can't take away",
+    "my ability to create"
+   ]
   }
  },
  "attempts": {
@@ -1077,6 +1095,7 @@
   "ep_v6qunfi": 2,
   "ep_v6zdmb0_p2": 2,
   "ep_v779sqa": 2,
-  "ep_v75wjxi_p2": 2
+  "ep_v75wjxi_p2": 2,
+  "ep_v6x6fvg": 1
  }
 }
