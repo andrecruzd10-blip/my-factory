@@ -1,9 +1,9 @@
 {
- "made_at": "2027-01-01T12:41Z",
+ "made_at": "2027-01-01T18:32Z",
  "days": "all",
- "clips": 17,
+ "clips": 18,
  "dms": 2,
- "dms_per_clip": 0.12,
+ "dms_per_clip": 0.11,
  "clips_with_dms": 2,
  "keywords": {
   "WISH": 2
@@ -46,12 +46,12 @@
    },
    {
     "group": "goals, asking, wishes",
-    "clips": 6,
+    "clips": 7,
     "dms": 0,
     "dms_per_clip": 0.0,
     "clips_with_dms": 0,
     "dms_per_1k_views": 0.0,
-    "median_ig_views": 136
+    "median_ig_views": 134
    },
    {
     "group": "rich people habits",
@@ -129,23 +129,23 @@
    },
    {
     "group": "what",
-    "clips": 1,
+    "clips": 2,
     "dms": 0,
     "dms_per_clip": 0.0,
     "clips_with_dms": 0,
     "dms_per_1k_views": 0.0,
-    "median_ig_views": 10
+    "median_ig_views": 5
    }
   ],
   "len_b": [
    {
     "group": "45-59 s",
-    "clips": 12,
+    "clips": 13,
     "dms": 2,
-    "dms_per_clip": 0.17,
+    "dms_per_clip": 0.15,
     "clips_with_dms": 2,
     "dms_per_1k_views": 0.67,
-    "median_ig_views": 141
+    "median_ig_views": 139
    },
    {
     "group": "under 45 s",
@@ -202,18 +202,27 @@
     "clips_with_dms": 0,
     "dms_per_1k_views": 0.0,
     "median_ig_views": 122
+   },
+   {
+    "group": "unknown",
+    "clips": 1,
+    "dms": 0,
+    "dms_per_clip": 0.0,
+    "clips_with_dms": 0,
+    "dms_per_1k_views": 0.0,
+    "median_ig_views": 0
    }
   ]
  },
  "platform_views": {
   "instagram": 3401,
   "youtube": 0,
-  "facebook": 1255,
+  "facebook": 1402,
   "tiktok": 0
  },
  "last_7_days": {
   "clips": 13,
-  "dms": 1
+  "dms": 0
  },
  "winners": [],
  "losers": [
