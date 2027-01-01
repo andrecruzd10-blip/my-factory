@@ -1,5 +1,5 @@
 {
- "made_at": "2027-01-01T00:39Z",
+ "made_at": "2027-01-01T06:55Z",
  "days": "all",
  "clips": 17,
  "dms": 2,
@@ -45,6 +45,15 @@
     "median_ig_views": 138
    },
    {
+    "group": "goals, asking, wishes",
+    "clips": 6,
+    "dms": 0,
+    "dms_per_clip": 0.0,
+    "clips_with_dms": 0,
+    "dms_per_1k_views": 0.0,
+    "median_ig_views": 136
+   },
+   {
     "group": "rich people habits",
     "clips": 1,
     "dms": 0,
@@ -61,15 +70,6 @@
     "clips_with_dms": 0,
     "dms_per_1k_views": 0.0,
     "median_ig_views": 76
-   },
-   {
-    "group": "goals, asking, wishes",
-    "clips": 6,
-    "dms": 0,
-    "dms_per_clip": 0.0,
-    "clips_with_dms": 0,
-    "dms_per_1k_views": 0.0,
-    "median_ig_views": 75
    }
   ],
   "opener": [
@@ -110,6 +110,15 @@
     "median_ig_views": 134
    },
    {
+    "group": "this is why",
+    "clips": 2,
+    "dms": 0,
+    "dms_per_clip": 0.0,
+    "clips_with_dms": 0,
+    "dms_per_1k_views": 0.0,
+    "median_ig_views": 112
+   },
+   {
     "group": "never",
     "clips": 2,
     "dms": 0,
@@ -117,15 +126,6 @@
     "clips_with_dms": 0,
     "dms_per_1k_views": 0.0,
     "median_ig_views": 77
-   },
-   {
-    "group": "this is why",
-    "clips": 2,
-    "dms": 0,
-    "dms_per_clip": 0.0,
-    "clips_with_dms": 0,
-    "dms_per_1k_views": 0.0,
-    "median_ig_views": 31
    },
    {
     "group": "what",
@@ -144,8 +144,8 @@
     "dms": 2,
     "dms_per_clip": 0.17,
     "clips_with_dms": 2,
-    "dms_per_1k_views": 0.71,
-    "median_ig_views": 138
+    "dms_per_1k_views": 0.67,
+    "median_ig_views": 141
    },
    {
     "group": "under 45 s",
@@ -178,46 +178,37 @@
   "skip_b": [
    {
     "group": "skip 40-60%",
-    "clips": 11,
+    "clips": 12,
     "dms": 2,
-    "dms_per_clip": 0.18,
+    "dms_per_clip": 0.17,
     "clips_with_dms": 2,
-    "dms_per_1k_views": 0.72,
-    "median_ig_views": 144
+    "dms_per_1k_views": 0.7,
+    "median_ig_views": 141
    },
    {
     "group": "skip under 40%",
-    "clips": 1,
+    "clips": 2,
     "dms": 0,
     "dms_per_clip": 0.0,
     "clips_with_dms": 0,
     "dms_per_1k_views": 0.0,
-    "median_ig_views": 138
+    "median_ig_views": 143
    },
    {
     "group": "skip over 60%",
-    "clips": 4,
+    "clips": 3,
     "dms": 0,
     "dms_per_clip": 0.0,
     "clips_with_dms": 0,
     "dms_per_1k_views": 0.0,
-    "median_ig_views": 92
-   },
-   {
-    "group": "unknown",
-    "clips": 1,
-    "dms": 0,
-    "dms_per_clip": 0.0,
-    "clips_with_dms": 0,
-    "dms_per_1k_views": 0.0,
-    "median_ig_views": 0
+    "median_ig_views": 122
    }
   ]
  },
  "platform_views": {
-  "instagram": 3239,
+  "instagram": 3401,
   "youtube": 0,
-  "facebook": 709,
+  "facebook": 882,
   "tiktok": 0
  },
  "last_7_days": {
@@ -253,8 +244,8 @@
   {
    "file": "KT_BRAKE/01_WHY-YOU-ARE-NOT-GETTING-ANYWHERE_48s.mp4",
    "hook": "This is why you're not getting anywhere",
-   "ig_views": 63,
-   "skip": 63.3,
+   "ig_views": 75,
+   "skip": 59.6,
    "len": 48,
    "topic": "other"
   },
