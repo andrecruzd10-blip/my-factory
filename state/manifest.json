@@ -1181,7 +1181,11 @@
    "hook": "When you let go of the past",
    "bytes": 53815095,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2027-01-16T11:45",
+   "cta_keyword": "WISH",
+   "cta_variant": 0,
+   "cta_kind": "offer"
   }
  ]
 }
