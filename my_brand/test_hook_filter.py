@@ -24,6 +24,13 @@ for x in ("health, wealth and happiness", "the secret to making money", "the war
     assert not F.sensitive(x), x
 N = [(w, i, i + .5, w) for i, w in enumerate((said + " and the drug companies").split())]
 assert "sensitive" in F.problems([no], N, None)["A"]          # said inside the clip, clean hook: still refused
+for x in ("How to make over 100000 a week", "How to get rich on the internet", "A mortgage is a complete fraud", "The Roth IRA is like a 401k at work", "how I make all my money"):
+    assert F.claim(x), x
+for x in ("The secret to making money", "The only thing to focus on today", "The secret to success with Bill Gates", "10,000 Bitcoin is worth 1.3 billion today"):
+    assert not F.claim(x), x
+sp = {**no, "hook": ["You have to", "dream"], "caption": "He says.\n\nWould you try this?"}; ok = lambda m: {"verdicts": [{"n": 1, "complete": True, "clear": True}]}
+F._waiting = lambda: 30; assert "emergency" in F.problems([sp], [], ok, final=True)["A"]
+F._waiting = lambda: 2; assert not F.problems([sp], [], ok, final=True)
 F._SEEN.clear(); print("rules: all checks pass")
 if "--ai" in sys.argv:
     sys.path.insert(0, os.path.join(F.ROOT, "factory"))

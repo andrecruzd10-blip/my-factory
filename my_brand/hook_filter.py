@@ -38,6 +38,19 @@ def sensitive(*parts):
     return h[0].lower() if len(h) >= 3 else None
 
 
+# 31 Dec 2026: promises of income, accusations and tax/investing advice never go out as a hook; and the picker's
+# emergency clips (made with no AI: his raw words pasted, often the interviewer's, with "Would you try this?") wait.
+_CLAIM = re.compile(r"\b(fraud\w*|scam\w*|roth|ira|401k|taxes|tax|insider|senators?|congress|get rich|"
+                    r"(make|making|earn|earning|made)( over| more than)? (a |an )?\$?\d[\d,.]*|(make|making|earn|earning)( over)? a (million|billion)|"
+                    r"make all my money)\b", re.I)
+SPARE_QUEUE = 10
+
+
+def claim(hook):
+    m = _CLAIM.search(text(hook))
+    return m.group(0).lower() if m else None
+
+
 def text(hook):
     return " ".join(str(x).strip() for x in (hook if isinstance(hook, list) else [hook or ""])).strip()
 
@@ -118,6 +131,11 @@ def problems(clips, words, ask, final=False):
         if topic:
             out[c.get("slug")] = (f"sensitive topic ('{topic}') - this page never posts Nazis, health or medicines; "
                                   "pick a DIFFERENT moment about money or success")
+        elif claim(c.get("hook")):
+            out[c.get("slug")] = (f"hook - '{claim(c.get('hook'))}' is an income, tax or accusation claim - "
+                                  "pick a DIFFERENT moment that teaches a mindset or habit")
+        elif final and "Would you try this?" in str(c.get("caption") or "") and _waiting() >= SPARE_QUEUE:
+            out[c.get("slug")] = "emergency clip made without the AI - the queue is full enough to wait for a good one"
         elif why:
             out[c.get("slug")] = "hook - " + why
         else:
