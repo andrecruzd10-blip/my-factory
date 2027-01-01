@@ -65,6 +65,7 @@ if not os.path.exists(srt):
             break
     print("transcript:", os.path.exists(srt), srt)
 import kt_lock
+import kt_sync_check as _sync
 print("locked now published:", kt_lock.sync())
 h = R.height(mp4)
 out = "/tmp/shard_out"
@@ -119,9 +120,11 @@ if h >= 1080 and not p.get("test") and vshard:
             hk = hk if isinstance(hk, list) else [hk]
             vdir = f"/tmp/variants/{c['slug']}/V{i}"
             os.makedirs(vdir, exist_ok=True)
-            _sp.run([sys.executable, os.path.join(R.K, "kt_render.py"), key, "--apply", "--only", c["slug"]],
-                    cwd=R.K, env=dict(os.environ, HOOK_OVERRIDE="|".join(hk), KT_OUT=vdir, NO_SIDE_CUTS="1"))
+            _vcopy = lambda env: _sp.run([sys.executable, os.path.join(R.K, "kt_render.py"), key, "--apply", "--only", c["slug"]],
+                                         cwd=R.K, env=dict(env, HOOK_OVERRIDE="|".join(hk), KT_OUT=vdir, NO_SIDE_CUTS="1"))
+            _vcopy(os.environ)
             got = [f for f in glob.glob(os.path.join(vdir, "*.mp4")) if "__" not in os.path.basename(f)]
+            got = [f for f in got if _sync.prove(f, _vcopy)]         # its captions are graded too (31 Dec 2026)
             if got:
                 name = f"VAR__{p['brand']}__{c['slug']}__V{i}.mp4"
                 shutil.copy(got[0], os.path.join(out, name))

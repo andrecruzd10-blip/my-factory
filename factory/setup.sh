@@ -32,8 +32,8 @@ cp factory/assets/cinema_*.ttf factory/assets/proven_*.ttf "$K/bin/" 2>/dev/null
 # so every member's factory gets them without anybody at a computer.
 # 1. IT MUST BE KEVIN: a guest's own story was posted as "Kevin Trudeau says". His voice and face references ship with the kit,
 #    the two models come from the kit's own "models" release and are checked by fingerprint. Without them no clip is built.
-# 2. EXACT CAPTIONS (kt_align): it was never installed in members' factories, so words ran up to 1 s late. No aligner = the older
-#    anchored times, as before.
+# 2. EXACT CAPTIONS (kt_align): it was never installed in members' factories, so words ran up to 1 s late. No aligner = no
+#    clip is built, and the next run tries again.
 cp factory/assets/kevin_face_refs.npy factory/assets/kevin_voice_ref.npy "$K/bin/"
 if [ "${GITHUB_JOB:-}" = build ] || [ "${KEVIN_TOOLS:-}" = 1 ]; then
   KIT="$(python3 -c "import json;print(json.load(open('KIT.json')).get('upstream') or 'kamaycampos/affiliate-factory')")"
@@ -43,9 +43,14 @@ if [ "${GITHUB_JOB:-}" = build ] || [ "${KEVIN_TOOLS:-}" = 1 ]; then
     echo "$2  $K/bin/$1" | sha256sum -c --quiet || { echo "KEVIN CHECK: $1 did not arrive whole - nothing is built, the next run tries again"; exit 1; }
   done
   pip install -q sherpa-onnx
-  { timeout 600 pip install -q torch==2.8.0 torchaudio==2.8.0 soundfile --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple \
+  # no exact timing, no clip (31 Dec 2026): three tries, then this build stops and the plan waits for the next run
+  for n in 1 2 3; do
+    timeout 600 pip install -q torch==2.8.0 torchaudio==2.8.0 soundfile --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple \
       && timeout 300 python3 -c "import torchaudio; torchaudio.pipelines.WAV2VEC2_ASR_BASE_960H.get_model()" 2>/dev/null \
-      && echo "setup: caption aligner ready"; } || echo "setup: caption aligner NOT installed - anchored times"
+      && { echo "setup: caption aligner ready"; ALIGNER=1; break; }
+    sleep 20
+  done
+  [ "${ALIGNER:-}" = 1 ] || { echo "setup: caption aligner could not be installed - nothing is built on guessed times"; exit 1; }
 fi
 # Liberation Sans is metrically identical to Arial and free to ship; Apple's
 # Arial file is not ours to publish in a public repository.
