@@ -1222,7 +1222,11 @@
    "hook": "The success system that never fails",
    "bytes": 58026976,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2027-01-16T17:39",
+   "cta_keyword": "WISH",
+   "cta_variant": 0,
+   "cta_kind": "offer"
   }
  ]
 }
