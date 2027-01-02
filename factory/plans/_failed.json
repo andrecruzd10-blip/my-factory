@@ -1207,6 +1207,41 @@
    "hook": [
     "You need to expand your mind"
    ]
+  },
+  "ep_v5ky2q7/THE-TWO-PRIMARY-SUCCESS-SECRETS": {
+   "plan": "ep_v5ky2q7",
+   "source": "v5ky2q7.mp4",
+   "brand": "KT_TEACHABILITY",
+   "tries": 1,
+   "why": [
+    "drop KT_TEACHABILITY/THE-TWO-PRIMARY-SUCCESS-SECRETS: hook - 804px wide at 44px - over the 780px safe zone, will be cut off on a phone"
+   ],
+   "slug": "THE-TWO-PRIMARY-SUCCESS-SECRETS",
+   "in": 30.0,
+   "out": 80.4,
+   "start_words": "two primary success secrets that",
+   "end_words": "willingness to accept change?",
+   "hook": [
+    "Two primary success secrets"
+   ]
+  },
+  "ep_v73yyiw_p5/THE-MAGIC-OF-BELIEVING-BOOK": {
+   "plan": "ep_v73yyiw_p5",
+   "source": "v73yyiw.mp4",
+   "brand": "KT_WEALTH8",
+   "tries": 1,
+   "why": [
+    "NOT QUEUED** `01_THE-MAGIC-OF-BELIEVING-BOOK_55s.mp4` - word repeated after one: \"holds it holds\""
+   ],
+   "slug": "THE-MAGIC-OF-BELIEVING-BOOK",
+   "in": 1813.84,
+   "out": 1874.0,
+   "start_words": "He held up a book",
+   "end_words": "how to do it.",
+   "hook": [
+    "This is why you should",
+    "read this book"
+   ]
   }
  },
  "attempts": {
@@ -1240,7 +1275,7 @@
   "ep_v6p4et6": 2,
   "ep_v6rjcpv": 2,
   "ep_v6mpcxl": 2,
-  "ep_v5ky2q7": 1,
+  "ep_v5ky2q7": 2,
   "ep_v73yyiw_p5": 1
  }
 }
