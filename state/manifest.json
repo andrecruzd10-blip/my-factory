@@ -1235,7 +1235,11 @@
    "hook": "Why do bad things happen to good people",
    "bytes": 58082810,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2027-01-17T11:32",
+   "cta_keyword": "WISH",
+   "cta_variant": 0,
+   "cta_kind": "offer"
   }
  ]
 }
