@@ -1242,6 +1242,42 @@
     "This is why you should",
     "read this book"
    ]
+  },
+  "ep_v6y4es4_p2/NEVER-SET-YOUR-TARGETS-WRONG": {
+   "plan": "ep_v6y4es4_p2",
+   "source": "v6y4es4.mp4",
+   "brand": "KT_MOMENTUM2",
+   "tries": 1,
+   "why": [
+    "FAIL 01_NEVER-SET-YOUR-TARGETS-WRONG_109s.mp4: not Kevin - his face in only 0 of 8 frames with a face"
+   ],
+   "slug": "NEVER-SET-YOUR-TARGETS-WRONG",
+   "in": 1093.68,
+   "out": 1210.16,
+   "start_words": "You have to set your",
+   "end_words": "about your personal life?",
+   "hook": [
+    "You have to set",
+    "your goals and targets"
+   ]
+  },
+  "ep_v6yeuyc/THE-POVERTY-WAVE-OF-BETA": {
+   "plan": "ep_v6yeuyc",
+   "source": "v6yeuyc.mp4",
+   "brand": "KT_BRAINWAVES",
+   "tries": 1,
+   "why": [
+    "FAIL 01_THE-POVERTY-WAVE-OF-BETA_51s.mp4: not Kevin - his voice in only 84% of the clip"
+   ],
+   "slug": "THE-POVERTY-WAVE-OF-BETA",
+   "in": 0.0,
+   "out": 50.0,
+   "start_words": "Do billionaires or the privileged",
+   "end_words": "at the highest levels.",
+   "hook": [
+    "The poverty wave",
+    "will never change"
+   ]
   }
  },
  "attempts": {
@@ -1277,7 +1313,7 @@
   "ep_v6mpcxl": 2,
   "ep_v5ky2q7": 2,
   "ep_v73yyiw_p5": 1,
-  "ep_v6y4es4_p2": 1,
-  "ep_v6yeuyc": 1
+  "ep_v6y4es4_p2": 2,
+  "ep_v6yeuyc": 2
  }
 }
