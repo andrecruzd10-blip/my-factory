@@ -42,6 +42,14 @@ def unfinished(last, nxt, pause):
     return ""
 
 
+def fast_talk(why, last, closed, chosen=False):
+    """A FINISHED SENTENCE HE SAID WITHOUT A BREATH AFTER IT (31 Dec 2026, found on real clips). Of 9 real endings, "just like
+    the Earth herself." was moved to a listener's "Yeah.", and "like Archer Daniels Midland Corporation." was thrown away: whole
+    thoughts, he only talks fast. When the next words start something new and BOTH listeners hear the full stop, or one hears it
+    and the planner chose exactly these closing words by their meaning, it stands."""
+    return why.startswith("he does not stop there") and (chosen or (closed and bool(STOP.search(last))))
+
+
 def quiet_after(level, step, start, nxt, floor=22.0):
     """Longest quiet stretch from inside the last word to just past the next one's start. level = loudness in dB."""
     import numpy as np
@@ -97,7 +105,7 @@ def settle(src, t_out, end_words, reach=20.0):
     questions = [(e, kt_payoff.word_key(t.split()[-1])) for _a, e, t in sents if re.search(r"\?[\"'\u201d\u2019)]*$", t.strip()) or ASKING.search(t.strip())]
     shut = lambda i: any(abs(e - ws[i][1]) < .8 and w == kt_payoff.word_key(ws[i][2]) for e, w in ends)
     why = judge(ws, k, lv, off=t0, closed=shut(k))
-    if not why:
+    if not why or fast_talk(why, ws[k][2], shut(k), len(want) == 2 and keys[max(0, k - 1):k + 1] == want):
         return t_out, end_words, ""
     def stands(j):
         if not (STOP.search(ws[j][2]) or shut(j)) or judge(ws, j, lv, off=t0, closed=shut(j)):

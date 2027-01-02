@@ -3,14 +3,14 @@
   {
    "name": "kt",
    "repo": "kamaycampos/kt-machine",
-   "sha": "73014bb00612a290f1d653cbb4f22d45528359d0",
-   "since": "2026-12-28"
+   "sha": "b8c77031389040655aa13ee6904f11e293886047",
+   "since": "2026-12-29"
   },
   {
    "name": "wb",
    "repo": "kamaycampos/wb-factory",
-   "sha": "88107913368e112fd4b431dd1a527fc49d97f232",
-   "since": "2026-12-28"
+   "sha": "bb52fbd42f77059f15be637c8315e0067b1cd53e",
+   "since": "2026-12-29"
   }
  ],
  "allow": [
@@ -26,7 +26,17 @@
   "75605d3",
   "a54a9a4"
  ],
- "pending": [],
+ "pending": [
+  {
+   "repo": "kt",
+   "sha": "493a80d583",
+   "subject": "The caption repair moves the whole caption, and a clip known to be off never posts",
+   "files": [
+    "factory/queue.py"
+   ],
+   "why": "error: patch failed: factory/queue.py:86"
+  }
+ ],
  "whole": [
   "factory/hook_spoken.py",
   "factory/hot_topics.py",
@@ -41,6 +51,6 @@
   "tiktok_stats.py",
   "factory/pipeline/kt_sync_check.py"
  ],
- "last_run": "2026-12-31T20:56Z",
+ "last_run": "2027-01-01T21:21Z",
  "last_applied": []
 }

@@ -1,7 +1,10 @@
 {
- "version": "1.11.5",
+ "version": "1.11.8",
  "upstream": "kamaycampos/affiliate-factory",
  "changes": [
+  "1.11.8: newest caption and render engine from the live accounts, installed by itself (kt_render.py); newest from the live accounts: kt_sync_check.py",
+  "1.11.7: Kevin recorded in a noisy place (his private jet, engines running) is no longer mistaken for a guest when his face is on screen; real guests are still refused",
+  "1.11.6: fewer good clips thrown away: a whole sentence Kevin says fast, with the next one right behind it, now counts as a finished ending (clips that stop in the middle of a thought are still fixed or refused)",
   "1.11.5: from the live accounts, installed by itself: newest from the live accounts: kt_sync_check.py",
   "1.11.4: no clip and no copy of a clip ships unless every single caption is proven to be on Kevin's voice; if the timing tool cannot be installed, nothing is built on guesses",
   "1.11.3: newest caption and render engine from the live accounts, installed by itself (kt_render.py); newest from the live accounts: kt_batch_build.py, kt_sync_check.py",
@@ -49,5 +52,5 @@
   "Faster, safer builds: trial hooks render on their own servers; the board's 'copied' ticks survive rebuilds",
   "Newest caption engine and edge checks (shared with the live accounts, 2 Nov)"
  ],
- "old_workflows_ok": "1.11.5"
+ "old_workflows_ok": "1.11.8"
 }
