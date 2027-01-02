@@ -1209,7 +1209,11 @@
    "hook": "Rich people don't use credit cards",
    "bytes": 100197252,
    "done": false,
-   "status": {}
+   "status": {},
+   "scheduled_at": "2027-01-14T10:58",
+   "cta_keyword": "WISH",
+   "cta_variant": 0,
+   "cta_kind": "offer"
   }
  ]
 }
