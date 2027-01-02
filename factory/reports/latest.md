@@ -1,26 +1,35 @@
-## ep_v6y4es4_p2: 0 of 1 clip(s) passed every gate
+## ep_v67ions: 1 of 1 clip(s) passed every gate
 
 
-## 2027-01-02 08:31
-  note KT_MOMENTUM2/NEVER-SET-YOUR-TARGETS-WRONG: end snapped 1206.91 -> 1206.20s (after 'about your personal life?')
-ep_v6y4es4_p2__s0 (KT_MOMENTUM2): 1 of 1 passed pre-render gates
+## 2027-01-02 13:25
+  note KT_WHY5/CLIP: end snapped 98.23 -> 98.36s (after 'how is that possible?')
+ep_v67ions__s0 (KT_WHY5): 1 of 1 passed pre-render gates
 
-RENDER ep_v6y4es4_p2__s0
-  FAIL 01_NEVER-SET-YOUR-TARGETS-WRONG_109s.mp4: not Kevin - his face in only 0 of 8 frames with a face
-
-
-- **RETIRED** after 2 runs with nothing passing; its clips go back to the planner (factory/plans/_failed.json)
-
-## ep_v6yeuyc: 0 of 1 clip(s) passed every gate
+RENDER ep_v67ions__s0
+  PASS 01_CLIP_66s.mp4  01_CLIP_66s.mp4                                        16 captions vs the sound [every cap
+       FIRST 5s : Yes. Why do bad things happen? | LAST  8s : Then, if a bad thing happens to a good person, well, how is that possible?
+TEST MODE - passing clips NOT uploaded or queued: KT_WHY5
+  test clip kept in previews: TEST_KT_WHY5--01_CLIP_66s.mp4
 
 
-## 2027-01-02 08:34
-  note KT_BRAINWAVES/THE-POVERTY-WAVE-OF-BETA: ending kept on the planner's words 'at the highest levels.' (introduces, does not claim)
-ep_v6yeuyc__s0 (KT_BRAINWAVES): 1 of 1 passed pre-render gates
-
-RENDER ep_v6yeuyc__s0
-  WARP 01_THE-POVERTY-WAVE-OF-BETA_51s.mp4: o clear pauses) [every caption: 31, worst-10% 0.06s, 1 over 0.5s]  median +0.00s  worst-10% 0.06s  | words captioned 86% - re-timing each caption once
-  FAIL 01_THE-POVERTY-WAVE-OF-BETA_51s.mp4: not Kevin - his voice in only 84% of the clip
+## ep_v6tccff_p2: 0 of 1 clip(s) passed every gate
 
 
-- **RETIRED** after 2 runs with nothing passing; its clips go back to the planner (factory/plans/_failed.json)
+## 2027-01-02 13:26
+  note KT_MINDSET10/NEVER-PROCRASTINATE-IN-BUSINESS: end snapped 2431.22 -> 2431.53s (after 'which is now Primerica.')
+  note KT_MINDSET10/NEVER-PROCRASTINATE-IN-BUSINESS: ending kept on the planner's words 'which is now Primerica.' (cuts mid-sentence)
+ep_v6tccff_p2__s0 (KT_MINDSET10): 1 of 1 passed pre-render gates
+
+RENDER ep_v6tccff_p2__s0
+  FAIL 01_NEVER-PROCRASTINATE-IN-BUSINESS_49s.mp4: not Kevin - his voice in only 32% of the clip
+
+
+## UPLOAD
+1 clip(s) to add:
+   KT_WHY5/01_CLIP_66s.mp4  (58 MB)
+      + 01_CLIP_66s__story.mp4
+      + 01_CLIP_66s__yt59.mp4
+   added KT_WHY5/01_CLIP_66s.mp4
+
+manifest now holds 78 clips
+commit and push state/manifest.json to let the machine see them
