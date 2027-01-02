@@ -1,51 +1,45 @@
-## ep_v5hfvrp: 1 of 1 clip(s) passed every gate
+## ep_v6y4es4_p2: 0 of 1 clip(s) passed every gate
 
 
-## 2027-01-02 01:23
-  note KT_WEALTH9/RICH-PEOPLE-DONT-USE-CREDIT-CARDS: end snapped 977.83 -> 977.61s (after 'card and a charge?')
-  note KT_WEALTH9/RICH-PEOPLE-DONT-USE-CREDIT-CARDS: ending kept on the planner's words 'card and a charge?' (cuts mid-sentence)
-ep_v5hfvrp__s0 (KT_WEALTH9): 1 of 1 passed pre-render gates
+## 2027-01-02 07:21
+  note KT_MOMENTUM2/NEVER-SET-YOUR-TARGETS-WRONG: end snapped 1206.91 -> 1206.20s (after 'about your personal life?')
+ep_v6y4es4_p2__s0 (KT_MOMENTUM2): 1 of 1 passed pre-render gates
 
-RENDER ep_v5hfvrp__s0
-  PASS 01_RICH-PEOPLE-DONT-USE-CREDIT-CARDS_131s.mp4  01_RICH-PEOPLE-DONT-USE-CREDIT-CARDS_131s.mp4          40 captions vs the sound [every cap
-       FIRST 5s : Wealthy people don't use credit cards. | LAST  8s : It's a charge card. What's the difference? Trey, do you know the difference between a credit card and a charge card?
-TEST MODE - passing clips NOT uploaded or queued: KT_WEALTH9
-  test clip kept in previews: TEST_KT_WEALTH9--01_RICH-PEOPLE-DONT-USE-CREDIT-CARDS_131s.mp4
+RENDER ep_v6y4es4_p2__s0
+  FAIL 01_NEVER-SET-YOUR-TARGETS-WRONG_109s.mp4: not Kevin - his face in only 0 of 8 frames with a face
 
 
-## ep_v5ky2q7: 0 of 1 clip(s) passed every gate
+## ep_v6yeuyc: 0 of 1 clip(s) passed every gate
 
 
-## 2027-01-02 01:00
-  drop KT_TEACHABILITY/THE-TWO-PRIMARY-SUCCESS-SECRETS: hook - 804px wide at 44px - over the 780px safe zone, will be cut off on a phone
-ep_v5ky2q7__s0 (KT_TEACHABILITY): 0 of 1 passed pre-render gates
-nothing to build
+## 2027-01-02 07:19
+  note KT_BRAINWAVES/THE-POVERTY-WAVE-OF-BETA: ending kept on the planner's words 'at the highest levels.' (introduces, does not claim)
+ep_v6yeuyc__s0 (KT_BRAINWAVES): 1 of 1 passed pre-render gates
+
+RENDER ep_v6yeuyc__s0
+  WARP 01_THE-POVERTY-WAVE-OF-BETA_51s.mp4: o clear pauses) [every caption: 31, worst-10% 0.06s, 1 over 0.5s]  median +0.00s  worst-10% 0.06s  | words captioned 86% - re-timing each caption once
+  FAIL 01_THE-POVERTY-WAVE-OF-BETA_51s.mp4: not Kevin - his voice in only 84% of the clip
 
 
-- **RETIRED** after 2 runs with nothing passing; its clips go back to the planner (factory/plans/_failed.json)
-
-## ep_v73yyiw_p5: 1 of 1 clip(s) passed every gate
+## ep_v73yyiw_p6: 1 of 1 clip(s) passed every gate
 
 
-## 2027-01-02 01:12
-  note KT_WEALTH8/THE-MAGIC-OF-BELIEVING-BOOK: ending kept on the planner's words 'how to do it.' (cuts mid-sentence)
-ep_v73yyiw_p5__s0 (KT_WEALTH8): 1 of 1 passed pre-render gates
+## 2027-01-02 07:22
+  note KT_MANIFESTING2/THE-SUCCESS-SYSTEM-THAT-NEVER-FAILS: end snapped 3247.19 -> 3246.86s (after 'recipe and cook it.')
+ep_v73yyiw_p6__s0 (KT_MANIFESTING2): 1 of 1 passed pre-render gates
 
-RENDER ep_v73yyiw_p5__s0
-  PASS 01_THE-MAGIC-OF-BELIEVING-BOOK_55s.mp4  01_THE-MAGIC-OF-BELIEVING-BOOK_55s.mp4                 14 captions vs the sound [every cap
-       FIRST 5s : He held up a book on one of his shows, and he said, | LAST  8s : It's more said than done. That book talks about why you should do that, but not how to do it.
-TEST MODE - passing clips NOT uploaded or queued: KT_WEALTH8
-  test clip kept in previews: TEST_KT_WEALTH8--01_THE-MAGIC-OF-BELIEVING-BOOK_55s.mp4
+RENDER ep_v73yyiw_p6__s0
+  WARP 01_THE-SUCCESS-SYSTEM-THAT-NEVER-FAILS_53s.mp4: ns vs the sound [every caption: 41, worst-10% 0.05s, 1 over 0.5s]  median +0.01s  worst-10% 0.05s  | words captioned 99% - re-timing each caption once
+  PASS 01_THE-SUCCESS-SYSTEM-THAT-NEVER-FAILS_53s.mp4  01_THE-SUCCESS-SYSTEM-THAT-NEVER-FAILS_53s.mp4         14 captions vs the sound [every cap
+       FIRST 5s : I am going to tell you exactly how it works because I can see it, number one. | LAST  8s : She didn't sell the cookbook. She did something different. She wrote up the recipe, and she took three housewives and said, "Here, follow the recipe and cook it
+TEST MODE - passing clips NOT uploaded or queued: KT_MANIFESTING2
+  test clip kept in previews: TEST_KT_MANIFESTING2--01_THE-SUCCESS-SYSTEM-THAT-NEVER-FAILS_53s.mp4
 
-
-- **NOT QUEUED** `01_THE-MAGIC-OF-BELIEVING-BOOK_55s.mp4` - word repeated after one: "holds it holds"
 
 ## UPLOAD
 1 clip(s) to add:
-   KT_WEALTH9/01_RICH-PEOPLE-DONT-USE-CREDIT-CARDS_131s.mp4  (100 MB)
-      + 01_RICH-PEOPLE-DONT-USE-CREDIT-CARDS_131s__story.mp4
-      + 01_RICH-PEOPLE-DONT-USE-CREDIT-CARDS_131s__yt59.mp4
-   added KT_WEALTH9/01_RICH-PEOPLE-DONT-USE-CREDIT-CARDS_131s.mp4
+   KT_MANIFESTING2/01_THE-SUCCESS-SYSTEM-THAT-NEVER-FAILS_53s.mp4  (58 MB)
+   added KT_MANIFESTING2/01_THE-SUCCESS-SYSTEM-THAT-NEVER-FAILS_53s.mp4
 
-manifest now holds 76 clips
+manifest now holds 77 clips
 commit and push state/manifest.json to let the machine see them
