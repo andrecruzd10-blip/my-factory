@@ -1,4 +1,4 @@
-# Money score (my-factory) - 2027-01-02T06:37Z
+# Money score (my-factory) - 2027-01-02T12:32Z
 
 Last all days: 19 clips, 2 link DMs (0.11 a clip), 2 clips brought any DM. Views by platform: instagram 3,699, youtube 0, facebook 1,405, tiktok 0. Keywords: WISH 2
 
