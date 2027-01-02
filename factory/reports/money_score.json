@@ -1,7 +1,7 @@
 {
- "made_at": "2027-01-01T18:32Z",
+ "made_at": "2027-01-02T00:36Z",
  "days": "all",
- "clips": 18,
+ "clips": 19,
  "dms": 2,
  "dms_per_clip": 0.11,
  "clips_with_dms": 2,
@@ -19,12 +19,12 @@
   "topic": [
    {
     "group": "secrets",
-    "clips": 1,
+    "clips": 2,
     "dms": 1,
-    "dms_per_clip": 1.0,
+    "dms_per_clip": 0.5,
     "clips_with_dms": 1,
-    "dms_per_1k_views": 6.76,
-    "median_ig_views": 148
+    "dms_per_1k_views": 3.79,
+    "median_ig_views": 132
    },
    {
     "group": "other",
@@ -32,7 +32,7 @@
     "dms": 1,
     "dms_per_clip": 0.2,
     "clips_with_dms": 1,
-    "dms_per_1k_views": 0.48,
+    "dms_per_1k_views": 0.47,
     "median_ig_views": 144
    },
    {
@@ -42,7 +42,7 @@
     "dms_per_clip": 0.0,
     "clips_with_dms": 0,
     "dms_per_1k_views": 0.0,
-    "median_ig_views": 138
+    "median_ig_views": 139
    },
    {
     "group": "goals, asking, wishes",
@@ -51,7 +51,7 @@
     "dms_per_clip": 0.0,
     "clips_with_dms": 0,
     "dms_per_1k_views": 0.0,
-    "median_ig_views": 134
+    "median_ig_views": 139
    },
    {
     "group": "rich people habits",
@@ -75,12 +75,12 @@
   "opener": [
    {
     "group": "the secret to",
-    "clips": 1,
+    "clips": 2,
     "dms": 1,
-    "dms_per_clip": 1.0,
+    "dms_per_clip": 0.5,
     "clips_with_dms": 1,
-    "dms_per_1k_views": 6.76,
-    "median_ig_views": 148
+    "dms_per_1k_views": 3.79,
+    "median_ig_views": 132
    },
    {
     "group": "other",
@@ -107,7 +107,7 @@
     "dms_per_clip": 0.0,
     "clips_with_dms": 0,
     "dms_per_1k_views": 0.0,
-    "median_ig_views": 134
+    "median_ig_views": 135
    },
    {
     "group": "this is why",
@@ -116,7 +116,7 @@
     "dms_per_clip": 0.0,
     "clips_with_dms": 0,
     "dms_per_1k_views": 0.0,
-    "median_ig_views": 112
+    "median_ig_views": 114
    },
    {
     "group": "never",
@@ -125,7 +125,7 @@
     "dms_per_clip": 0.0,
     "clips_with_dms": 0,
     "dms_per_1k_views": 0.0,
-    "median_ig_views": 77
+    "median_ig_views": 78
    },
    {
     "group": "what",
@@ -134,18 +134,18 @@
     "dms_per_clip": 0.0,
     "clips_with_dms": 0,
     "dms_per_1k_views": 0.0,
-    "median_ig_views": 5
+    "median_ig_views": 78
    }
   ],
   "len_b": [
    {
     "group": "45-59 s",
-    "clips": 13,
+    "clips": 14,
     "dms": 2,
-    "dms_per_clip": 0.15,
+    "dms_per_clip": 0.14,
     "clips_with_dms": 2,
-    "dms_per_1k_views": 0.67,
-    "median_ig_views": 139
+    "dms_per_1k_views": 0.62,
+    "median_ig_views": 142
    },
    {
     "group": "under 45 s",
@@ -187,7 +187,7 @@
    },
    {
     "group": "skip under 40%",
-    "clips": 2,
+    "clips": 4,
     "dms": 0,
     "dms_per_clip": 0.0,
     "clips_with_dms": 0,
@@ -202,26 +202,17 @@
     "clips_with_dms": 0,
     "dms_per_1k_views": 0.0,
     "median_ig_views": 122
-   },
-   {
-    "group": "unknown",
-    "clips": 1,
-    "dms": 0,
-    "dms_per_clip": 0.0,
-    "clips_with_dms": 0,
-    "dms_per_1k_views": 0.0,
-    "median_ig_views": 0
    }
   ]
  },
  "platform_views": {
-  "instagram": 3401,
+  "instagram": 3672,
   "youtube": 0,
-  "facebook": 1402,
+  "facebook": 1405,
   "tiktok": 0
  },
  "last_7_days": {
-  "clips": 13,
+  "clips": 14,
   "dms": 0
  },
  "winners": [],
@@ -253,10 +244,18 @@
   {
    "file": "KT_BRAKE/01_WHY-YOU-ARE-NOT-GETTING-ANYWHERE_48s.mp4",
    "hook": "This is why you're not getting anywhere",
-   "ig_views": 75,
-   "skip": 59.6,
+   "ig_views": 80,
+   "skip": 59.3,
    "len": 48,
    "topic": "other"
+  },
+  {
+   "file": "KT_MOMENTUM/01_THE-SECRET-TO-NEGOTIATION-HERB-COHEN_48s.mp4",
+   "hook": "The secret to negotiation",
+   "ig_views": 116,
+   "skip": 30.1,
+   "len": 48,
+   "topic": "secrets"
   },
   {
    "file": "KT_HABITS2/01_THE-BRAIN-ADDICTED-TO-FAILURE-HABITS_95s.mp4",
@@ -265,14 +264,6 @@
    "skip": 60.6,
    "len": 95,
    "topic": "other"
-  },
-  {
-   "file": "KT_THE4/01_THE-RICH-NEVER-BUY-NEW_56s.mp4",
-   "hook": "The wealthy have objects of beauty",
-   "ig_views": 124,
-   "skip": 59.5,
-   "len": 56,
-   "topic": "rich people habits"
   }
  ]
 }
