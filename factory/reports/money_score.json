@@ -1,5 +1,5 @@
 {
- "made_at": "2027-01-02T00:36Z",
+ "made_at": "2027-01-02T06:37Z",
  "days": "all",
  "clips": 19,
  "dms": 2,
@@ -23,8 +23,8 @@
     "dms": 1,
     "dms_per_clip": 0.5,
     "clips_with_dms": 1,
-    "dms_per_1k_views": 3.79,
-    "median_ig_views": 132
+    "dms_per_1k_views": 3.55,
+    "median_ig_views": 141
    },
    {
     "group": "other",
@@ -33,20 +33,20 @@
     "dms_per_clip": 0.2,
     "clips_with_dms": 1,
     "dms_per_1k_views": 0.47,
-    "median_ig_views": 144
-   },
-   {
-    "group": "words and thoughts",
-    "clips": 2,
-    "dms": 0,
-    "dms_per_clip": 0.0,
-    "clips_with_dms": 0,
-    "dms_per_1k_views": 0.0,
-    "median_ig_views": 139
+    "median_ig_views": 145
    },
    {
     "group": "goals, asking, wishes",
     "clips": 7,
+    "dms": 0,
+    "dms_per_clip": 0.0,
+    "clips_with_dms": 0,
+    "dms_per_1k_views": 0.0,
+    "median_ig_views": 140
+   },
+   {
+    "group": "words and thoughts",
+    "clips": 2,
     "dms": 0,
     "dms_per_clip": 0.0,
     "clips_with_dms": 0,
@@ -60,7 +60,7 @@
     "dms_per_clip": 0.0,
     "clips_with_dms": 0,
     "dms_per_1k_views": 0.0,
-    "median_ig_views": 124
+    "median_ig_views": 125
    },
    {
     "group": "money system (banks, credit, taxes)",
@@ -69,7 +69,7 @@
     "dms_per_clip": 0.0,
     "clips_with_dms": 0,
     "dms_per_1k_views": 0.0,
-    "median_ig_views": 76
+    "median_ig_views": 77
    }
   ],
   "opener": [
@@ -79,8 +79,8 @@
     "dms": 1,
     "dms_per_clip": 0.5,
     "clips_with_dms": 1,
-    "dms_per_1k_views": 3.79,
-    "median_ig_views": 132
+    "dms_per_1k_views": 3.55,
+    "median_ig_views": 141
    },
    {
     "group": "other",
@@ -89,7 +89,7 @@
     "dms_per_clip": 0.14,
     "clips_with_dms": 1,
     "dms_per_1k_views": 0.44,
-    "median_ig_views": 139
+    "median_ig_views": 140
    },
    {
     "group": "how to",
@@ -98,7 +98,7 @@
     "dms_per_clip": 0.0,
     "clips_with_dms": 0,
     "dms_per_1k_views": 0.0,
-    "median_ig_views": 144
+    "median_ig_views": 145
    },
    {
     "group": "the only",
@@ -116,19 +116,19 @@
     "dms_per_clip": 0.0,
     "clips_with_dms": 0,
     "dms_per_1k_views": 0.0,
-    "median_ig_views": 114
+    "median_ig_views": 115
    },
    {
-    "group": "never",
+    "group": "what",
     "clips": 2,
     "dms": 0,
     "dms_per_clip": 0.0,
     "clips_with_dms": 0,
     "dms_per_1k_views": 0.0,
-    "median_ig_views": 78
+    "median_ig_views": 79
    },
    {
-    "group": "what",
+    "group": "never",
     "clips": 2,
     "dms": 0,
     "dms_per_clip": 0.0,
@@ -144,7 +144,7 @@
     "dms": 2,
     "dms_per_clip": 0.14,
     "clips_with_dms": 2,
-    "dms_per_1k_views": 0.62,
+    "dms_per_1k_views": 0.61,
     "median_ig_views": 142
    },
    {
@@ -172,7 +172,7 @@
     "dms_per_clip": 0.0,
     "clips_with_dms": 0,
     "dms_per_1k_views": 0.0,
-    "median_ig_views": 12
+    "median_ig_views": 13
    }
   ],
   "skip_b": [
@@ -182,31 +182,31 @@
     "dms": 2,
     "dms_per_clip": 0.17,
     "clips_with_dms": 2,
-    "dms_per_1k_views": 0.7,
-    "median_ig_views": 141
+    "dms_per_1k_views": 0.67,
+    "median_ig_views": 142
    },
    {
     "group": "skip under 40%",
-    "clips": 4,
-    "dms": 0,
-    "dms_per_clip": 0.0,
-    "clips_with_dms": 0,
-    "dms_per_1k_views": 0.0,
-    "median_ig_views": 143
-   },
-   {
-    "group": "skip over 60%",
     "clips": 3,
     "dms": 0,
     "dms_per_clip": 0.0,
     "clips_with_dms": 0,
     "dms_per_1k_views": 0.0,
-    "median_ig_views": 122
+    "median_ig_views": 147
+   },
+   {
+    "group": "skip over 60%",
+    "clips": 4,
+    "dms": 0,
+    "dms_per_clip": 0.0,
+    "clips_with_dms": 0,
+    "dms_per_1k_views": 0.0,
+    "median_ig_views": 69
    }
   ]
  },
  "platform_views": {
-  "instagram": 3672,
+  "instagram": 3699,
   "youtube": 0,
   "facebook": 1405,
   "tiktok": 0
@@ -220,24 +220,24 @@
   {
    "file": "KT_POSITIVE/01_THE-MOST-POWERFUL-EMOTION-IS-DISGUST_76s.mp4",
    "hook": "The most powerful emotion is disgust",
-   "ig_views": 8,
-   "skip": 60,
+   "ig_views": 9,
+   "skip": 66.7,
    "len": 76,
    "topic": "money system (banks, credit, taxes)"
   },
   {
    "file": "KT_FORMULA3/01_THE-MILLION-DOLLAR-DAY-DREAM_50s.mp4",
    "hook": "What do you want to make",
-   "ig_views": 10,
-   "skip": 50,
+   "ig_views": 11,
+   "skip": 55.6,
    "len": 50,
    "topic": "goals, asking, wishes"
   },
   {
    "file": "KT_WEALTH5/01_NEVER-TELL-YOUR-DREAMS-TO-OTHERS_81s.mp4",
    "hook": "Never tell your dreams to other people",
-   "ig_views": 16,
-   "skip": 72.7,
+   "ig_views": 17,
+   "skip": 75,
    "len": 81,
    "topic": "goals, asking, wishes"
   },
@@ -250,20 +250,20 @@
    "topic": "other"
   },
   {
-   "file": "KT_MOMENTUM/01_THE-SECRET-TO-NEGOTIATION-HERB-COHEN_48s.mp4",
-   "hook": "The secret to negotiation",
-   "ig_views": 116,
-   "skip": 30.1,
-   "len": 48,
-   "topic": "secrets"
-  },
-  {
    "file": "KT_HABITS2/01_THE-BRAIN-ADDICTED-TO-FAILURE-HABITS_95s.mp4",
    "hook": "You get addicted to your habits",
    "ig_views": 122,
    "skip": 60.6,
    "len": 95,
    "topic": "other"
+  },
+  {
+   "file": "KT_THE4/01_THE-RICH-NEVER-BUY-NEW_56s.mp4",
+   "hook": "The wealthy have objects of beauty",
+   "ig_views": 125,
+   "skip": 58.9,
+   "len": 56,
+   "topic": "rich people habits"
   }
  ]
 }
